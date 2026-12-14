@@ -744,6 +744,18 @@ body.view-mode #certBack{display:none}
 .zb-done svg{width:40px;height:40px;flex:none}
 .zb-done p{margin:0;font:700 21px Amiri,serif}
 @media (max-width:640px){.zb-tabs{grid-template-columns:repeat(5,1fr)}}
+.exit-btn{width:auto!important;padding:0 14px!important;gap:6px;display:inline-flex;align-items:center;color:#b3261e!important;font:800 15px Cairo}
+.exit-btn svg,.exit-btn2 svg{width:22px;height:22px}
+.exit-btn2{color:#b3261e!important;display:inline-flex;align-items:center;gap:6px}
+.exit-box{width:min(480px,94vw);text-align:center;padding:26px 24px}
+.exit-box .ex-ic{width:70px;height:70px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#fde8e6;color:#b3261e}
+.exit-box .ex-ic svg{width:38px;height:38px}
+.exit-box h3{margin:0 0 6px;font:400 28px Lalezar,Cairo;color:#0a4f55}
+.exit-box p{margin:0 0 6px;font:700 19px/1.7 Cairo}
+.exit-box small{display:block;font:700 14px Cairo;color:#7a6a4a;margin-bottom:14px}
+.exit-box .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media print{.exit-btn2{display:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -910,6 +922,7 @@ body.view-mode #certBack{display:none}
     <button class="ico" id="btnPass" title="جواز السفر" aria-label="جواز السفر"><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg></button>
     <button class="ico" id="btnSnd" title="الصوت" aria-label="الصوت"><svg viewBox="0 0 24 24"><use href="#i-snd"/></svg></button>
     <button class="ico" id="btnFs" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><use href="#i-fs"/></svg></button>
+    <button class="ico exit-btn" data-exit title="خروج ولعبة جديدة" aria-label="خروج ولعبة جديدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg><span>خروج</span></button>
     <button class="ico" id="btnSet" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
    </div>
   </header>
@@ -965,7 +978,7 @@ body.view-mode #certBack{display:none}
 
  <!-- ======= CERTIFICATE ======= -->
  <section class="screen" id="s-cert" aria-label="شهادة الإنجاز">
-  <div class="cert-bar"><b>وثيقة الشرف والإنجاز</b><button class="btn btn-gold" id="certPdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke="#5a3300" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الجواز PDF</button><button class="btn btn-tq" id="certPrintBtn"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H4v-7h16v7h-2M7 14h10v7H7z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>طباعة الجواز</button><button class="btn btn-ghost" id="certJpg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#0b3350" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#0b3350"/><path d="M4 18l6-5 4 3 3-2 4 4" fill="none" stroke="#0b3350" stroke-width="2"/></svg>حفظ صورة</button><button class="btn btn-ghost" id="certBack">العودة إلى المطار</button></div>
+  <div class="cert-bar"><b>وثيقة الشرف والإنجاز</b><button class="btn btn-ghost exit-btn2" data-exit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>خروج ولعبة جديدة</button><button class="btn btn-gold" id="certPdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke="#5a3300" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الجواز PDF</button><button class="btn btn-tq" id="certPrintBtn"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H4v-7h16v7h-2M7 14h10v7H7z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>طباعة الجواز</button><button class="btn btn-ghost" id="certJpg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#0b3350" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#0b3350"/><path d="M4 18l6-5 4 3 3-2 4 4" fill="none" stroke="#0b3350" stroke-width="2"/></svg>حفظ صورة</button><button class="btn btn-ghost" id="certBack">العودة إلى المطار</button></div>
   <div class="cert-stage" id="certStage"><div class="pass3d closed" id="pass3d"><canvas id="certCv" width="2970" height="2100" aria-label="جواز سفر الأثر ووثيقة الشرف والإنجاز"></canvas>
    <div class="pcover"><div class="pc-front"><span class="pc-emb"></span><b>جواز سفر الأثر</b><em>وَثِيقَةُ الشَّرَفِ وَالإِنْجَازِ</em><small>مدارس الدر المنثور · رحّال القيم</small><i class="glint"></i></div><div class="pc-back"></div></div></div></div>
  </section>
@@ -981,6 +994,7 @@ body.view-mode #certBack{display:none}
 <!-- modals -->
 <div class="modal" id="m-pass" role="dialog" aria-modal="true" aria-label="جواز السفر"><div class="pp" id="ppBody"></div></div>
 <div class="modal" id="m-board" role="dialog" aria-modal="true" aria-label="بطاقة الصعود"><div id="bpBody" style="width:min(920px,100%)"></div></div>
+<div class="modal" id="m-exit" role="dialog" aria-modal="true" aria-label="خروج"><div class="card sheet exit-box"><div class="ex-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></div><h3>الخروج وبدء لعبة جديدة</h3><p>سيخرج <b id="exName"></b> من اللعبة، وتبدأ لعبة جديدة من البداية لطالب جديد.</p><small>نتائج هذا الطالب محفوظة في سجل المعلمة، لكن تقدّمه سيُمسح من هذا الجهاز.</small><div class="acts"><button class="btn btn-ghost" data-exno>لا، أكمل اللعب</button><button class="btn btn-gold" data-exyes>نعم، خروج ولعبة جديدة</button></div></div></div>
 <div class="modal" id="m-set" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="card sheet" id="setBody"></div></div>
 <div id="slam" aria-live="polite"></div>
 <div id="toast" role="status"></div>
@@ -1963,7 +1977,7 @@ function renderLounge(){
  $('#hudName').textContent=S.name;$('#hudAv').innerHTML=avatar(S.avatar,'bust');
  $('#travAv').innerHTML=avatar(S.avatar,'bust');$('#travName').textContent=S.name;
  const n=doneCount();
- $('#travRank').textContent=n===10?'سفير القيم':n>=5?'رحّال متمرّس':n>=1?'رحّال منطلق':(S.avatar==='girl'?'رحّالة مبتدئة':'رحّال مبتدئ');
+ {const g=S.avatar==='girl';$('#travRank').textContent=n===10?(g?'سفيرة القيم':'سفير القيم'):n>=5?(g?'رحّالة متمرّسة':'رحّال متمرّس'):n>=1?(g?'رحّالة منطلقة':'رحّال منطلق'):(g?'رحّالة مبتدئة':'رحّال مبتدئ')}
  $('#progBar').style.width=(n*10)+'%';$('#progTxt').textContent=`${n} / 10`;
  $('#progDots').innerHTML=DESTS.map(d=>`<span class="${isDone(d.id)?'on':''}" title="${esc(d.name)}"></span>`).join('');
  $('#rows').innerHTML=DESTS.map((d,i)=>{const st=status(d);
@@ -1975,7 +1989,7 @@ function renderLounge(){
   <div class="val">قيمة هذه الرحلة: ${esc(nx.value)}</div>
   <span class="k">خريطة رحلتك</span><div class="route">${DESTS.map(d=>flag(d.id).replace('class="flg"',`class="flg ${isDone(d.id)?'':d===nx?'cur':'lk'}"`)).join('')}</div>
   <div class="btns"><button class="btn btn-gold" data-board="${nx.id}"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>احصل على بطاقة الصعود</button><button class="btn btn-ghost" data-pass>جواز السفر</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`
-  :`<span class="k">أتممت الرحلة كاملة</span><div class="dest"><b>سفير القيم</b></div><div class="val">جمعت أختام الدول العشر. أثرك الطيب وصل إلى كل مكان!</div><div class="btns"><button class="btn btn-gold" data-final>وثيقة الشرف والإنجاز</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`;
+  :`<span class="k">${S.avatar==='girl'?'أتممتِ':'أتممتَ'} الرحلة كاملة</span><div class="dest"><b>${S.avatar==='girl'?'سفيرة القيم وصانعة الأثر':'سفير القيم وصانع الأثر'}</b></div><div class="val">جمعت أختام الدول العشر. أثرك الطيب وصل إلى كل مكان!</div><div class="btns"><button class="btn btn-gold" data-final>وثيقة الشرف والإنجاز</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`;
 }
 $('#rows').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const d=DESTS.find(x=>x.id===r.dataset.id),st=status(d);
  if(st==='lock'){Sfx.err();const p=DESTS.slice(0,d.no-1).find(x=>!isDone(x.id));toast(`رحلة ${d.name} مغلقة. أكمل رحلة ${p.name} أولًا.`,'i-lock');return}
@@ -2586,6 +2600,11 @@ function showSettings(){
  $('#zadUrlIn').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^https:\/\/\S+$/.test(v)){toast('الرابط يجب أن يبدأ بـ https://','i-x');return}S.zadUrl=v;Store.save();certCanvas=null;toast(v?'حُفظ رابط زاد الرحّال':'سيُستخدم الرابط الافتراضي','i-check')});
  $('#shareBaseIn').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^https:\/\//.test(v)){toast('الرابط يجب أن يبدأ بـ https://','i-x');return}S.shareBase=v;Store.save();toast(v?'حُفظ رابط اللعبة':'حُذف الرابط','i-check')});
 }
+document.addEventListener('click',e=>{if(e.target.closest('[data-exit]')){Sfx.click();$('#exName').textContent=S.name||'الرحّال';openM('m-exit')}});
+$('#m-exit').addEventListener('click',e=>{
+ if(e.target.closest('[data-exno]')||e.target===e.currentTarget){Sfx.click();closeM('m-exit');return}
+ if(e.target.closest('[data-exyes]')){Sfx.click();try{flushSheet()}catch(_){}if(eng){eng.destroy();eng=null}Store.reset();certCanvas=null;pickAv='';document.querySelectorAll('.conf').forEach(c=>c.remove());closeM('m-exit');renderStart();go('s-start');toast('بدأت لعبة جديدة، أهلًا بالرحّال الجديد!','i-check')}
+});
 $('#m-set').addEventListener('click',e=>{
  const t=e.target.closest('[data-t]');if(t){const k=t.dataset.t;S[k]=!S[k];Store.save();t.setAttribute('aria-pressed',S[k]);syncSnd();Sfx.click()}
  if(e.target.closest('[data-close]'))closeM('m-set');
