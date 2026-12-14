@@ -604,6 +604,140 @@ body.view-mode #certBack{display:none}
  .bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+/*ZAD-CSS-START*/
+.zc{position:relative;background:linear-gradient(180deg,#fffdf6,#f8efd9);border-radius:22px;padding:16px 16px 14px;box-shadow:0 0 0 2px #e3c77a,0 0 0 6px #0b5a62,0 0 0 8px #d8b24c,0 18px 34px -14px rgba(6,48,53,.5);direction:rtl;text-align:right;color:#1f1b14}
+.zc::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(184,140,40,.45);border-radius:16px;pointer-events:none}
+.zc-hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.zc-flag{flex:none;width:66px;height:44px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #d8b24c,0 4px 10px rgba(0,0,0,.2)}
+.zc-flag svg{width:100%;height:100%;display:block}
+.zc-hd>div{flex:1;min-width:0}
+.zc-hd small{display:block;font:800 12px Cairo,sans-serif;color:#8a6a1f}
+.zc-hd b{display:block;font:400 30px/1.1 Lalezar,Cairo,sans-serif;color:#0a4f55}
+.zc-hd em{font:700 20px/1.5 Amiri,serif;font-style:normal;color:#7a4f00}
+.zc .deed{flex:none;width:64px;height:64px;background:radial-gradient(circle,#fff,#fdf2d2);border-radius:50%;padding:6px;box-shadow:inset 0 0 0 2px #edd38a}
+.zc-b{border-radius:16px;padding:9px 13px 10px;margin-top:9px}
+.zc-b h4,.zc-tip h4{margin:0 0 2px;font:700 18px/1.4 Amiri,serif;display:inline-block;padding:0 10px;border-radius:99px}
+.zc-b p,.zc-tip p{margin:0;font:700 clamp(20px,2.1vw,24px)/1.75 Amiri,serif}
+.zc-b.q{background:linear-gradient(180deg,#fff6d6,#ffe9a6);box-shadow:inset 0 0 0 1.5px #e8c25a}
+.zc-b.q h4{background:#c08a10;color:#fff}
+.zc-b.h{background:linear-gradient(180deg,#e9fbfa,#c9efee);box-shadow:inset 0 0 0 1.5px #7fcfd0}
+.zc-b.h h4{background:#0a6e76;color:#fff}
+.zc-b.h p{color:#053f44}
+.zc-b.h cite{display:block;font:700 15px Cairo,sans-serif;font-style:normal;color:#0a6e76;margin-top:2px}
+.zc-b.a{background:linear-gradient(180deg,#ecfbe9,#cdeec6);box-shadow:inset 0 0 0 1.5px #8fd08a}
+.zc-b.a h4{background:#2e7d32;color:#fff}
+.zc-b.a p{color:#14451a}
+.zc-tip{margin-top:9px;padding:8px 13px;border-radius:14px;border:2px dashed #e0c07a;background:#fffaf0}
+.zc-tip h4{background:#7a4f00;color:#fff;font-size:16px}
+.zc-tip p{font-size:clamp(18px,1.8vw,21px);color:#4a3400}
+/*ZAD-CSS-END*/
+/* ===== celebration on the 3D stage ===== */
+.rx-stage{overflow:hidden}
+.rx-stage.celebrating .rx-board .chr{opacity:0!important;transition:opacity .5s}
+.celeb{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;border-radius:inherit}
+.cb-light{position:absolute;inset:0;background:radial-gradient(55% 60% at 50% 80%,rgba(255,214,102,.62),rgba(255,196,70,.22) 45%,rgba(255,190,60,0) 72%),linear-gradient(180deg,rgba(255,236,170,.18),rgba(255,236,170,0) 40%);animation:cbFade .9s both}
+.cb-rays{position:absolute;left:50%;bottom:22%;width:150%;aspect-ratio:1;transform:translate(-50%,50%);background:repeating-conic-gradient(from 0deg,rgba(255,232,150,.42) 0 7deg,rgba(255,232,150,0) 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 62%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 62%);animation:cbSpin 40s linear infinite,cbFade 1.2s both}
+.cb-parts i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd75e 45%,rgba(242,180,40,0) 70%);animation:cbRise var(--t) linear var(--dl) infinite;opacity:.9}
+.cb-parts i.st{border-radius:0;background:#ffe27a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #ffd34d)}
+@keyframes cbRise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.95}100%{transform:translate(var(--dx),-115cqh) scale(1.1);opacity:0}}
+.celeb{container-type:size}
+@keyframes cbSpin{to{transform:translate(-50%,50%) rotate(360deg)}}
+@keyframes cbFade{from{opacity:0}}
+.cb-title{position:absolute;top:3%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:94%;text-align:center;animation:cbDrop .8s .3s cubic-bezier(.2,1.4,.4,1) both}
+.cb-title b{font:700 clamp(26px,4.2cqw,46px)/1.25 "Aref Ruqaa",Amiri,serif;color:#fff6d0;padding:6px 26px 10px;border-radius:18px;background:linear-gradient(180deg,rgba(10,79,85,.92),rgba(6,52,57,.92));box-shadow:0 0 0 2px #e6b844,0 0 0 5px rgba(10,79,85,.9),0 0 0 7px #e6b844,0 14px 30px -10px rgba(0,0,0,.5);text-shadow:0 2px 0 #4a2f00}
+.cb-title span{font:400 clamp(17px,2.4cqw,26px) Lalezar,Cairo,sans-serif;color:#6a3b00;background:linear-gradient(180deg,#fff0b0,#f2c84b);padding:3px 22px;border-radius:99px;box-shadow:0 4px 0 #b98410}
+@keyframes cbDrop{from{opacity:0;transform:translate(-50%,-40px) scale(.8)}}
+.cb-hero{position:absolute;left:50%;bottom:2%;height:64%;aspect-ratio:.68;transform:translateX(-50%)}
+.cb-glow{position:absolute;left:50%;bottom:0;width:120%;height:22%;transform:translate(-50%,40%);background:radial-gradient(closest-side,rgba(255,226,120,.95),rgba(255,200,70,.35) 60%,transparent);border-radius:50%}
+.cb-turn{position:absolute;right:0;bottom:0;height:72%;aspect-ratio:200/230;transform-origin:50% 100%;animation:cbTurn 1s .15s cubic-bezier(.3,1.25,.5,1) both,cbBob 2.2s 1.3s ease-in-out infinite}
+.cb-turn .av{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px rgba(255,214,102,.9)) drop-shadow(0 8px 10px rgba(80,50,0,.3))}
+@keyframes cbTurn{0%{transform:perspective(700px) rotateY(80deg) scale(.92);filter:brightness(.75)}60%{transform:perspective(700px) rotateY(-8deg) scale(1.03)}100%{transform:perspective(700px) rotateY(0) scale(1)}}
+@keyframes cbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
+.cb-pole{position:absolute;inset:0;animation:cbRaise .9s .9s cubic-bezier(.2,1.3,.4,1) both;transform-origin:22% 70%}
+@keyframes cbRaise{from{opacity:0;transform:translateY(18%) rotate(-12deg)}}
+.cb-pole .pole{position:absolute;left:20%;bottom:30%;top:1.5%;width:2.6%;border-radius:99px;background:linear-gradient(90deg,#7a5208,#f7dc8a 45%,#b8860b);box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3}
+.cb-pole .knob{position:absolute;left:18.9%;top:0;width:4.8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d0,#e6b844 55%,#8a5a00);z-index:4}
+.cb-fl{position:absolute;left:22.4%;top:3.5%;width:66%;transform-origin:0 0;animation:cbUnfurl 1s 1.35s cubic-bezier(.2,1.2,.4,1) both;z-index:2}
+@keyframes cbUnfurl{from{transform:scaleX(.05) scaleY(.4);opacity:0}}
+.wflag{position:relative;display:flex;direction:ltr;width:100%;aspect-ratio:3/2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
+.wflag span{position:relative;flex:1 1 0;height:100%;overflow:hidden;margin-right:-1px;animation:wfWave 1.7s ease-in-out infinite;animation-delay:calc(var(--k) * -.055s)}
+.wflag::after{content:"";position:absolute;inset:-3% 0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(255,255,255,.18) 25%,rgba(0,0,0,.16) 50%,rgba(255,255,255,.18) 75%,rgba(0,0,0,.16));background-size:200% 100%;mix-blend-mode:soft-light;animation:wfFold 1.7s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 12%);mask:linear-gradient(90deg,transparent,#000 12%)}
+@keyframes wfFold{to{background-position:-100% 0}}
+.wflag span:first-child{border-radius:2px 0 0 2px}
+.wflag span i{position:absolute;top:0;height:100%;display:block}
+.wflag span i svg{width:100%;height:100%;display:block}
+@keyframes wfWave{0%,100%{transform:translateY(calc(var(--k) * -.16%))}50%{transform:translateY(calc(var(--k) * .16%))}}
+@keyframes wfShade{0%,100%{filter:brightness(.86)}50%{filter:brightness(1.12)}}
+.cb-name{position:absolute;right:4%;bottom:-1%;display:flex;align-items:center;gap:6px;padding:3px 12px 3px 8px;border-radius:99px;background:rgba(255,253,243,.95);box-shadow:0 0 0 2px #e6b844,0 6px 14px rgba(0,0,0,.2);font:400 clamp(16px,2.2cqw,22px) Lalezar,Cairo;color:#0a4f55;animation:cbFade .6s 1.6s both;z-index:5}
+.cb-name .flg{width:28px;height:19px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){.wflag span,.cb-rays,.cb-parts i,.cb-turn{animation:none!important}}
+
+/* ===== three value cards beside the traveller ===== */
+.win2{width:min(600px,100%);gap:10px;margin:auto 0}
+.rx-cover:has(.win2){align-items:flex-start;background:linear-gradient(180deg,#eef9ff,#fff8e8)}
+.pp.zmode .zb-hd{padding-left:62px}
+.vcards{display:flex;flex-direction:column;gap:10px}
+.vc{position:relative;border-radius:20px;padding:12px 16px 13px;animation:vcIn .7s var(--d,0s) cubic-bezier(.2,1.2,.4,1) both;box-shadow:0 0 0 2px rgba(255,255,255,.7) inset,0 10px 22px -12px rgba(0,0,0,.35)}
+.vc::after{content:"";position:absolute;inset:5px;border-radius:15px;border:1.5px solid rgba(255,255,255,.55);pointer-events:none}
+.vc h4{margin:0 0 4px;display:inline-flex;align-items:center;gap:6px;font:700 19px/1.5 Amiri,serif;padding:0 14px;border-radius:99px;color:#fff}
+.vc h4::before{content:"✦";font-size:13px;color:#ffe38a}
+.vc p{margin:0;font:700 clamp(21px,1.75vw,26px)/1.85 Amiri,serif}
+.vc cite{display:block;font:800 15px Cairo,sans-serif;font-style:normal;margin-top:2px;opacity:.85}
+.vc.q{background:linear-gradient(160deg,#fff8dc,#ffe7a0 60%,#ffd76b);color:#4e2f00;box-shadow:0 0 0 2px #e6b844,0 10px 22px -12px rgba(150,100,0,.6)}
+.vc.q h4{background:linear-gradient(180deg,#d9a21c,#a87300)}
+.vc.h{background:linear-gradient(160deg,#eafcfb,#c4efed 60%,#9fe2df);color:#053f44;box-shadow:0 0 0 2px #2fa3a8,0 10px 22px -12px rgba(5,80,85,.6)}
+.vc.h h4{background:linear-gradient(180deg,#10868f,#075a61)}
+.vc.h cite{color:#075a61}
+.vc.a{background:linear-gradient(160deg,#effce9,#cdf0c3 60%,#aee3a0);color:#14451a;box-shadow:0 0 0 2px #4caf50,0 10px 22px -12px rgba(20,90,30,.6)}
+.vc.a h4{background:linear-gradient(180deg,#43a047,#2e7d32)}
+@keyframes vcIn{from{opacity:0;transform:translateX(-30px) scale(.96)}}
+.wstamp .ppdest{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:8px 4px;border-radius:12px;background:linear-gradient(180deg,#0f7f88,#0a4f55);box-shadow:0 0 0 2px #e6b844;color:#ffe9a6;font:800 11px Cairo;transition:transform .3s}
+.wstamp .ppdest svg{width:34px;height:34px}
+.wstamp .ppdest.got{animation:ppGot .8s}
+@keyframes ppGot{30%{transform:scale(1.25) rotate(-4deg);box-shadow:0 0 0 3px #ffe08a,0 0 24px #ffd34d}}
+.stamp.flying{pointer-events:none}
+.wzad{font:700 15px/1.6 Cairo;color:#7a4f00;background:#fff7dc;border-radius:12px;padding:6px 12px;box-shadow:inset 0 0 0 1.5px #ecd08a}
+
+/* ===== flight board: faded flags until the trip is done ===== */
+#rows .row .dst .flg{transition:filter .4s,opacity .4s,box-shadow .4s}
+#rows .row:not(.st-done) .dst .flg{filter:grayscale(.9) brightness(1.1);opacity:.42}
+#rows .row.st-open .dst .flg{opacity:.6}
+#rows .row.st-done .dst .flg{filter:none;opacity:1;border-radius:3px;box-shadow:0 0 0 2px #f2c84b,0 0 0 3.5px #9a6a08,0 0 10px rgba(255,205,70,.9)}
+
+/* ===== زاد الرحّال booklet (inside the passport) ===== */
+.zad-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px 14px;border:0;border-radius:16px;cursor:pointer;text-align:right;background:linear-gradient(135deg,#0b5a62,#063a40);color:#ffe9a6;box-shadow:0 0 0 2px #e6b844,0 8px 18px -8px rgba(0,0,0,.5);font-family:inherit}
+.zad-btn svg{width:40px;height:40px;flex:none}
+.zad-btn b{display:block;font:700 19px/1.4 Amiri,serif}
+.zad-btn small{font:800 13px Cairo;color:#cfe9e8}
+.pp.zmode{width:min(760px,96vw)}
+.zbook{display:flex;flex-direction:column;gap:12px;padding:6px 2px}
+.zb-hd{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#0b5a62,#063a40);box-shadow:0 0 0 2px #e6b844;color:#ffe9a6}
+.zb-hd>svg{width:48px;height:48px;flex:none}
+.zb-hd>div{flex:1}
+.zb-hd b{display:block;font:700 clamp(20px,2.4vw,27px)/1.35 Amiri,serif}
+.zb-hd small{font:800 13px Cairo;color:#cfe9e8}
+.zb-hd .btn{font-size:14px;padding:6px 12px;background:#fff;color:#0a4f55}
+.zb-tabs{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.zt{border:0;background:#fff;border-radius:10px;padding:5px 3px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 0 0 1.5px #e7dcc0;font:800 10.5px Cairo;color:#8a7a5a;font-family:Cairo}
+.zt svg{width:100%;aspect-ratio:3/2;height:auto;border-radius:3px;filter:grayscale(.9);opacity:.45}
+.zt.on svg{filter:none;opacity:1}
+.zt.on{color:#0a4f55}
+.zt.cur{box-shadow:0 0 0 2.5px #e6b844,0 6px 12px -4px rgba(180,130,20,.6);transform:translateY(-2px)}
+.zb-page .zc{animation:zFlip .55s cubic-bezier(.2,1,.3,1)}
+@keyframes zFlip{from{opacity:0;transform:perspective(900px) rotateY(-22deg) translateX(-20px)}}
+.zc-lock .zl{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 10px 26px;text-align:center;color:#8a7a5a}
+.zc-lock .zl svg{width:46px;height:46px;color:#c9b380}
+.zc-lock .zl b{font:400 26px Lalezar,Cairo;color:#6b5a38}
+.zc-lock .zl p{margin:0;font:700 20px Amiri,serif}
+.zc-lock .zc-flag{filter:grayscale(.85);opacity:.6}
+.zb-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zb-nav span{font:900 18px Cairo;color:#0a4f55}
+.zb-nav .btn{font-size:16px;padding:8px 18px}
+.zb-nav .btn[disabled]{opacity:.4;pointer-events:none}
+.zb-done{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:linear-gradient(180deg,#fff3c4,#ffe08a);box-shadow:0 0 0 2px #e6b844;color:#5a3a00}
+.zb-done svg{width:40px;height:40px;flex:none}
+.zb-done p{margin:0;font:700 21px Amiri,serif}
+@media (max-width:640px){.zb-tabs{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
@@ -1391,7 +1525,7 @@ RahhalEngine.addArt({...P,...I,...T,...D});
    Rahhal.BlockEngine.mount(...) — تظهر تلقائيًا زر «ابدأ التحدي».
    ===================================================================== */
 const DESTS = [
- {id:'jo',name:'الأردن',city:'عمّان',code:'AMM',gate:'A1',time:'08:00',value:'الانتماء للوطن',color:'#ce1126',scene:'petra'},
+ {id:'jo',name:'الأردن',city:'عمّان',code:'AMM',gate:'A1',time:'08:00',value:'الانتماء وعمارة الأرض',color:'#ce1126',scene:'petra'},
  {id:'eg',name:'مصر',city:'القاهرة',code:'CAI',gate:'A3',time:'08:40',value:'الرحمة',color:'#c09300',scene:'pyramids'},
  {id:'sa',name:'السعودية',city:'الرياض',code:'RUH',gate:'B2',time:'09:15',value:'العطاء',color:'#006c35',scene:'city'},
  {id:'ma',name:'المغرب',city:'الرباط',code:'RBA',gate:'B5',time:'09:50',value:'الإحسان',color:'#c1272d',scene:'city'},
@@ -1411,7 +1545,7 @@ const fresh=()=>JSON.parse(JSON.stringify(DEF));
 const Store={
  load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.v===1?{...fresh(),...s}:fresh()}catch(e){return fresh()}},
  save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},
- reset(){S={...fresh(),sound:S.sound,shareBase:S.shareBase||'',sheetUrl:S.sheetUrl||''};this.save()}
+ reset(){S={...fresh(),sound:S.sound,shareBase:S.shareBase||'',sheetUrl:S.sheetUrl||'',zadUrl:S.zadUrl||''};this.save()}
 };
 let S=Store.load();
 
@@ -1622,24 +1756,66 @@ const Sfx={ctx:null,
  engine(){if(!S.sound)return;try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();const c=this.ctx,t=c.currentTime,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(60,t);o.frequency.exponentialRampToValueAtTime(240,t+3.6);f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.6);g.gain.linearRampToValueAtTime(.0001,t+4.1);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+4.2)}catch(e){}}
 };
 
-/* ---------- art: flags ---------- */
+/*ZAD-DATA-START*/
+/* ---------- art: official flags (3:2 viewBox 30×20, shared by the game and زاد الرحّال) ---------- */
 const star=(cx,cy,R,r,n,rot=-90)=>{const p=[];for(let i=0;i<n*2;i++){const a=(rot+i*180/n)*Math.PI/180,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return p.join(' ')};
 const pent=(cx,cy,R)=>[0,1,2,3,4].map(i=>{const a=(-90+i*144)*Math.PI/180;return (cx+R*Math.cos(a)).toFixed(2)+','+(cy+R*Math.sin(a)).toFixed(2)}).join(' ');
 const qaZig=(()=>{let d='M0 0H8';for(let i=0;i<9;i++){const y=i*20/9;d+=` L11 ${(y+10/9).toFixed(2)} L8 ${(y+20/9).toFixed(2)}`}return d+' H0Z'})();
 const tri3=(a,b,c)=>`<rect width="30" height="20" fill="${b}"/><rect width="30" height="6.67" fill="${a}"/><rect y="13.33" width="30" height="6.67" fill="${c}"/>`;
 const FLAGS={
  jo:()=>tri3('#000','#fff','#007a3d')+`<path d="M0 0L15 10L0 20Z" fill="#ce1126"/><polygon points="${star(5,10,2.1,.95,7)}" fill="#fff"/>`,
- eg:()=>tri3('#ce1126','#fff','#000')+`<path d="M15 7.3l1.7 1.1-.4 2.6-1.3 1.2-1.3-1.2-.4-2.6z" fill="#c09300"/>`,
- sa:()=>`<rect width="30" height="20" fill="#006c35"/><path d="M8.5 8.6q1.5-1.6 3 0t3 0 3 0 3 0 3 0" stroke="#fff" stroke-width=".9" fill="none"/><path d="M9 13h11.5l1.3-.7" stroke="#fff" stroke-width=".8" fill="none"/>`,
+ eg:()=>tri3('#ce1126','#fff','#000')+`<g fill="#c09300"><path d="M15 6.9c.5 0 .8.4.7.9l-.2.5h.6l-.4.4h-1.4l-.4-.4h.6l-.2-.5c-.1-.5.2-.9.7-.9z"/><path d="M13.6 8.6c-1.2-.5-2.6-.3-3.4.4l.6.3-.5.5.8.1-.3.6 1 .1-.1.6 1.2-.2.7-.6z"/><path d="M16.4 8.6c1.2-.5 2.6-.3 3.4.4l-.6.3.5.5-.8.1.3.6-1 .1.1.6-1.2-.2-.7-.6z"/><path d="M13.7 8.7h2.6l-.2 2.6-1.1 1-1.1-1z"/><path d="M13.4 12.2h3.2v.8h-3.2z"/></g><path d="M14.25 9.2h1.5v1.9l-.75.6-.75-.6z" fill="#fff"/><path d="M14.6 9.2v2.2M15.4 9.2v2.2" stroke="#ce1126" stroke-width=".3"/>`,
+ sa:()=>`<rect width="30" height="20" fill="#006c35"/><text x="15" y="9.2" text-anchor="middle" direction="rtl" font-family="Amiri,'Aref Ruqaa',serif" font-weight="700" font-size="3.4" fill="#fff" textLength="18" lengthAdjust="spacingAndGlyphs">لا إله إلا الله محمد رسول الله</text><path d="M8.2 12.9h12.6l1.4-.6-1 1.1H8.2z" fill="#fff"/><path d="M8.2 12.8v1.1M9 12.9h-.8" stroke="#fff" stroke-width=".45"/>`,
  ma:()=>`<rect width="30" height="20" fill="#c1272d"/><polygon points="${pent(15,10.3,4.4)}" fill="none" stroke="#006233" stroke-width=".85" stroke-linejoin="round"/>`,
  ps:()=>tri3('#000','#fff','#007a3d')+`<path d="M0 0L13 10L0 20Z" fill="#ce1126"/>`,
  qa:()=>`<rect width="30" height="20" fill="#8a1538"/><path d="${qaZig}" fill="#fff"/>`,
- iq:()=>tri3('#ce1126','#fff','#000')+`<path d="M10.5 11.2q1-1.6 2 0M14 9v2.6M16 9v2.6q1.6.2 2.6-1.6" stroke="#007a3d" stroke-width=".8" fill="none" stroke-linecap="round"/>`,
- om:()=>`<rect width="30" height="20" fill="#db161b"/><rect x="8" width="22" height="6.67" fill="#fff"/><rect x="8" y="13.33" width="22" height="6.67" fill="#008000"/><path d="M2 2.4l3.6 3.6M5.6 2.4L2 6" stroke="#fff" stroke-width=".7"/><circle cx="3.8" cy="4.2" r="1" fill="#fff"/>`,
- lb:()=>`<rect width="30" height="20" fill="#fff"/><rect width="30" height="5" fill="#ed1c24"/><rect y="15" width="30" height="5" fill="#ed1c24"/><path d="M15 5.6l3 4.2h-1.4l2.6 3.4H11l2.6-3.4h-1.4z" fill="#00a651"/><rect x="14.5" y="13" width="1" height="1.6" fill="#00a651"/>`,
+ iq:()=>tri3('#ce1126','#fff','#000')+`<text x="15" y="11.6" text-anchor="middle" direction="rtl" font-family="'Aref Ruqaa',Amiri,serif" font-weight="700" font-size="4.3" fill="#007a3d" textLength="12.5" lengthAdjust="spacingAndGlyphs">الله أكبر</text>`,
+ om:()=>`<rect width="30" height="20" fill="#db161b"/><rect x="8" width="22" height="6.67" fill="#fff"/><rect x="8" y="13.33" width="22" height="6.67" fill="#008000"/><g stroke="#fff" stroke-width=".45" stroke-linecap="round" fill="none"><path d="M1.6 1.6l4.4 4.6M6 1.6L1.6 6.2"/><path d="M3.8 1.4v2.2q.9.6 0 1.6q-.9 .9 0 1.8"/></g><path d="M3.3 1.1h1v.7h-1z" fill="#fff"/><path d="M2.9 3.4h1.8" stroke="#fff" stroke-width=".4"/>`,
+ lb:()=>`<rect width="30" height="20" fill="#fff"/><rect width="30" height="5" fill="#ed1c24"/><rect y="15" width="30" height="5" fill="#ed1c24"/><path d="M15 5.6l1.4 1.8h-.7l1.9 2h-1l2.2 2.1h-1.2l2.3 2h-9.8l2.3-2h-1.2l2.2-2.1h-1l1.9-2h-.7z" fill="#00a651"/><rect x="14.55" y="13.4" width=".9" height="1.6" fill="#00a651"/>`,
  tn:()=>`<rect width="30" height="20" fill="#e70013"/><circle cx="15" cy="10" r="5" fill="#fff"/><circle cx="15" cy="10" r="3.75" fill="#e70013"/><circle cx="15.95" cy="10" r="3" fill="#fff"/><polygon points="${star(15.9,10,1.85,.74,5,0)}" fill="#e70013"/>`
 };
 const flag=id=>`<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[id]()}<rect width="30" height="10" fill="#fff" opacity=".12"/></svg>`;
+const flagPlain=id=>`<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAGS[id]()}</svg>`;
+
+/* ---------- good-deed drawings (one per country) ---------- */
+const DEED={
+ jo:`<ellipse cx="32" cy="55" rx="22" ry="5" fill="#8b5a2b"/><path d="M32 54V30" stroke="#7a4a1d" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="24" r="13" fill="#4caf50"/><circle cx="23" cy="30" r="8" fill="#66bb6a"/><circle cx="41" cy="30" r="8" fill="#43a047"/><circle cx="27" cy="20" r="2.2" fill="#2e7d32"/><circle cx="37" cy="26" r="2.2" fill="#2e7d32"/><path d="M50 14l4 5h-3v7" stroke="#29b6f6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M47 30q1 3 0 5M51 32q1 3 0 5" stroke="#4fc3f7" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ eg:`<path d="M32 50C14 38 10 26 18 19c5-4 11-2 14 3 3-5 9-7 14-3 8 7 4 19-14 31z" fill="#ef5350"/><path d="M8 46q10 0 16 6l8 4h14q4 0 4-4" stroke="#f0b27a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M56 46q-10 0-16 6" stroke="#e5a26a" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#fff" opacity=".6"/>`,
+ sa:`<path d="M12 30h40l-5 24H17z" fill="#c8893d"/><path d="M12 30h40" stroke="#8d5a1f" stroke-width="3"/><path d="M18 30q14-26 28 0" stroke="#8d5a1f" stroke-width="3.5" fill="none"/><path d="M16 38h32M18 46h28" stroke="#a86b2a" stroke-width="2"/><ellipse cx="25" cy="27" rx="4" ry="5.5" fill="#6d3b12"/><ellipse cx="33" cy="26" rx="4" ry="5.5" fill="#7b4416"/><ellipse cx="41" cy="27" rx="4" ry="5.5" fill="#6d3b12"/>`,
+ ma:`<path d="M10 54h44" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/><g transform="translate(22 32)"><circle r="5" fill="#ffca28"/><g fill="#ec407a"><circle cy="-9" r="5"/><circle cy="9" r="5"/><circle cx="-9" r="5"/><circle cx="9" r="5"/></g><circle r="4" fill="#ffca28"/></g><path d="M22 41v13" stroke="#43a047" stroke-width="3"/><g transform="translate(44 36)"><g fill="#7e57c2"><circle cy="-7" r="4"/><circle cy="7" r="4"/><circle cx="-7" r="4"/><circle cx="7" r="4"/></g><circle r="3.5" fill="#fff59d"/></g><path d="M44 43v11" stroke="#43a047" stroke-width="3"/><path d="M50 14l3 3-8 8-3-3zM42 22l-4 6 6-4" fill="#29b6f6"/>`,
+ ps:`<rect x="14" y="20" width="36" height="34" rx="8" fill="#1e88e5"/><path d="M24 20v-5q8-6 16 0v5" stroke="#1565c0" stroke-width="4" fill="none"/><rect x="20" y="34" width="24" height="14" rx="4" fill="#42a5f5"/><path d="M32 45c-6-4-7-8-4-10 2-1 3 0 4 2 1-2 2-3 4-2 3 2 2 6-4 10z" fill="#ffeb3b"/><path d="M50 12l1.5 3.5 3.5 1.5-3.5 1.5L50 22l-1.5-3.5L45 17l3.5-1.5z" fill="#ffc107"/>`,
+ qa:`<path d="M12 50h24q3 0 3 3H9q0-3 3-3z" fill="#90a4ae"/><ellipse cx="24" cy="50" rx="11" ry="3" fill="#4fc3f7"/><path d="M40 54q-2-14 6-18l2-8 4 6 4-6 1 9q4 6 0 17z" fill="#ffb74d"/><circle cx="48" cy="38" r="1.4" fill="#4e342e"/><circle cx="54" cy="38" r="1.4" fill="#4e342e"/><path d="M50 42q1 1 2 0" stroke="#4e342e" stroke-width="1" fill="none"/><path d="M57 50q6 0 4-8" stroke="#ffb74d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 22q-4 6 0 9 4-3 0-9z" fill="#29b6f6"/>`,
+ iq:`<rect x="12" y="44" width="40" height="9" rx="2" fill="#e53935"/><rect x="15" y="35" width="36" height="9" rx="2" fill="#1e88e5"/><rect x="10" y="26" width="38" height="9" rx="2" fill="#43a047"/><path d="M14 30h30M18 39h28M16 48h32" stroke="#fff" stroke-width="1.4" opacity=".7"/><path d="M36 10l2.4 5 5.6.8-4 3.9 1 5.5L36 22.6 31 25.2l1-5.5-4-3.9 5.6-.8z" fill="#ffc107"/>`,
+ om:`<path d="M8 40q12-4 22 2l10 2" stroke="#f0b27a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M56 40q-12-4-22 2" stroke="#e5a26a" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="22" y="24" width="20" height="14" rx="3" fill="#8d6e63"/><path d="M22 29h20" stroke="#5d4037" stroke-width="2"/><circle cx="36" cy="33" r="2" fill="#ffca28"/><path d="M40 12l4 4 9-9" stroke="#43a047" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ lb:`<rect x="4" y="40" width="56" height="16" rx="3" fill="#ffe0a3"/><path d="M4 40q8-6 14 0t14 0 14 0 14 0" fill="#4fc3f7"/><circle cx="50" cy="14" r="6" fill="#ffca28"/><g transform="translate(26 26)" fill="none" stroke="#43a047" stroke-width="3" stroke-linecap="round"><path d="M-8 4l-4-7h8"/><path d="M8 4l4-7-4-7"/><path d="M0-12l-6 0 4 7"/></g><path d="M18 30l-4-1 2 4M34 30l4-1-2 4M26 14l3 3-4 1" fill="#43a047"/>`,
+ tn:`<path d="M6 38l12-10 10 6 8-2 10 6-8 10-8-2-6 4z" fill="#f0b27a"/><path d="M58 34L46 26l-10 6" stroke="#c98b55" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 34l8 8M24 38l7 7M20 42l6 6" stroke="#c98b55" stroke-width="2.5" stroke-linecap="round"/><path d="M28 10c-4-3-8 1-4 5l4 4 4-4c4-4 0-8-4-5z" fill="#ef5350"/><path d="M44 10c-3-2-6 1-3 4l3 3 3-3c3-3 0-6-3-4z" fill="#ec407a"/>`
+};
+const deedSvg=id=>`<svg class="deed" viewBox="0 0 64 64" aria-hidden="true">${DEED[id]}</svg>`;
+
+/* ---------- القيم والأحاديث والأثر (النصوص المعتمدة كما وردت، دون تعديل) ---------- */
+const VALS={
+ jo:{v:'الِانْتِمَاءُ وَعِمَارَةُ الْأَرْضِ',q:'وَطَنِي أَمَانَةٌ، وَعِمَارَةُ أَرْضِهِ مَسْؤُولِيَّتِي.',h:'«مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا، أَوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ، إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ».',src:'رواه البخاري ومسلم.',a:'غَرَسْتُ الْيَوْمَ شَجَرَةً، وَصَنَعْتُ لِلْغَدِ حَيَاةً.',tip:'أَسْقِي نَبْتَةً فِي بَيْتِي أَوْ مَدْرَسَتِي، وَأُحَافِظُ عَلَى نَظَافَةِ حَيِّي.'},
+ eg:{v:'الرَّحْمَةُ',q:'بِرَحْمَتِي تَزْهُو الْقُلُوبُ، وَبِعَطَائِي تَسْمُو النُّفُوسُ.',h:'«مَنْ لَا يَرْحَمْ لَا يُرْحَمْ».',src:'رواه البخاري ومسلم.',a:'مَدَدْتُ يَدَ الْعَوْنِ، فَأَزْهَرَتِ السَّعَادَةُ فِي قَلْبٍ.',tip:'أَبْتَسِمُ فِي وَجْهِ زَمِيلِي، وَأُسَاعِدُ مَنْ يَحْتَاجُ إِلَى عَوْنٍ.'},
+ sa:{v:'الْعَطَاءُ',q:'الْعَطَاءُ خَيْرٌ أَغْرِسُهُ، وَمَحَبَّةٌ أَحْصُدُهَا.',h:'«اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ».',src:'رواه البخاري ومسلم.',a:'حَوَّلْتُ أَوَامِرِي الْبَرْمَجِيَّةَ إِلَى سَلَالٍ تَحْمِلُ الْخَيْرَ وَالْأَمَلَ.',tip:'أُشَارِكُ زُمَلَائِي طَعَامِي وَأَدَوَاتِي، وَأَتَصَدَّقُ وَلَوْ بِالْقَلِيلِ.'},
+ ma:{v:'الْإِحْسَانُ',q:'الْإِحْسَانُ جَمَالٌ أَصْنَعُهُ أَيْنَمَا كُنْتُ.',h:'«إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ».',src:'رواه مسلم.',a:'بِإِحْسَانِي أَعَدْتُ لِلْمَكَانِ جَمَالَهُ، وَزَرَعْتُ فِيهِ الْبَهْجَةَ.',tip:'أُتْقِنُ وَاجِبَاتِي، وَأُرَتِّبُ غُرْفَتِي، وَأُحْسِنُ إِلَى كُلِّ مَنْ حَوْلِي.'},
+ ps:{v:'التَّكَافُلُ',q:'بِتَكَافُلِنَا نَبْنِي الْأَمَلَ، وَبِعِلْمِنَا نَصْنَعُ الْمُسْتَقْبَلَ.',h:'«وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ».',src:'رواه مسلم.',a:'حَمَلْتُ الْعِلْمَ فِي حَقِيبَةٍ، وَزَرَعْتُ الْأَمَلَ فِي قَلْبٍ.',tip:'أَشْرَحُ الدَّرْسَ لِزَمِيلِي، وَأُهْدِي قَلَمًا أَوْ كِتَابًا لِمَنْ يَحْتَاجُهُ.'},
+ qa:{v:'الرِّفْقُ بِالْحَيَوَانِ',q:'الرِّفْقُ بِالْمَخْلُوقَاتِ دَلِيلُ نُبْلِ الْأَخْلَاقِ.',h:'«فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ».',src:'رواه البخاري ومسلم.',a:'بِرِفْقِي رَوَيْتُ ظَمَأً، وَمَنَحْتُ مَخْلُوقًا عِنَايَةً وَأَمَانًا.',tip:'أَضَعُ الْمَاءَ لِلطُّيُورِ فِي الصَّيْفِ، وَلَا أُؤْذِي حَيَوَانًا أَبَدًا.'},
+ iq:{v:'تَقْدِيرُ الْعِلْمِ',q:'الْعِلْمُ نُورٌ، وَالْمَعْرِفَةُ كَنْزٌ أَصُونُهُ.',h:'«وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ».',src:'رواه مسلم.',a:'رَتَّبْتُ كُتُبًا، وَفَتَحْتُ لِلْعُقُولِ أَبْوَابَ الْمَعْرِفَةِ.',tip:'أَقْرَأُ كُلَّ يَوْمٍ صَفْحَةً مُفِيدَةً، وَأُحَافِظُ عَلَى كُتُبِي.'},
+ om:{v:'الْأَمَانَةُ',q:'الْأَمَانَةُ مِيزَانُ أَخْلَاقِي، وَعُنْوَانُ ثِقَةِ الْآخَرِينَ بِي.',h:'«أَدِّ الْأَمَانَةَ إِلَى مَنِ ائْتَمَنَكَ، وَلَا تَخُنْ مَنْ خَانَكَ».',src:'رواه أبو داود والترمذي، وحسّنه الترمذي.',a:'أَعَدْتُ حَقًّا، وَرَسَمْتُ بِأَمَانَتِي أَجْمَلَ صُوَرِ الثِّقَةِ.',tip:'أُعِيدُ مَا أَسْتَعِيرُهُ فِي وَقْتِهِ، وَأَصْدُقُ فِي قَوْلِي وَعَمَلِي.'},
+ lb:{v:'الْمُحَافَظَةُ عَلَى الْبِيئَةِ',q:'بِيئَتِي إِرْثٌ أَصُونُهُ لِأَجْيَالِ الْغَدِ.',h:'«وَتُمِيطُ الْأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ».',src:'رواه البخاري ومسلم.',a:'بِبَرْمَجَتِي أَعَدْتُ لِلشَّاطِئِ نَقَاءَهُ وَجَمَالَهُ.',tip:'أَضَعُ النُّفَايَاتِ فِي مَكَانِهَا، وَأُطْفِئُ الْأَنْوَارَ وَأُغْلِقُ الصُّنْبُورَ.'},
+ tn:{v:'احْتِرَامُ الْآخَرِينَ',q:'بِاحْتِرَامِي لِلْآخَرِينَ يَسْمُو خُلُقِي وَيَرْتَقِي مُجْتَمَعِي.',h:'«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ».',src:'رواه البخاري ومسلم.',a:'صَنَعْتُ نِظَامًا، وَنَشَرْتُ احْتِرَامًا، وَتَرَكْتُ أَثَرًا.',tip:'أَنْتَظِرُ دَوْرِي بِهُدُوءٍ، وَأَسْتَمِعُ لِلْمُتَحَدِّثِ، وَأَسْتَأْذِنُ قَبْلَ أَنْ آخُذَ.'}
+};
+const ZAD_INTRO='انتهت رحلتنا البرمجية، ولكن رحلة القيم لا تنتهي؛ فليكن هدي النبي ﷺ زادنا، والعمل الصالح طريقنا، والأثر الطيب بصمتنا في الحياة.';
+const ZAD_COUNTRIES=[['jo','الأردن'],['eg','مصر'],['sa','السعودية'],['ma','المغرب'],['ps','فلسطين'],['qa','قطر'],['iq','العراق'],['om','عُمان'],['lb','لبنان'],['tn','تونس']];
+/* one card (used in the in-game booklet and on the public page) */
+function zadCard(id,name,no){const V=VALS[id];return `<article class="zc" style="--n:'${no}'">
+ <header class="zc-hd"><span class="zc-flag">${flagPlain(id)}</span><div><small>الرحلة ${no} من 10</small><b>${name}</b><em>${V.v}</em></div>${deedSvg(id)}</header>
+ <section class="zc-b q"><h4>قِيمَةٌ أَحْمِلُهَا</h4><p>${V.q}</p></section>
+ <section class="zc-b h"><h4>مِنْ هَدْيِ النَّبِيِّ ﷺ</h4><p>${V.h}</p><cite>${V.src}</cite></section>
+ <section class="zc-b a"><h4>أَثَرٌ أَتْرُكُهُ</h4><p>${V.a}</p></section>
+ <section class="zc-tip"><h4>أُطَبِّقُهَا فِي يَوْمِي</h4><p>${V.tip}</p></section>
+</article>`}
+/*ZAD-DATA-END*/
 
 /* ---------- art: characters ---------- */
 const CHR={boy:{w:251,h:460},girl:{w:248,h:460}};
@@ -1792,13 +1968,13 @@ function renderLounge(){
   <div class="dest">${flag(nx.id)}<div><b>${esc(nx.name)}</b><div style="font-weight:700;color:#35617c">${esc(nx.city)} · رحلة <span dir="ltr">${nx.flight}</span></div></div></div>
   <div class="val">قيمة هذه الرحلة: ${esc(nx.value)}</div>
   <span class="k">خريطة رحلتك</span><div class="route">${DESTS.map(d=>flag(d.id).replace('class="flg"',`class="flg ${isDone(d.id)?'':d===nx?'cur':'lk'}"`)).join('')}</div>
-  <div class="btns"><button class="btn btn-gold" data-board="${nx.id}"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>احصل على بطاقة الصعود</button><button class="btn btn-ghost" data-pass>جواز السفر</button></div>`
-  :`<span class="k">أتممت الرحلة كاملة</span><div class="dest"><b>سفير القيم</b></div><div class="val">جمعت أختام الدول العشر. أثرك الطيب وصل إلى كل مكان!</div><div class="btns"><button class="btn btn-gold" data-final>وثيقة الشرف والإنجاز</button></div>`;
+  <div class="btns"><button class="btn btn-gold" data-board="${nx.id}"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>احصل على بطاقة الصعود</button><button class="btn btn-ghost" data-pass>جواز السفر</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`
+  :`<span class="k">أتممت الرحلة كاملة</span><div class="dest"><b>سفير القيم</b></div><div class="val">جمعت أختام الدول العشر. أثرك الطيب وصل إلى كل مكان!</div><div class="btns"><button class="btn btn-gold" data-final>وثيقة الشرف والإنجاز</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`;
 }
 $('#rows').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const d=DESTS.find(x=>x.id===r.dataset.id),st=status(d);
  if(st==='lock'){Sfx.err();const p=DESTS.slice(0,d.no-1).find(x=>!isDone(x.id));toast(`رحلة ${d.name} مغلقة. أكمل رحلة ${p.name} أولًا.`,'i-lock');return}
  showBoarding(d)});
-$('#nextCard').addEventListener('click',e=>{if(e.target.closest('[data-final]')){Sfx.click();showCert();return}const b=e.target.closest('[data-board]');if(b)showBoarding(DESTS.find(x=>x.id===b.dataset.board));if(e.target.closest('[data-pass]'))showPassport()});
+$('#nextCard').addEventListener('click',e=>{if(e.target.closest('[data-final]')){Sfx.click();showCert();return}const b=e.target.closest('[data-board]');if(b)showBoarding(DESTS.find(x=>x.id===b.dataset.board));if(e.target.closest('[data-pass]'))showPassport();if(e.target.closest('[data-zadl]')){Sfx.click();openZad()}});
 $('#btnPass').addEventListener('click',showPassport);
 $('#btnSnd').addEventListener('click',()=>{S.sound=!S.sound;Store.save();syncSnd();Sfx.click()});
 function syncSnd(){$('#btnSnd use').setAttribute('href',S.sound?'#i-snd':'#i-mute')}
@@ -1935,6 +2111,7 @@ function passBook(){
    <div class="mrz">${mrz}</div></div>
   <div class="pg"><i class="crn a"></i><i class="crn b"></i>
    <h3>${GOLD_EMB}أختام الدول</h3><div class="stamps">${slots}</div>
+   <button class="zad-btn" data-zad>${GOLD_EMB}<span><b>زَادُ الرَّحَّالِ مِنَ الْهَدْيِ النَّبَوِيِّ</b><small>كتيّب القيم · بطاقات مفتوحة <span dir="ltr">${n} / 10</span></small></span></button>
    <details class="res-d"><summary>تفاصيل المسابقة (المحاولات والبلوكات)</summary>${resTable()||'<p>لا توجد نتائج بعد.</p>'}</details></div>
   <div class="ppcover"><div>${GOLD_EMB}<b>جواز سفر الأثر</b><small>IMPACT PASSPORT</small><i></i></div></div>
  </div>`;
@@ -1942,7 +2119,7 @@ function passBook(){
 function showPassport(){
  Sfx.click();
  if(eng&&cur==='s-level')eng.pause();
- $('#ppBody').innerHTML=`<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>`+passBook();
+ $('#ppBody').classList.remove('zmode');$('#ppBody').innerHTML=`<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>`+passBook();
  openM('m-pass');
 }
 function ppClosed(){if(eng&&cur==='s-level')eng.resume()}
@@ -2128,12 +2305,16 @@ async function drawCert(){
  const Tm=totals(),boxY=PY+1055,bw=(PW-200)/3,items=[['الوقت الإجمالي للرحلات البرمجية',mmss(Tm.time)],['الرحلات المكتملة',`${doneCount()}/10`],['تاريخ الإنجاز',S.finishedAt||today()]];
  items.forEach(([k,v],i)=>{const bx=LPx+PW-100-bw*(i+1)+10,w=bw-20;rr(bx,boxY,w,170,20);x.fillStyle=i===0?'rgba(255,236,170,.85)':'rgba(255,255,255,.8)';x.fill();x.strokeStyle=gold(bx,boxY,bx+w,boxY+170);x.lineWidth=3;x.stroke();
   T(k,bx+w/2,boxY+58,`700 ${i===0?28:33}px Amiri, serif`,'#073f44');x.direction='ltr';T(v,bx+w/2,boxY+132,'900 58px Cairo, sans-serif',i===0?'#5a3a00':INK);x.direction='rtl'});
- // honour seal
- const sx=LXc+215,sy=PY+PH-300;
- { const link=certLink(),qs=330,qx=LXc-215-qs/2,qy=sy-qs/2-30;
-   rr(qx-18,qy-18,qs+36,qs+36,22);x.fillStyle='#fffdf6';x.fill();x.strokeStyle=gold(qx,qy,qx+qs,qy+qs);x.lineWidth=5;x.stroke();
-   try{QR.draw(x,link||certSummary(),qx,qy,qs,'#062f33','#fffdf6')}catch(e){}
-   x.textAlign='center';T(link?'امسح الرمز لحفظ شهادتك':'رمز الشهادة',qx+qs/2,qy+qs+70,'700 34px Amiri, serif','#073f44'); }
+ // «زاد الرحّال» QR + honour seal + personal certificate QR
+ const sx=LXc,sy=PY+PH-292,qs=262;
+ T('لِأَنَّ رِحْلَةَ الْقِيَمِ لَا تَنْتَهِي...',LXc,PY+1292,'700 50px "Aref Ruqaa", Amiri, serif',TEAL);
+ T('امْسَحِ الرَّمْزَ وَاحْمِلْ زَادَكَ مِنَ الْهَدْيِ النَّبَوِيِّ.',LXc,PY+1350,'700 36px Amiri, serif','#3a2a10');
+ const qrBox=(text,cx,label,sub)=>{const qx=cx-qs/2,qy=sy-qs/2-26;
+   rr(qx-26,qy-26,qs+52,qs+52,20);x.fillStyle='#ffffff';x.fill();x.strokeStyle=gold(qx,qy,qx+qs,qy+qs);x.lineWidth=5;x.stroke();
+   try{QR.draw(x,text,qx,qy,qs,'#000000','#ffffff')}catch(e){}
+   x.textAlign='center';T(label,cx,qy+qs+72,'700 34px Amiri, serif','#073f44');if(sub){T(sub,cx,qy+qs+110,'700 24px Cairo, sans-serif','#8a7a5a')}};
+ qrBox(zadUrl(),LXc+392,'زَادُ الرَّحَّالِ','للطالب والأهل');
+ {const link=certLink();qrBox(link||certSummary(),LXc-392,link?'امسح لحفظ شهادتك':'رمز الشهادة','')}
  x.save();x.translate(sx,sy);
  x.fillStyle=TEAL;[[-56,1],[56,-1]].forEach(([dx])=>{x.beginPath();x.moveTo(dx-30,40);x.lineTo(dx+30,40);x.lineTo(dx+30,210);x.lineTo(dx,180);x.lineTo(dx-30,210);x.closePath();x.fill()});
  x.beginPath();for(let i=0;i<72;i++){const a=i*Math.PI/36,r=i%2?160:178;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fillStyle=gold(-180,-180,180,180);x.shadowColor='rgba(90,58,0,.45)';x.shadowBlur=24;x.shadowOffsetY=10;x.fill();x.shadowColor='transparent';
@@ -2286,28 +2467,99 @@ function finishTrip(id,st){
  return first;
 }
 function winCard(d,lv,st,api){
- const first=finishTrip(d.id,st),fem=S.avatar==='girl',nx=nextDest();
- confetti();setTimeout(()=>Sfx.stamp(),450);
- const c=api.cover(`<div class="win">
-  <div class="win-hd"><span class="av">${avatar(S.avatar)}</span><div><small>اكتملت المهمة</small><h2>${fem?'أحسنتِ':'أحسنتَ'} يا ${esc(S.name)}!</h2></div></div>
-  <div class="msg val"><small>رسالة القيمة</small><b>«${esc(lv.value)}»</b></div>
-  <div class="msg imp"><small>أثرك الطيب</small><b>«${esc(fem?lv.impactMsg.f:lv.impactMsg.m)}»</b></div>
+ const first=finishTrip(d.id,st),fem=S.avatar==='girl',nx=nextDest(),V=VALS[d.id];
+ celebrate(d);confetti();Sfx.win();
+ const c=api.cover(`<div class="win win2">
+  <div class="win-hd"><span class="av">${avatar(S.avatar)}</span><div><small>اكتملت رحلة ${esc(d.name)} · ${esc(d.value)}</small><h2>${fem?'أحسنتِ':'أحسنتَ'} يا ${esc(S.name)}!</h2></div></div>
+  <div class="vcards">
+   <section class="vc q" style="--d:.6s"><h4>قِيمَةٌ أَحْمِلُهَا</h4><p>${V.q}</p></section>
+   <section class="vc h" style="--d:1.1s"><h4>مِنْ هَدْيِ النَّبِيِّ ﷺ</h4><p>${V.h}</p><cite>${V.src}</cite></section>
+   <section class="vc a" style="--d:1.6s"><h4>أَثَرٌ أَتْرُكُهُ</h4><p>${V.a}</p></section>
+  </div>
   <div class="wstats"><div><small>المحاولات</small>${st.attempts}</div><div><small>الوقت</small><span dir="ltr">${mmss(st.timeSec)}</span></div><div><small>البلوكات</small>${st.blocks}</div></div>
   <div class="wstamp"><div class="stamp" style="--c:${d.color};--r:-10deg">${flag(d.id)}<b>${esc(d.name)}</b><i>${esc(S.stamps[d.id]||'')}</i></div>
-   <p>${first?`أُضيف ختم ${esc(d.name)} إلى جواز سفرك.`:`ختم ${esc(d.name)} موجود في جواز سفرك.`}<br>${nx?`فُتحت رحلة <b>${esc(nx.name)}</b>، وهي بانتظارك في صالة المغادرة.`:'أتممت الرحلات العشر!'}</p></div>
+   <p>${first?`أُضيف ختم ${esc(d.name)} إلى جواز سفرك.`:`ختم ${esc(d.name)} موجود في جواز سفرك.`}<br>${nx?`فُتحت رحلة <b>${esc(nx.name)}</b>، وهي بانتظارك في صالة المغادرة.`:'أتممت الرحلات العشر!'}</p>
+   <span class="ppdest">${GOLD_EMB}جواز السفر</span></div>
+  <div class="wzad">${first?'فُتحت':'مفتوحة'} بطاقة ${esc(d.name)} في «زاد الرحّال» داخل جواز سفرك.</div>
   ${lv.best&&st.blocks>lv.best?`<div class="wtip">تحدٍّ إضافي: هل ${fem?'تستطيعين':'تستطيع'} حلّها بعدد أقل من البلوكات باستخدام Repeat؟</div>`:''}
-  <div class="acts">${nx?`<button class="btn btn-gold" data-w="next"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>السفر إلى ${esc(nx.name)}</button>`:`<button class="btn btn-gold" data-w="final"><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>وثيقة الشرف والإنجاز<span class="cd"></span></button>`}<button class="btn btn-tq" data-w="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>العودة إلى المطار</button><button class="btn btn-ghost" data-w="again">إعادة التحدي</button>${nx?'<button class="btn btn-ghost" data-w="pass">جواز السفر</button>':''}</div>
+  <div class="acts">${nx?`<button class="btn btn-gold" data-w="next"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>السفر إلى ${esc(nx.name)}</button>`:`<button class="btn btn-gold" data-w="final"><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>وثيقة الشرف والإنجاز<span class="cd"></span></button>`}<button class="btn btn-tq" data-w="zad"><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>زاد الرحّال</button><button class="btn btn-tq" data-w="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>صالة المطار</button><button class="btn btn-ghost" data-w="again">إعادة التحدي</button></div>
  </div>`);
+ setTimeout(()=>{Sfx.stamp()},2000);setTimeout(()=>flyStamp(c),2700);
  let autoT=null;
  const openDoc=()=>{clearTimeout(autoT);autoT=null;if(eng){eng.destroy();eng=null}showCert()};
- if(!nx&&first){autoT=setTimeout(openDoc,1300)}
+ if(!nx&&first){autoT=setTimeout(openDoc,7000)}
  c.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;Sfx.click();
-  if(b.dataset.w!=='final'&&autoT){clearTimeout(autoT);autoT=null}
+  if(b.dataset.w!=='final'&&b.dataset.w!=='zad'&&autoT){clearTimeout(autoT);autoT=null}
   if(b.dataset.w==='home'){leaveLevel();if(nx)toast(`فُتحت رحلة ${nx.name}! بوابة ${nx.gate}`,'i-check')}
   else if(b.dataset.w==='next'){leaveLevel();showBoarding(nx)}
   else if(b.dataset.w==='final')openDoc();
-  else if(b.dataset.w==='again')api.restart();
+  else if(b.dataset.w==='again'){endCelebrate();api.restart()}
+  else if(b.dataset.w==='zad'){if(autoT){clearTimeout(autoT);autoT=null}openZad()}
   else showPassport()});
+}
+
+/* ---------- CELEBRATION: the traveller turns to the camera holding the official flag ---------- */
+function waveFlag(id){const N=36;let s='';for(let k=0;k<N;k++)s+=`<span style="--k:${k}"><i style="width:${N*100}%;right:auto;left:${-k*100}%">${flagPlain(id)}</i></span>`;return `<div class="wflag" style="--N:${N}">${s}</div>`}
+function celebrate(d){
+ const stage=document.querySelector('#lvHost .rx-stage');if(!stage)return;
+ const old=stage.querySelector('.celeb');old&&old.remove();
+ stage.classList.add('celebrating');
+ let seed=hash(d.id+Date.now());const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};
+ const parts=Array.from({length:34},(_,i)=>`<i class="${i%3?'':'st'}" style="--x:${(rnd()*100).toFixed(1)}%;--s:${(6+rnd()*12).toFixed(0)}px;--t:${(3.5+rnd()*4).toFixed(2)}s;--dl:${(-rnd()*6).toFixed(2)}s;--dx:${(rnd()*60-30).toFixed(0)}px"></i>`).join('');
+ stage.insertAdjacentHTML('beforeend',`<div class="celeb" aria-hidden="true">
+  <div class="cb-light"></div><div class="cb-rays"></div><div class="cb-parts">${parts}</div>
+  <div class="cb-title"><b>رِحْلَةٌ اكْتَمَلَتْ... وَأَثَرٌ يَبْقَى</b><span>بِبَرْمَجَتِي أَصْنَعُ أَثَرِي</span></div>
+  <div class="cb-hero"><i class="cb-glow"></i>
+   <div class="cb-turn">${avatar(S.avatar)}</div>
+   <div class="cb-pole"><i class="pole"></i><i class="knob"></i><div class="cb-fl">${waveFlag(d.id)}</div></div>
+   <div class="cb-name">${flag(d.id)}<b>${esc(d.name)}</b></div>
+  </div>
+ </div>`);
+}
+function endCelebrate(){const st=document.querySelector('#lvHost .rx-stage');if(!st)return;st.classList.remove('celebrating');const c=st.querySelector('.celeb');c&&c.remove()}
+/* the country stamp flies into the passport */
+function flyStamp(root){
+ const s=root.querySelector('.wstamp .stamp'),p=root.querySelector('.ppdest');if(!s||!p||!s.animate)return;
+ const a=s.getBoundingClientRect(),b=p.getBoundingClientRect(),cl=s.cloneNode(true);
+ cl.classList.add('flying');Object.assign(cl.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',margin:0,zIndex:400,animation:'none'});
+ document.body.appendChild(cl);
+ const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ cl.animate([{transform:'translate(0,0) scale(1) rotate(-10deg)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(.8) rotate(8deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.28) rotate(0)`,opacity:.2}],{duration:1100,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{cl.remove();p.classList.add('got');Sfx.stamp();setTimeout(()=>p.classList.remove('got'),900)};
+}
+
+/* ---------- زاد الرحّال: in-passport booklet ---------- */
+let zadIdx=0;
+function zadLocked(d){return `<article class="zc zc-lock"><header class="zc-hd"><span class="zc-flag">${flagPlain(d.id)}</span><div><small>الرحلة ${d.no} من 10</small><b>${esc(d.name)}</b><em>${VALS[d.id].v}</em></div></header>
+ <div class="zl"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg><b>بطاقة مغلقة</b><p>تُفتح هذه البطاقة بعد إتمام رحلة ${esc(d.name)}.</p></div></article>`}
+function zadBook(){
+ const n=doneCount(),d=DESTS[zadIdx];
+ return `<div class="zbook">
+  <div class="zb-hd">${GOLD_EMB}<div><b>زَادُ الرَّحَّالِ مِنَ الْهَدْيِ النَّبَوِيِّ</b><small>بطاقات مفتوحة: <span dir="ltr">${n} / 10</span></small></div><button class="btn btn-ghost" data-zback><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>العودة إلى الجواز</button></div>
+  <div class="zb-tabs">${DESTS.map((x,i)=>`<button class="zt${isDone(x.id)?' on':''}${i===zadIdx?' cur':''}" data-zi="${i}" aria-label="${esc(x.name)}">${flagPlain(x.id)}<span>${esc(x.name)}</span></button>`).join('')}</div>
+  <div class="zb-page" data-k="${zadIdx}">${isDone(d.id)?zadCard(d.id,esc(d.name),d.no):zadLocked(d)}</div>
+  <div class="zb-nav"><button class="btn btn-tq" data-zn="-1" ${zadIdx?'':'disabled'}>‹ السابقة</button><span dir="ltr">${zadIdx+1} / 10</span><button class="btn btn-tq" data-zn="1" ${zadIdx<9?'':'disabled'}>التالية ›</button></div>
+  ${n===10?`<div class="zb-done">${GOLD_EMB}<p>اكْتَمَلَ زَادُكَ! عَشْرُ قِيَمٍ تُرَافِقُكَ فِي حَيَاتِكَ.</p></div>`:''}
+ </div>`;
+}
+function showZad(i){
+ if(i==null){const last=[...DESTS].reverse().find(x=>isDone(x.id));zadIdx=last?last.no-1:0}else zadIdx=Math.max(0,Math.min(9,i));
+ $('#ppBody').innerHTML=`<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>`+zadBook();
+ $('#ppBody').classList.add('zmode');
+}
+$('#m-pass').addEventListener('click',e=>{
+ const z=e.target.closest('[data-zad]');if(z){Sfx.click();showZad();return}
+ if(e.target.closest('[data-zback]')){Sfx.click();$('#ppBody').classList.remove('zmode');$('#ppBody').innerHTML=`<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>`+passBook();return}
+ const t=e.target.closest('[data-zi]');if(t){Sfx.click();showZad(+t.dataset.zi);return}
+ const nv=e.target.closest('[data-zn]');if(nv){Sfx.click();showZad(zadIdx+(+nv.dataset.zn))}
+});
+function openZad(){showPassport();showZad()}
+
+/* ---------- link of the public «زاد الرحّال» page (editable in settings) ---------- */
+const ZAD_URL_DEFAULT='https://walaamuwallawm-dev.github.io/rahhal-alqiyam/zad.html';
+function zadUrl(){
+ const u=(S.zadUrl||'').trim();if(/^https:\/\/[^\s]+$/.test(u))return u;
+ try{if(window.self===window.top&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))return location.origin+location.pathname.replace(/[^/]*$/,'')+'zad.html'}catch(e){}
+ return ZAD_URL_DEFAULT;
 }
 
 /* ---------- SETTINGS ---------- */
@@ -2317,11 +2569,13 @@ function showSettings(){
   <div class="opt"><span>الأصوات</span><button class="tg" data-t="sound" aria-pressed="${S.sound}" aria-label="الأصوات"></button></div>
   <div class="opt"><span>وضع المعلم<small>يُظهر زر ختم الجواز لتجربة فتح الرحلات قبل إضافة التحديات</small></span><button class="tg" data-t="teacher" aria-pressed="${S.teacher}" aria-label="وضع المعلم"></button></div>
   <div class="opt" style="flex-wrap:wrap"><span>رابط اللعبة المنشورة<small>رابط اللعبة على GitHub Pages؛ يجعل رمز QR في الشهادة يفتح شهادة الطالب على جواله</small></span><input class="inp" id="shareBaseIn" dir="ltr" inputmode="url" placeholder="https://….github.io/…" value="${esc(S.shareBase||'')}" style="height:48px;font-size:15px"></div>
+  <div class="opt" style="flex-wrap:wrap"><span>رابط صفحة «زاد الرحّال»<small>يفتحه رمز QR في وثيقة الإنجاز. اتركه فارغًا لاستخدام: ${esc(ZAD_URL_DEFAULT)}</small></span><input class="inp" id="zadUrlIn" dir="ltr" inputmode="url" placeholder="${esc(ZAD_URL_DEFAULT)}" value="${esc(S.zadUrl||'')}" style="height:48px;font-size:15px"></div>
   <div class="opt" style="flex-wrap:wrap"><span>رابط Google Sheet<small>رابط تطبيق الويب من Apps Script؛ تُرسل إليه أسماء الطلاب ونتائجهم (يعمل من GitHub Pages)</small></span><input class="inp" id="sheetUrlIn" dir="ltr" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(S.sheetUrl||'')}" style="height:48px;font-size:15px"></div>
   <div class="acts"><button class="btn btn-ghost" data-edit>تعديل الاسم والشخصية</button><button class="btn btn-ghost" data-reset style="color:#c0392b">بدء رحلة جديدة</button></div>
   <div id="confirmBox"></div>`;
  openM('m-set');
  $('#sheetUrlIn').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(v)){toast('الرابط يجب أن يبدأ بـ https://script.google.com','i-x');return}S.sheetUrl=v;Store.save();toast(v?'حُفظ رابط Google Sheet':'حُذف الرابط','i-check');if(v){report('enter');flushSheet()}});
+ $('#zadUrlIn').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^https:\/\/\S+$/.test(v)){toast('الرابط يجب أن يبدأ بـ https://','i-x');return}S.zadUrl=v;Store.save();certCanvas=null;toast(v?'حُفظ رابط زاد الرحّال':'سيُستخدم الرابط الافتراضي','i-check')});
  $('#shareBaseIn').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^https:\/\//.test(v)){toast('الرابط يجب أن يبدأ بـ https://','i-x');return}S.shareBase=v;Store.save();toast(v?'حُفظ رابط اللعبة':'حُذف الرابط','i-check')});
 }
 $('#m-set').addEventListener('click',e=>{
