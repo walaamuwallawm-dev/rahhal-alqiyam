@@ -734,6 +734,12 @@ body.view-mode #certBack{display:none}
 .zb-nav span{font:900 18px Cairo;color:#0a4f55}
 .zb-nav .btn{font-size:16px;padding:8px 18px}
 .zb-nav .btn[disabled]{opacity:.4;pointer-events:none}
+.zb-qr{display:flex;align-items:center;gap:16px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#0b5a62,#063a40);box-shadow:0 0 0 2px #e6b844;color:#ffe9a6}
+.zb-qr canvas{flex:none;width:150px;height:150px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 0 0 3px #e6b844}
+.zb-qr b{display:block;font:700 clamp(22px,2.6vw,28px)/1.4 "Aref Ruqaa",Amiri,serif;color:#ffe08a}
+.zb-qr p{margin:4px 0;font:700 clamp(19px,2vw,22px)/1.6 Amiri,serif;color:#fff}
+.zb-qr small{display:block;font:700 12px Cairo;color:#9fd3d3;word-break:break-all}
+@media (max-width:560px){.zb-qr{flex-direction:column;text-align:center}}
 .zb-done{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:linear-gradient(180deg,#fff3c4,#ffe08a);box-shadow:0 0 0 2px #e6b844;color:#5a3a00}
 .zb-done svg{width:40px;height:40px;flex:none}
 .zb-done p{margin:0;font:700 21px Amiri,serif}
@@ -2535,6 +2541,7 @@ function zadBook(){
  const n=doneCount(),d=DESTS[zadIdx];
  return `<div class="zbook">
   <div class="zb-hd">${GOLD_EMB}<div><b>زَادُ الرَّحَّالِ مِنَ الْهَدْيِ النَّبَوِيِّ</b><small>بطاقات مفتوحة: <span dir="ltr">${n} / 10</span></small></div><button class="btn btn-ghost" data-zback><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>العودة إلى الجواز</button></div>
+  <div class="zb-qr"><canvas width="300" height="300" aria-label="رمز QR لصفحة زاد الرحّال"></canvas><div><b>لِأَنَّ رِحْلَةَ الْقِيَمِ لَا تَنْتَهِي...</b><p>امْسَحِ الرَّمْزَ وَاحْمِلْ زَادَكَ مِنَ الْهَدْيِ النَّبَوِيِّ.</p><small dir="ltr">${esc(zadUrl())}</small></div></div>
   <div class="zb-tabs">${DESTS.map((x,i)=>`<button class="zt${isDone(x.id)?' on':''}${i===zadIdx?' cur':''}" data-zi="${i}" aria-label="${esc(x.name)}">${flagPlain(x.id)}<span>${esc(x.name)}</span></button>`).join('')}</div>
   <div class="zb-page" data-k="${zadIdx}">${isDone(d.id)?zadCard(d.id,esc(d.name),d.no):zadLocked(d)}</div>
   <div class="zb-nav"><button class="btn btn-tq" data-zn="-1" ${zadIdx?'':'disabled'}>‹ السابقة</button><span dir="ltr">${zadIdx+1} / 10</span><button class="btn btn-tq" data-zn="1" ${zadIdx<9?'':'disabled'}>التالية ›</button></div>
@@ -2545,6 +2552,7 @@ function showZad(i){
  if(i==null){const last=[...DESTS].reverse().find(x=>isDone(x.id));zadIdx=last?last.no-1:0}else zadIdx=Math.max(0,Math.min(9,i));
  $('#ppBody').innerHTML=`<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>`+zadBook();
  $('#ppBody').classList.add('zmode');
+ const cv=$('#ppBody .zb-qr canvas');if(cv){try{QR.draw(cv.getContext('2d'),zadUrl(),0,0,300,'#000000','#ffffff')}catch(e){}}
 }
 $('#m-pass').addEventListener('click',e=>{
  const z=e.target.closest('[data-zad]');if(z){Sfx.click();showZad();return}
