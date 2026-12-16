@@ -331,16 +331,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .bk::after{content:"";position:absolute;bottom:-6px;left:18px;width:24px;height:7px;border-radius:0 0 7px 7px;background:var(--d);z-index:2}
 .bk>svg,.rp-hd>svg{width:20px;height:20px;flex:none}
 .bk>span{flex:1}
-.bk.mv{--c:#ffd84a;--d:#e6a100;color:#5a3300;text-shadow:0 1px 0 rgba(255,246,200,.7);background:radial-gradient(circle at 7px 7px,#a86a00 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 7px) 7px,#a86a00 2px,transparent 2.6px),radial-gradient(circle at 7px calc(100% - 7px),#a86a00 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#a86a00 2px,transparent 2.6px),linear-gradient(180deg,#ffe58a 0,#ffd23f 30%,#ffc83d 62%,#e6a100 100%);box-shadow:inset 0 0 0 2px #c78f00,inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(140,80,0,.3),0 2px 0 rgba(0,0,0,.14)}
-.bk.mv>svg *{stroke:#5a3300}
-.bk.co{--c:#4cd07d;--d:#1f9a4d;text-shadow:0 1px 1px rgba(0,60,20,.45);background:linear-gradient(90deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.28) 12%,rgba(255,255,255,0) 22%),linear-gradient(180deg,#62d98b,#3cc06d 45%,#1f9a4d);box-shadow:inset 0 0 0 2px #17803d,inset 0 -3px 0 rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.14)}
-.bk.rp{--c:#d0844a;--d:#a26333;text-shadow:0 1px 1px rgba(70,30,0,.5)}
-.bk.rp>.rp-hd,.bk.rp>.rp-ft,.rx-tb .bk.rp{background:linear-gradient(rgba(122,64,26,.55) 0 0) 0 50%/100% 2px no-repeat,repeating-linear-gradient(90deg,transparent 0 30px,rgba(122,64,26,.55) 30px 32px),linear-gradient(180deg,#d98c4f,#b9743f 55%,#a26333)}
-.bk.rp>.rp-ft{background:linear-gradient(180deg,#b9743f,#a26333)}
-.bk.rp .rp-mouth{background:#fff8ec;box-shadow:inset 3px 3px 0 rgba(120,60,20,.12)}
-.bk.rp .nb{color:#a26333}
-.bk.hat{--c:#ef5a46;--d:#c8301e;color:#fff;text-shadow:0 1px 1px rgba(90,10,0,.5);background:radial-gradient(circle at 26px 14px,rgba(255,255,255,.95) 5px,transparent 5.6px),radial-gradient(circle at calc(100% - 30px) 12px,rgba(255,255,255,.95) 4px,transparent 4.6px),linear-gradient(180deg,#ff7a63,#e0432e 55%,#c8301e);min-height:50px;border-radius:22px 22px 7px 7px;cursor:default;padding-left:16px;min-width:180px}
+.bk.mv{--c:#2f8cf0;--d:#1b64c0}
+.bk.tn{--c:#8a55e8;--d:#6233bd}
+.bk.co{--c:#f7b928;--d:#c98c06;color:#4a2c00;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.bk.co>svg *{stroke:#4a2c00}
+.bk.rp{--c:#f25bb6;--d:#c2347f}
+.bk.rp .rp-n{color:#c2347f}.bk.rp .nb{color:#c2347f}
+.bk.mv,.bk.tn,.bk.co,.bk.rp{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -4px 0 var(--d),0 2px 0 rgba(0,0,0,.12)}
+.bk.hat{--c:#ffd84a;--d:#e0a800;color:#4a3000;text-shadow:0 1px 0 rgba(255,255,255,.45);min-height:50px;border-radius:22px 22px 7px 7px;cursor:default;padding-left:16px;min-width:180px}
 .bk.hat::before{display:none}
+.bk.hat>svg *{fill:#4a3000;stroke:none}
 .bk:hover{filter:brightness(1.06)}
 .rx-tb .bk{min-width:0;width:100%}
 .rx-tb .bk.rp{display:flex;flex-direction:column;align-items:stretch;padding:0}
@@ -1139,8 +1139,8 @@ button,.bk,.char{-webkit-tap-highlight-color:transparent}
 window.RahhalEngine=(()=>{
 const CMD={
  move:{label:'Move Forward',cls:'mv',icon:'<path d="M4 12h13M12 6l6 6-6 6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
- left:{label:'Turn Left',cls:'mv',icon:'<path d="M18 19v-6a4 4 0 0 0-4-4H6M10 5L6 9l4 4" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
- right:{label:'Turn Right',cls:'mv',icon:'<path d="M6 19v-6a4 4 0 0 1 4-4h8M14 5l4 4-4 4" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+ left:{label:'Turn Left',cls:'tn',icon:'<path d="M18 19v-6a4 4 0 0 0-4-4H6M10 5L6 9l4 4" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+ right:{label:'Turn Right',cls:'tn',icon:'<path d="M6 19v-6a4 4 0 0 1 4-4h8M14 5l4 4-4 4" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
  collect:{label:'Collect',cls:'co',icon:'<path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" stroke="#fff" stroke-width="2.2" fill="#fff" fill-opacity=".35" stroke-linejoin="round"/>'},
  repeat:{label:'Repeat',cls:'rp',icon:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
 };
@@ -1681,11 +1681,11 @@ const Levels={
 };
 const BlockEngine={
  commands:[
-  {id:'move',label:'Move Forward',color:'#e6a100',icon:'<path d="M5 12h12M12 6l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
-  {id:'left',label:'Turn Left',color:'#e6a100',icon:'<path d="M18 18v-5a4 4 0 0 0-4-4H6M10 5L6 9l4 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
-  {id:'right',label:'Turn Right',color:'#e6a100',icon:'<path d="M6 18v-5a4 4 0 0 1 4-4h8M14 5l4 4-4 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
-  {id:'collect',label:'Collect',color:'#2fae5c',icon:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#fff"/>'},
-  {id:'repeat',label:'Repeat',color:'#b9743f',icon:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+  {id:'move',label:'Move Forward',color:'#2f8cf0',icon:'<path d="M5 12h12M12 6l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:'left',label:'Turn Left',color:'#8a55e8',icon:'<path d="M18 18v-5a4 4 0 0 0-4-4H6M10 5L6 9l4 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:'right',label:'Turn Right',color:'#8a55e8',icon:'<path d="M6 18v-5a4 4 0 0 1 4-4h8M14 5l4 4-4 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:'collect',label:'Collect',color:'#f7b928',icon:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#fff"/>'},
+  {id:'repeat',label:'Repeat',color:'#f25bb6',icon:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
  ],
  /* preview chips only — the real engine is window.RahhalEngine */
 };
