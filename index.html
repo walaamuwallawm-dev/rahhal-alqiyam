@@ -554,7 +554,7 @@ body.rx-dragging,body.rx-dragging *{cursor:grabbing!important}
 
 /* ===== passport-style honour document ===== */
 .cert-stage{display:grid;place-items:center;overflow:hidden}
-.pass3d{position:relative;aspect-ratio:2970/2100;width:min(100%,calc((100vh - 120px)*1.4143));perspective:2600px;transition:transform 1.9s cubic-bezier(.6,0,.25,1)}
+.pass3d{position:relative;aspect-ratio:2970/2100;width:min(100%,calc((100dvh - 150px)*1.4143));cursor:zoom-in;perspective:2600px;transition:transform 1.9s cubic-bezier(.6,0,.25,1)}
 .pass3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:8px;box-shadow:0 30px 60px -12px rgba(0,0,0,.55);clip-path:inset(0 0 0 0 round 8px);transition:clip-path 1.9s cubic-bezier(.6,0,.25,1),opacity .6s}
 .pass3d.closed{transform:translateX(-25%) scale(.96)}
 .pass3d.closed canvas{clip-path:inset(0 0 0 50% round 8px)}
@@ -720,6 +720,12 @@ button,.bk,.char{-webkit-tap-highlight-color:transparent}
 #rows .row.st-open .pill{background:#3ee07f!important;color:#053b1b!important}
 #rows .row.st-open .dst .flg{filter:none!important;opacity:1!important;box-shadow:0 0 0 2px #6ff0a0,0 0 10px rgba(111,240,160,.9)}
 @keyframes nextGlow{0%,100%{box-shadow:inset 0 0 0 2.5px #6ff0a0,0 0 0 3px rgba(111,240,160,.3),0 0 16px rgba(80,230,140,.55)}50%{box-shadow:inset 0 0 0 2.5px #b6ffd0,0 0 0 5px rgba(111,240,160,.45),0 0 34px rgba(80,230,140,.95)}}
+
+#s-cert{padding:8px 8px}
+.cert-zoom{position:fixed;inset:0;z-index:500;background:rgba(3,30,33,.94);overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-out}
+.cert-zoom img{display:block;width:max(1500px,200vw);max-width:none;height:auto;margin:0 auto}
+.cert-zoom .cz-x{position:fixed;top:12px;left:12px;z-index:2;border:0;border-radius:99px;padding:10px 18px;background:#fff;color:#0a4f55;font:800 16px Cairo;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cert-hint{color:#cfe9e8;font:700 13px Cairo;margin-top:-4px}
 /*ZAD-CSS-START*/
 .zc{position:relative;background:linear-gradient(180deg,#fffdf6,#f8efd9);border-radius:22px;padding:16px 16px 14px;box-shadow:0 0 0 2px #e3c77a,0 0 0 6px #0b5a62,0 0 0 8px #d8b24c,0 18px 34px -14px rgba(6,48,53,.5);direction:rtl;text-align:right;color:#1f1b14}
 .zc::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(184,140,40,.45);border-radius:16px;pointer-events:none}
@@ -1094,7 +1100,7 @@ button,.bk,.char{-webkit-tap-highlight-color:transparent}
 
  <!-- ======= CERTIFICATE ======= -->
  <section class="screen" id="s-cert" aria-label="شهادة الإنجاز">
-  <div class="cert-bar"><b>وثيقة الشرف والإنجاز</b><button class="btn btn-ghost exit-btn2" data-exit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>خروج ولعبة جديدة</button><button class="btn btn-gold" id="certPdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke="#5a3300" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الجواز PDF</button><button class="btn btn-tq" id="certPrintBtn"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H4v-7h16v7h-2M7 14h10v7H7z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>طباعة الجواز</button><button class="btn btn-ghost" id="certJpg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#0b3350" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#0b3350"/><path d="M4 18l6-5 4 3 3-2 4 4" fill="none" stroke="#0b3350" stroke-width="2"/></svg>حفظ صورة</button><button class="btn btn-ghost" id="certBack">العودة إلى المطار</button></div>
+  <div class="cert-bar"><b>وثيقة الشرف والإنجاز</b><span class="cert-hint">👆 اضغط على الوثيقة لتكبيرها</span><button class="btn btn-ghost exit-btn2" data-exit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>خروج ولعبة جديدة</button><button class="btn btn-gold" id="certPdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke="#5a3300" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الجواز PDF</button><button class="btn btn-tq" id="certPrintBtn"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H4v-7h16v7h-2M7 14h10v7H7z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>طباعة الجواز</button><button class="btn btn-ghost" id="certJpg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#0b3350" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="#0b3350"/><path d="M4 18l6-5 4 3 3-2 4 4" fill="none" stroke="#0b3350" stroke-width="2"/></svg>حفظ صورة</button><button class="btn btn-ghost" id="certBack">العودة إلى المطار</button></div>
   <div class="cert-stage" id="certStage"><div class="pass3d closed" id="pass3d"><canvas id="certCv" width="2970" height="2100" aria-label="جواز سفر الأثر ووثيقة الشرف والإنجاز"></canvas>
    <div class="pcover"><div class="pc-front"><span class="pc-emb"></span><b>جواز سفر الأثر</b><em>وَثِيقَةُ الشَّرَفِ وَالإِنْجَازِ</em><small>مدارس الدر المنثور · رحّال القيم</small><i class="glint"></i></div><div class="pc-back"></div></div></div></div>
  </section>
@@ -2504,10 +2510,9 @@ async function drawCert(){
  [[LPx,'l'],[RPx,'r']].forEach(([px,side])=>{
   x.save();rr(px,PY,PW,PH,22);x.clip();
   g=x.createLinearGradient(0,PY,0,PY+PH);g.addColorStop(0,'#fffbf1');g.addColorStop(1,'#f6edd8');x.fillStyle=g;x.fillRect(px,PY,PW,PH);
-  x.fillStyle=noise(.06,true,6000);x.fillRect(px,PY,PW,PH);
   // guilloche security pattern
-  x.lineWidth=1.4;for(let k=0;k<26;k++){x.strokeStyle=k%2?'rgba(10,92,99,.07)':'rgba(196,150,40,.08)';x.beginPath();for(let t=0;t<=PW;t+=8){const yy=PY+70+k*(PH-140)/25+Math.sin(t/55+k*.7)*16+Math.sin(t/23)*5;t?x.lineTo(px+t,yy):x.moveTo(px,yy)}x.stroke()}
-  for(let k=0;k<14;k++){x.strokeStyle='rgba(10,92,99,.045)';x.beginPath();x.ellipse(px+PW/2,PY+PH/2,140+k*44,90+k*30,0,0,7);x.stroke()}
+  x.lineWidth=1.4;for(let k=0;k<26;k++){x.strokeStyle=k%2?'rgba(10,92,99,.035)':'rgba(196,150,40,.045)';x.beginPath();for(let t=0;t<=PW;t+=8){const yy=PY+70+k*(PH-140)/25+Math.sin(t/55+k*.7)*16+Math.sin(t/23)*5;t?x.lineTo(px+t,yy):x.moveTo(px,yy)}x.stroke()}
+  for(let k=0;k<14;k++){x.strokeStyle='rgba(10,92,99,.025)';x.beginPath();x.ellipse(px+PW/2,PY+PH/2,140+k*44,90+k*30,0,0,7);x.stroke()}
   // fold shading near spine
   g=side==='l'?x.createLinearGradient(px+PW-150,0,px+PW,0):x.createLinearGradient(px+150,0,px,0);g.addColorStop(0,'rgba(80,60,20,0)');g.addColorStop(1,'rgba(80,60,20,.28)');x.fillStyle=g;x.fillRect(px,PY,PW,PH);
   // fine gold border + corners
@@ -2526,47 +2531,47 @@ async function drawCert(){
  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
  /* ---------- RIGHT PAGE: honour document ---------- */
  // faint compass
- x.save();x.globalAlpha=.07;x.translate(RX,PY+PH*.52);x.fillStyle=TEAL;for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4);x.beginPath();x.moveTo(0,-(i%2?300:470));x.lineTo(46,0);x.lineTo(-46,0);x.closePath();x.fill();x.restore()}x.lineWidth=8;x.strokeStyle=TEAL;x.beginPath();x.arc(0,0,360,0,7);x.stroke();x.beginPath();x.arc(0,0,390,0,7);x.stroke();x.restore();
+ x.save();x.globalAlpha=.035;x.translate(RX,PY+PH*.52);x.fillStyle=TEAL;for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4);x.beginPath();x.moveTo(0,-(i%2?300:470));x.lineTo(46,0);x.lineTo(-46,0);x.closePath();x.fill();x.restore()}x.lineWidth=8;x.strokeStyle=TEAL;x.beginPath();x.arc(0,0,360,0,7);x.stroke();x.beginPath();x.arc(0,0,390,0,7);x.stroke();x.restore();
  try{const lg=$('.flyover image')&&$('.flyover image').getAttribute('href');if(lg){const im=await urlImg(lg);x.drawImage(im,RX-95,PY+70,190,132)}}catch(e){}
- T('مدارس الدر المنثور',RX,PY+250,'700 46px Amiri, serif',TEAL);
+ T('مدارس الدر المنثور',RX,PY+252,'700 54px Amiri, serif','#063a3f');
  T('وَثِيقَةُ الشَّرَفِ وَالإِنْجَازِ',RX,PY+390,'700 112px "Aref Ruqaa", Amiri, serif',TEAL);
  divider(RX,PY+440,420);
  const tx=certTexts();
- T(tx.crown,RX,PY+530,'700 50px Amiri, serif','#1d1a15');
+ T(tx.crown,RX,PY+532,'700 58px Amiri, serif','#0d0b08');
  x.font='700 172px "Aref Ruqaa", Amiri, serif';x.save();x.shadowColor='rgba(60,35,0,.35)';x.shadowBlur=10;x.shadowOffsetY=5;x.lineWidth=14;x.strokeStyle='#4a2f00';x.strokeText(S.name,RX,PY+720);x.restore();{const gg=x.createLinearGradient(0,PY+590,0,PY+730);gg.addColorStop(0,'#f7d46a');gg.addColorStop(.5,'#c98f12');gg.addColorStop(1,'#8a5a00');x.fillStyle=gg}x.fillText(S.name,RX,PY+720);
  x.strokeStyle='rgba(10,79,85,.3)';x.lineWidth=2.5;x.beginPath();x.moveTo(RX-470,PY+762);x.lineTo(RX+470,PY+762);x.stroke();
- let y=wrap(tx.body,RX,PY+850,'700 47px Amiri, serif','#1d1a15',maxW+40,74);
- y=wrap(tx.earn,RX,y+90,'700 47px Amiri, serif','#1d1a15',maxW+40,74);
+ let y=wrap(tx.body,RX,PY+840,'700 52px Amiri, serif','#0d0b08',maxW+130,74);
+ y=wrap(tx.earn,RX,y+86,'700 52px Amiri, serif','#0d0b08',maxW+130,74);
  x.font='700 100px "Aref Ruqaa", Amiri, serif';x.lineWidth=10;x.strokeStyle='#4a2f00';x.strokeText(tx.title,RX,y+134);{const gg=x.createLinearGradient(0,y+50,0,y+140);gg.addColorStop(0,'#f7d46a');gg.addColorStop(.5,'#c98f12');gg.addColorStop(1,'#8a5a00');x.fillStyle=gg}x.fillText(tx.title,RX,y+134);
- y=wrap(tx.wish,RX,y+222,'700 45px Amiri, serif','#073f44',maxW+40,64);
+ y=wrap(tx.wish,RX,y+204,'700 50px Amiri, serif','#03383d',maxW+150,66);
  const ry=y+48;x.fillStyle=TEAL;x.beginPath();x.moveTo(RX-330,ry);x.lineTo(RX+330,ry);x.lineTo(RX+300,ry+40);x.lineTo(RX+330,ry+80);x.lineTo(RX-330,ry+80);x.lineTo(RX-300,ry+40);x.closePath();x.fill();x.strokeStyle=gold(RX-330,0,RX+330,0);x.lineWidth=4;x.stroke();
- T('بِبَرْمَجَتِي أَصْنَعُ أَثَرِي',RX,ry+57,'700 50px Amiri, serif','#fff6dc');
+ T('بِبَرْمَجَتِي أَصْنَعُ أَثَرِي',RX,ry+58,'700 54px Amiri, serif','#ffffff');
  // teacher signature
- T('تاريخ الإنجاز',RX,PY+PH-150,'700 32px Amiri, serif',TEAL);x.direction='ltr';T(S.finishedAt||today(),RX,PY+PH-100,'800 40px Cairo, sans-serif','#3a2a10');x.direction='rtl';
- T('توقيع المعلمة',RX+300,PY+PH-110,'700 34px Amiri, serif',TEAL);x.strokeStyle='#9a8a6a';x.lineWidth=2.5;x.setLineDash([9,9]);x.beginPath();x.moveTo(RX+150,PY+PH-160);x.lineTo(RX+450,PY+PH-160);x.stroke();x.setLineDash([]);
- x.direction='ltr';T(passNo(),RX-300,PY+PH-110,'800 30px Cairo, sans-serif','#8a7a5a');x.direction='rtl';
+ T('تاريخ الإنجاز',RX,PY+PH-150,'700 38px Amiri, serif','#063a3f');x.direction='ltr';T(S.finishedAt||today(),RX,PY+PH-98,'900 46px Cairo, sans-serif','#1a1208');x.direction='rtl';
+ T('توقيع المعلمة',RX+300,PY+PH-110,'700 40px Amiri, serif','#063a3f');x.strokeStyle='#9a8a6a';x.lineWidth=2.5;x.setLineDash([9,9]);x.beginPath();x.moveTo(RX+150,PY+PH-160);x.lineTo(RX+450,PY+PH-160);x.stroke();x.setLineDash([]);
+ x.direction='ltr';T(passNo(),RX-300,PY+PH-110,'800 32px Cairo, sans-serif','#5a4a2a');x.direction='rtl';
  /* ---------- LEFT PAGE: travel & impact record ---------- */
- try{const m=await svgImg(arabMapSvg(TEAL));x.save();x.globalAlpha=.07;x.drawImage(m,LXc-560,PY+330,1120,582);x.restore()}catch(e){}
+ try{const m=await svgImg(arabMapSvg(TEAL));x.save();x.globalAlpha=.04;x.drawImage(m,LXc-560,PY+330,1120,582);x.restore()}catch(e){}
  T('رِحْلَةٌ مِنَ العِلْمِ إِلَى الأَثَرِ',LXc,PY+190,'700 94px "Aref Ruqaa", Amiri, serif',TEAL);
  divider(LXc,PY+236,380);
  const cols=5,cw=(PW-160)/cols,ss=226,rowsY=[PY+405,PY+775];
  for(let i=0;i<10;i++){const d=DESTS[i],col=i%cols,row=Math.floor(i/cols),cx=LPx+PW-80-cw*(col+.5),cy=rowsY[row];
   if(isDone(d.id)){const st=await drawStamp(d,ss);x.save();x.translate(cx,cy);x.rotate(((hash(d.id)%24)-12)*Math.PI/180);x.globalAlpha=.9;x.globalCompositeOperation='multiply';x.drawImage(st,-ss/2,-ss/2);x.restore()}
-  else{x.strokeStyle='rgba(150,130,90,.5)';x.setLineDash([8,8]);x.lineWidth=3;x.beginPath();x.arc(cx,cy,ss*.42,0,7);x.stroke();x.setLineDash([]);T(d.name,cx,cy+12,'700 34px Amiri, serif','rgba(150,130,90,.8)')}
-  const tm=tOf(d.id)||'--:--';x.direction='ltr';x.font='800 30px Cairo, sans-serif';const tw=x.measureText(tm).width+40;rr(cx-tw/2,cy+ss*.56,tw,46,23);x.fillStyle=tOf(d.id)?TEAL:'#e8dfc8';x.fill();x.fillStyle=tOf(d.id)?'#ffe9a6':'#a89a78';x.fillText(tm,cx,cy+ss*.56+34);x.direction='rtl';
+  else{x.strokeStyle='rgba(150,130,90,.5)';x.setLineDash([8,8]);x.lineWidth=3;x.beginPath();x.arc(cx,cy,ss*.42,0,7);x.stroke();x.setLineDash([]);T(d.name,cx,cy+12,'700 38px Amiri, serif','#7a6a48')}
+  const tm=tOf(d.id)||'--:--';x.direction='ltr';x.font='900 36px Cairo, sans-serif';const tw=x.measureText(tm).width+44;rr(cx-tw/2,cy+ss*.55,tw,52,26);x.fillStyle=tOf(d.id)?TEAL:'#e8dfc8';x.fill();x.fillStyle=tOf(d.id)?'#ffe9a6':'#a89a78';x.fillText(tm,cx,cy+ss*.55+39);x.direction='rtl';
  }
  // summary
  const Tm=totals(),boxY=PY+1055,bw=(PW-200)/3,items=[['الوقت الإجمالي للرحلات البرمجية',mmss(Tm.time)],['الرحلات المكتملة',`${doneCount()}/10`],['تاريخ الإنجاز',S.finishedAt||today()]];
  items.forEach(([k,v],i)=>{const bx=LPx+PW-100-bw*(i+1)+10,w=bw-20;rr(bx,boxY,w,170,20);x.fillStyle=i===0?'rgba(255,236,170,.85)':'rgba(255,255,255,.8)';x.fill();x.strokeStyle=gold(bx,boxY,bx+w,boxY+170);x.lineWidth=3;x.stroke();
-  T(k,bx+w/2,boxY+58,`700 ${i===0?28:33}px Amiri, serif`,'#073f44');x.direction='ltr';T(v,bx+w/2,boxY+132,'900 58px Cairo, sans-serif',i===0?'#5a3a00':INK);x.direction='rtl'});
+  T(k,bx+w/2,boxY+58,`700 ${i===0?29:38}px Amiri, serif`,'#03383d');x.direction='ltr';T(v,bx+w/2,boxY+136,'900 66px Cairo, sans-serif',i===0?'#4a2c00':'#0d0b08');x.direction='rtl'});
  // «زاد الرحّال» QR + honour seal + personal certificate QR
  const sx=LXc,sy=PY+PH-292,qs=262;
  T('لِأَنَّ رِحْلَةَ الْقِيَمِ لَا تَنْتَهِي...',LXc,PY+1292,'700 50px "Aref Ruqaa", Amiri, serif',TEAL);
- T('امْسَحِ الرَّمْزَ وَاحْمِلْ زَادَكَ مِنَ الْهَدْيِ النَّبَوِيِّ.',LXc,PY+1350,'700 36px Amiri, serif','#3a2a10');
+ T('امْسَحِ الرَّمْزَ وَاحْمِلْ زَادَكَ مِنَ الْهَدْيِ النَّبَوِيِّ.',LXc,PY+1352,'700 42px Amiri, serif','#1a1208');
  const qrBox=(text,cx,label,sub)=>{const qx=cx-qs/2,qy=sy-qs/2-26;
    rr(qx-26,qy-26,qs+52,qs+52,20);x.fillStyle='#ffffff';x.fill();x.strokeStyle=gold(qx,qy,qx+qs,qy+qs);x.lineWidth=5;x.stroke();
    try{QR.draw(x,text,qx,qy,qs,'#000000','#ffffff')}catch(e){}
-   x.textAlign='center';T(label,cx,qy+qs+72,'700 34px Amiri, serif','#073f44');if(sub){T(sub,cx,qy+qs+110,'700 24px Cairo, sans-serif','#8a7a5a')}};
+   x.textAlign='center';T(label,cx,qy+qs+74,'700 40px Amiri, serif','#03383d');if(sub){T(sub,cx,qy+qs+114,'800 28px Cairo, sans-serif','#5a4a2a')}};
  qrBox(zadUrl(),LXc+392,'زَادُ الرَّحَّالِ','للطالب والأهل');
  {const link=certLink();qrBox(link||certSummary(),LXc-392,link?'امسح لحفظ شهادتك':'رمز الشهادة','')}
  x.save();x.translate(sx,sy);
@@ -2578,11 +2583,12 @@ async function drawCert(){
  return c;
 }
 let certCanvas=null;
+document.addEventListener('click',e=>{const p=e.target.closest('#pass3d.open');if(!p||!certCanvas)return;const z=document.createElement('div');z.className='cert-zoom';z.innerHTML=`<button class="cz-x">✕ إغلاق</button><img alt="وثيقة الشرف والإنجاز" src="${$('#certImg').src}">`;z.addEventListener('click',()=>z.remove());document.body.appendChild(z);requestAnimationFrame(()=>{z.scrollLeft=(z.scrollWidth-z.clientWidth)})});
 async function showCert(){
  go('s-cert');const p3=$('#pass3d');const em=$('.pc-emb');if(em&&!em.innerHTML)em.innerHTML=GOLD_EMB;p3.classList.remove('open');p3.classList.add('closed','loading');
  certCanvas=await drawCert();
  const cv=$('#certCv');cv.width=certCanvas.width;cv.height=certCanvas.height;cv.getContext('2d').drawImage(certCanvas,0,0);
- $('#certImg').src=certCanvas.toDataURL('image/jpeg',.95);p3.classList.remove('loading');
+ $('#certImg').src=certCanvas.toDataURL('image/png');p3.classList.remove('loading');
  setTimeout(()=>{p3.classList.add('open');Sfx.chime();setTimeout(goldRain,900)},900);
 }
 /* minimal PDF writer: one A4 landscape page holding the certificate as a JPEG (no external library) */
