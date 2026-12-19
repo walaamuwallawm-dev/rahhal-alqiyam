@@ -1556,43 +1556,57 @@ const basketBody=()=>`${sh(19)}<defs><linearGradient id="bkW" x1="0" x2="1"><sto
   <path d="M-18.5 -16Q-17 -3-12 0Q0 3 12 0Q17 -3 18.5 -16Q0 -10.4-18.5 -16Z" fill="url(#bkW)"/>
   <g stroke="#8d5624" stroke-width="1.1" fill="none" opacity=".75"><path d="M-17.6 -11.6Q0 -6 17.6 -11.6M-16 -6.6Q0 -1.4 16 -6.6M-13 -2Q0 2 13 -2"/><path d="M-12 -14.4L-10 .2M-6 -13.4L-5 1.6M0 -13L0 2.2M6 -13.4L5 1.6M12 -14.4L10 .2"/></g>
   <ellipse cx="0" cy="-16" rx="18.5" ry="5" fill="none" stroke="#e8b071" stroke-width="1.6"/>`;
-/* ---------- realistic 3D people (Saudi family) ---------- */
+/* ---------- realistic 3D people (shared by all levels) ---------- */
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)};
+const tri=c=>Array.isArray(c)?c:[shade(c,.28),c,shade(c,-.32)];
 function person3(o){
- const id=o.id,k=o.kid?.84:1;
+ const id=o.id,k=o.kid?.84:1,R=tri(o.robe),SK=o.skin||['#f8d5b4','#e2ab84','#c48a62'],H=o.hj?tri(o.hj):null,PA=o.pants?tri(o.pants):null,HR=tri(o.hair||'#3b2416');
  const defs=`<defs>
-  <linearGradient id="${id}R" x1="0" x2="1"><stop offset="0" stop-color="${o.robe[0]}"/><stop offset=".5" stop-color="${o.robe[1]}"/><stop offset="1" stop-color="${o.robe[2]}"/></linearGradient>
-  <radialGradient id="${id}S" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="${o.skin?o.skin[0]:'#f8d5b4'}"/><stop offset=".62" stop-color="${o.skin?o.skin[1]:'#e2ab84'}"/><stop offset="1" stop-color="${o.skin?o.skin[2]:'#c48a62'}"/></radialGradient>
-  ${o.hj?`<linearGradient id="${id}H" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.hj[0]}"/><stop offset=".55" stop-color="${o.hj[1]}"/><stop offset="1" stop-color="${o.hj[2]}"/></linearGradient>`:''}
+  <linearGradient id="${id}R" x1="0" x2="1"><stop offset="0" stop-color="${R[0]}"/><stop offset=".5" stop-color="${R[1]}"/><stop offset="1" stop-color="${R[2]}"/></linearGradient>
+  <radialGradient id="${id}S" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="${SK[0]}"/><stop offset=".62" stop-color="${SK[1]}"/><stop offset="1" stop-color="${SK[2]}"/></radialGradient>
+  ${H?`<linearGradient id="${id}H" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${H[0]}"/><stop offset=".55" stop-color="${H[1]}"/><stop offset="1" stop-color="${H[2]}"/></linearGradient>`:''}
+  ${PA?`<linearGradient id="${id}P" x1="0" x2="1"><stop offset="0" stop-color="${PA[0]}"/><stop offset=".5" stop-color="${PA[1]}"/><stop offset="1" stop-color="${PA[2]}"/></linearGradient>`:''}
+  <linearGradient id="${id}A" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${HR[0]}"/><stop offset=".5" stop-color="${HR[1]}"/><stop offset="1" stop-color="${HR[2]}"/></linearGradient>
  </defs>`;
+ const fold=o.fold||shade(R[1],-.45);
  const feet=`<ellipse cx="-5.5" cy="-.6" rx="6" ry="2.5" fill="#2b1d12"/><ellipse cx="5.5" cy="-.6" rx="6" ry="2.5" fill="#1f140c"/>`;
- const robe=`<path d="M-11.5 -36Q-15.5 -21-16.5 -2Q-8.5 1.6 0 1.6Q8.5 1.6 16.5 -2Q15.5 -21 11.5 -36Q6 -40 0 -40Q-6 -40-11.5 -36Z" fill="url(#${id}R)"/>
-  <path d="M-6 -30Q-8 -15-9 -1M0 -29V1M6 -30Q8 -15 9 -1" stroke="${o.fold}" stroke-width=".9" fill="none" opacity=".35"/>${o.trim||''}`;
+ let robe;
+ if(PA){robe=`<path d="M-9.5 -20L-10 -1.5H-1.2L-.6 -20Z" fill="url(#${id}P)"/><path d="M.6 -20L1.2 -1.5H10L9.5 -20Z" fill="url(#${id}P)"/>
+   <path d="M-11.5 -36Q-14 -26-13.6 -16Q-6 -13.6 0 -13.6Q6 -13.6 13.6 -16Q14 -26 11.5 -36Q6 -40 0 -40Q-6 -40-11.5 -36Z" fill="url(#${id}R)"/>
+   <path d="M-5 -30Q-6 -22-6 -15M5 -30Q6 -22 6 -15" stroke="${fold}" stroke-width=".9" fill="none" opacity=".35"/><path d="M-4 -39L0 -35L4 -39" stroke="${shade(R[1],.5)}" stroke-width="1.6" fill="none"/>${o.trim||''}`}
+ else{robe=`<path d="M-11.5 -36Q-15.5 -21-16.5 -2Q-8.5 1.6 0 1.6Q8.5 1.6 16.5 -2Q15.5 -21 11.5 -36Q6 -40 0 -40Q-6 -40-11.5 -36Z" fill="url(#${id}R)"/>
+  <path d="M-6 -30Q-8 -15-9 -1M0 -29V1M6 -30Q8 -15 9 -1" stroke="${fold}" stroke-width=".9" fill="none" opacity=".35"/>${o.trim||''}`}
  const arms=`<path d="M-11.5 -36Q-17.5 -28-16 -17Q-14 -14.5-11.5 -16Q-12 -25-8.5 -31Z" fill="url(#${id}R)"/><path d="M11.5 -36Q17.5 -28 16 -17Q14 -14.5 11.5 -16Q12 -25 8.5 -31Z" fill="url(#${id}R)"/>
   <path d="M10.5 -33Q15 -27 14.5 -18" stroke="#000" stroke-width="2" opacity=".08" fill="none"/>
-  <ellipse cx="-13.6" cy="-15" rx="3.2" ry="3" fill="url(#${id}S)"/><ellipse cx="13.6" cy="-15" rx="3.2" ry="3" fill="url(#${id}S)"/>`;
- let head;
+  <ellipse cx="-13.6" cy="-15" rx="3.2" ry="3" fill="url(#${id}S)"/><ellipse cx="13.6" cy="-15" rx="3.2" ry="3" fill="url(#${id}S)"/>${o.hold||''}`;
  const eyes=`<g class="fs"><ellipse cx="-3.8" cy="-50.2" rx="1.8" ry="1.5" fill="#fff"/><ellipse cx="3.8" cy="-50.2" rx="1.8" ry="1.5" fill="#fff"/><circle cx="-3.6" cy="-50" r="1.05" fill="#2a170c"/><circle cx="4" cy="-50" r="1.05" fill="#2a170c"/><circle cx="-3.3" cy="-50.4" r=".35" fill="#fff"/><circle cx="4.3" cy="-50.4" r=".35" fill="#fff"/></g>
   <g class="fh"><path d="M-5.6 -50q1.8-1.8 3.6 0M2 -50q1.8-1.8 3.6 0" stroke="#2a170c" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
   <path d="M-6.4 -53.6q2.4-1.4 4.6-.4M1.8 -54q2.2-1 4.6.4" stroke="${o.brow||'#2b1a10'}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
   <path d="M-.3 -49q-1.2 2.6-.7 3.8q1.1.7 2.1 0" fill="none" stroke="#b9805a" stroke-width=".6"/>`;
  const mouth=`<g class="fs"><path d="M-2.2 -43.2q2.2 1.2 4.4 0" stroke="#8a3e2c" stroke-width="1" fill="none" stroke-linecap="round"/></g><g class="fh"><path d="M-3 -43.6q3 3 6 0z" fill="#9a3b2b"/><circle cx="-6.2" cy="-45.4" r="1.8" fill="#ff9a8a" opacity=".45"/><circle cx="6.2" cy="-45.4" r="1.8" fill="#ff9a8a" opacity=".45"/></g>`;
+ const beard=o.beard?`<path d="M-8 -45.6Q-8.6 -38.4-3.6 -36.6Q0 -35.6 3.6 -36.6Q8.6 -38.4 8 -45.6Q6 -42.2 0 -42.4Q-6 -42.2-8 -45.6Z" fill="${o.beard}"/><path d="M-5 -45.4Q0 -47.2 5 -45.4Q3 -44 0 -44.4Q-3 -44-5 -45.4Z" fill="${o.beard}"/>`:'';
+ const face=`<ellipse cx="-9.6" cy="-49.4" rx="1.8" ry="2.8" fill="${SK[1]}"/><ellipse cx="9.6" cy="-49.4" rx="1.8" ry="2.8" fill="${SK[2]}"/><ellipse cx="0" cy="-49.5" rx="10" ry="11.6" fill="url(#${id}S)"/>${eyes}${beard}${mouth}`;
+ let head;
  if(o.head==='shemagh'){
-  head=`<ellipse cx="0" cy="-49.5" rx="10" ry="11.6" fill="url(#${id}S)"/>${eyes}
-   <path d="M-8 -45.6Q-8.6 -38.4-3.6 -36.6Q0 -35.6 3.6 -36.6Q8.6 -38.4 8 -45.6Q6 -42.2 0 -42.4Q-6 -42.2-8 -45.6Z" fill="${o.beard}"/>
-   <path d="M-5 -45.4Q0 -47.2 5 -45.4Q3 -44 0 -44.4Q-3 -44-5 -45.4Z" fill="${o.beard}"/>${mouth}
+  head=`${face}
    <path d="M-14.5 -36Q-16.5 -58-12 -62Q0 -68.5 12 -62Q16.5 -58 14.5 -36L10.6 -40Q12 -52 9.6 -56.6Q0 -60.4-9.6 -56.6Q-12 -52-10.6 -40Z" fill="#fdfdfd"/>
    <path d="M-14.5 -36Q-16.5 -58-12 -62Q0 -68.5 12 -62Q16.5 -58 14.5 -36" fill="none" stroke="#d6dbe0" stroke-width=".6"/>
    <g stroke="#d62d2d" stroke-width="1.15" fill="none" opacity=".9"><path d="M-13 -40Q-15 -57-11 -60.6Q0 -66.6 11 -60.6Q15 -57 13 -40" stroke-dasharray="1.8 1.6"/><path d="M-11.6 -42Q-13.2 -55-9.8 -58.4Q0 -63.6 9.8 -58.4Q13.2 -55 11.6 -42" stroke-dasharray="1.8 1.6" stroke-dashoffset="1"/></g>
    <path d="M15 -36Q19 -26 17 -14L13.6 -16Q15 -26 12 -34Z" fill="#f4f4f4"/><path d="M15.6 -33Q17.6 -25 16 -16" stroke="#d62d2d" stroke-width="1" stroke-dasharray="1.8 1.6" fill="none"/>
    <ellipse cx="0" cy="-60.6" rx="12.2" ry="3.4" fill="none" stroke="#111" stroke-width="2.6"/><ellipse cx="0" cy="-61.2" rx="11.4" ry="2.6" fill="none" stroke="#444" stroke-width=".8" opacity=".7"/>`;
- }else{
+ }else if(o.head==='hijab'){
   head=`<path d="M-13 -36Q-16 -49-12 -59Q0 -68 12 -59Q16 -49 13 -36Q7 -32 0 -32Q-7 -32-13 -36Z" fill="url(#${id}H)"/>
    <ellipse cx="0" cy="-49" rx="8.6" ry="10.2" fill="url(#${id}S)"/>${eyes}${mouth}
    <path d="M-9 -54Q-8 -59.5 0 -60.2Q8 -59.5 9 -54Q9.6 -47 8.6 -42Q11.6 -48 11.4 -54Q10.6 -63 0 -63.4Q-10.6 -63-11.4 -54Q-11.6 -48-8.6 -42Q-9.6 -47-9 -54Z" fill="url(#${id}H)"/>
    <path d="M-6 -61.6Q0 -64 7 -61" stroke="#fff" stroke-width="1" fill="none" opacity=".35"/>${o.pin||''}`;
+ }else{
+  let cap='';
+  if(o.head==='hair')cap=`<path d="M-10.4 -50.5Q-12.6 -63.6 0 -63.8Q12.6 -63.6 10.4 -50.5Q9.4 -55.6 5 -57.2Q-1 -55.4-6.6 -57Q-9.6 -55-10.4 -50.5Z" fill="url(#${id}A)"/><path d="M-5 -61q5-2 10 0" stroke="#fff" stroke-width=".9" fill="none" opacity=".3"/>`;
+  if(o.head==='kummah')cap=`<path d="M-10.4 -54Q-11.4 -63.4 0 -64.2Q11.4 -63.4 10.4 -54Q5 -56 0 -56Q-5 -56-10.4 -54Z" fill="url(#${id}H)"/><path d="M-10 -57.4Q0 -59.6 10 -57.4M-9 -60.4Q0 -62.4 9 -60.4" stroke="#2e86de" stroke-width="1" stroke-dasharray="1.6 1.2" fill="none"/><path d="M-10.4 -54Q-5 -56 0 -56Q5 -56 10.4 -54" stroke="#b8c0c8" stroke-width=".7" fill="none"/>`;
+  if(o.head==='chechia')cap=`<path d="M-9.6 -54.4L-8.6 -64.4Q0 -66.4 8.6 -64.4L9.6 -54.4Q0 -56.6-9.6 -54.4Z" fill="url(#${id}H)"/><ellipse cx="0" cy="-64.4" rx="8.6" ry="1.8" fill="${H?H[0]:'#e05a4a'}"/><path d="M0 -64.4q3 2 4.6 8" stroke="#1d1d1d" stroke-width="1.4" fill="none"/><circle cx="4.6" cy="-56" r="1.3" fill="#1d1d1d"/>`;
+  head=`${face}${cap}`;
  }
- const hearts=`<g class="hearts"><path d="M-3 -74c-2-2-5 0-3 3l3 3 3-3c2-3-1-5-3-3z" fill="#e74c3c"/></g>`;
- return `${sh(o.kid?13:16)}${defs}<g transform="scale(${k*1.05})">${feet}${robe}${arms}${head}</g>`;
+ return `${sh(o.kid?13:16)}${defs}<g transform="scale(${k*1.05})">${feet}${robe}${arms}${head}${o.extra||''}</g>`;
 }
 const P={
  p_elder:()=>`${sh(17)}<defs>
@@ -1641,21 +1655,33 @@ const P={
  p_thobe:()=>person3({id:'saM',robe:['#ffffff','#eef1f4','#c3cad2'],fold:'#8a96a3',head:'shemagh',beard:'#2b1a10',trim:'<path d="M0 -38V-24" stroke="#c8d0d8" stroke-width="1.4"/><circle cy="-34" r=".8" fill="#c8d0d8"/><circle cy="-30" r=".8" fill="#c8d0d8"/>'}),
  p_saudiW:()=>person3({id:'saW',robe:['#3a3f4a','#22262e','#0e1014'],fold:'#000',hj:['#4a4f5a','#2a2e36','#121418'],head:'hijab',trim:'<path d="M-1.5 -38Q-1 -18-3 1M1.5 -38Q1 -18 3 1" stroke="#c9a227" stroke-width=".9" fill="none"/><path d="M-15.6 -6Q0 -1 15.6 -6" stroke="#c9a227" stroke-width=".9" fill="none"/>'}),
  p_saudiG:()=>person3({id:'saG',kid:true,robe:['#ffd2a6','#ffad66','#e07b2b'],fold:'#a85a1c',hj:['#ffffff','#f1f1ee','#c9c9c2'],head:'hijab',trim:'<path d="M-15 -8Q0 -3 15 -8" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/><circle cx="-6" cy="-22" r="1.2" fill="#fff" opacity=".8"/><circle cx="5" cy="-16" r="1.2" fill="#fff" opacity=".8"/><circle cx="-2" cy="-10" r="1.2" fill="#fff" opacity=".8"/>'}),
- p_omani:()=>person({robe:'#ffffff',sleeve:'#f2f2f2',trim:'#c9a227',head:'kummah',beard:'#2b1d14',extra:'<path d="M0 -36l-2 8h4z" fill="#c9a227"/>'}),
- p_woman:i=>person({robe:['#9b6fc3','#e67e22','#16a085'][i%3],hj:['#f3a6c0','#fbe3a5','#bfe9ff'][i%3],head:'hijab'}),
- p_girl:i=>person({robe:['#ff8fb1','#7fb3ff','#ffb35c'][i%3],hj:'#ffffff',head:'hijab',kid:true}),
- p_boy:i=>person({pants:'#24507a',robe:['#3fb8ff','#43cf74','#ff8a3d'][i%3],head:'hair',kid:true}),
- p_man:i=>person({pants:'#3b4a5a',robe:['#12c2bd','#e74c3c','#8e7cc3'][i%3],head:'hair',beard:i%2?'#3b2416':''}),
- p_tunman:()=>person({robe:'#f4ead5',sleeve:'#eadfc6',trim:'#c9a227',head:'chechia'}),
- p_stuB:i=>person({pants:'#2c3e50',robe:'#cfe6ff',head:'hair',kid:true,extra:'<rect x="-3" y="-36" width="6" height="10" fill="#2c3e50"/>'}),
- p_stuG:i=>person({robe:'#3f7fbf',hj:'#ffffff',head:'hijab',kid:true,belt:'#2c5f8f'}),
- p_oryx:()=>`${sh(18)}<g stroke="#6d5a48" stroke-width="3" stroke-linecap="round"><path d="M-11 -13V0M-6 -13V0M8 -13V0M13 -13V0"/></g>
-  <ellipse cx="0" cy="-20" rx="18" ry="9" fill="#fbf7ef"/><path d="M-16 -16Q0 -10 16 -16" stroke="#7a5a3a" stroke-width="3" fill="none"/>
-  <path d="M10 -24Q16 -30 17 -38" stroke="#fbf7ef" stroke-width="8" stroke-linecap="round" fill="none"/>
-  <ellipse cx="19" cy="-41" rx="5.5" ry="7.5" fill="#fbf7ef"/><path d="M15 -44Q19 -36 23 -44" stroke="#3b2a1e" stroke-width="2.4" fill="none"/><circle cx="21" cy="-42" r="1.3" fill="#2a1a10"/>
-  <path d="M17 -47L9 -72M21 -47L17 -73" stroke="#3b2a1e" stroke-width="2.4" stroke-linecap="round"/><path d="M-18 -20l-4 8" stroke="#3b2a1e" stroke-width="2.5" stroke-linecap="round"/>`,
- p_flamingo:()=>`${sh(9)}<path d="M0 0V-22M0 -14l5 -4" stroke="#e8708a" stroke-width="2" fill="none"/><ellipse cx="-2" cy="-28" rx="12" ry="8" fill="#ff8fab"/><path d="M-10 -28q-6 2-8 6" stroke="#ff6f91" stroke-width="3" fill="none"/>
-  <path d="M6 -32Q14 -40 8 -50Q2 -58 9 -62" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="10" cy="-62" r="4.5" fill="#ff8fab"/><path d="M13 -62l6 3-4 3z" fill="#2a2a2a"/><circle cx="10" cy="-63" r="1" fill="#2a1a10"/>`
+ p_omani:()=>person3({id:'om1',robe:['#ffffff','#eef1f4','#c3cad2'],head:'kummah',hj:['#ffffff','#f3f3ee','#c9c9c0'],beard:'#2b1d14',trim:'<path d="M0 -38V-22" stroke="#c9a227" stroke-width="1.2"/><path d="M-1 -22h2l-1 3z" fill="#c9a227"/>',extra:'<path d="M-4 -24q4 6 0 12q-1 1 1 2" stroke="#c9a227" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-8 -25h8" stroke="#8a6a1f" stroke-width="1.4"/>'}),
+ p_woman:i=>person3({id:'wo'+i,robe:['#7e5bb5','#e07b2b','#16a085'][i%3],hj:['#d9cdea','#fbe3a5','#bfe9ff'][i%3],head:'hijab'}),
+ p_girl:i=>person3({id:'gi'+i,kid:true,robe:['#e07b2b','#4a90e2','#2fa36b'][i%3],hj:'#ffffff',head:'hijab',trim:'<path d="M-15 -8Q0 -3 15 -8" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/>'}),
+ p_boy:i=>person3({id:'bo'+i,kid:true,pants:'#24507a',robe:['#3fb8ff','#43cf74','#ff8a3d'][i%3],head:'hair'}),
+ p_man:i=>person3({id:'ma'+i,pants:'#3b4a5a',robe:['#12a6a2','#c0392b','#6c5ba7'][i%3],head:'hair',beard:i%2?'#3b2416':''}),
+ p_tunman:()=>person3({id:'tn1',robe:'#efe2c4',head:'chechia',hj:'#c0392b',beard:'#d9d9d9',trim:'<path d="M0 -38V-4" stroke="#c9a227" stroke-width="1.4"/><path d="M-4 -38Q0 -33 4 -38" stroke="#c9a227" stroke-width="1.2" fill="none"/>'}),
+ p_stuB:i=>person3({id:'sb'+i,kid:true,pants:'#2c3e50',robe:'#cfe6ff',head:'hair',trim:'<path d="M-1.6 -37h3.2l-.6 13-1 2-1-2z" fill="#2c3e50"/>',extra:'<path d="M-11.5 -35q-4 6-3 16l4 1q-1-9 2-15z" fill="#e74c3c"/><path d="M-12 -33l3 14" stroke="#a93226" stroke-width="1.4"/>'}),
+ p_stuG:i=>person3({id:'sg'+i,kid:true,robe:'#3f7fbf',hj:'#ffffff',head:'hijab',trim:'<rect x="-13.6" y="-21" width="27.2" height="3.2" rx="1.6" fill="#2c5f8f"/>',extra:'<path d="M11.5 -35q4 6 3 16l-4 1q1-9-2-15z" fill="#f1c40f"/><path d="M12 -33l-3 14" stroke="#b7950b" stroke-width="1.4"/>'}),
+ p_oryx:i=>`${sh(19)}<defs><linearGradient id="oxB${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ece2"/><stop offset="1" stop-color="#cfc5b2"/></linearGradient><linearGradient id="oxL${i}" x1="0" x2="1"><stop offset="0" stop-color="#5a4636"/><stop offset="1" stop-color="#2e2219"/></linearGradient></defs>
+  <g stroke="url(#oxL${i})" stroke-width="3.2" stroke-linecap="round"><path d="M-12 -13L-13 0M-6 -12V0M8 -12L9 0M13 -13L14 0"/></g>
+  <g stroke="#f4efe6" stroke-width="3.4" stroke-linecap="round"><path d="M-12 -16L-12 -9M-6 -15V-9M8 -15V-9M13 -16V-9"/></g>
+  <path d="M-19 -20Q-20 -30-8 -30Q6 -31 15 -27Q19 -22 16 -15Q4 -11-8 -12Q-18 -12-19 -20Z" fill="url(#oxB${i})"/>
+  <path d="M-17 -15Q0 -10 16 -15" stroke="#6d5442" stroke-width="2.6" fill="none" opacity=".85"/>
+  <path d="M-19 -21q-4 2-5 8" stroke="#3a2a1e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M10 -27Q15 -33 17 -40" stroke="url(#oxB${i})" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <ellipse cx="19.5" cy="-43" rx="5.6" ry="7.4" fill="url(#oxB${i})"/>
+  <path d="M15.6 -47Q19.5 -36 23.4 -47" stroke="#2e2219" stroke-width="2.4" fill="none"/><path d="M18 -39.5q1.5 2.6 3 0" stroke="#2e2219" stroke-width="2.6" fill="none"/>
+  <circle cx="21.4" cy="-44.4" r="1.3" fill="#120c08"/><circle cx="21.8" cy="-44.8" r=".4" fill="#fff"/>
+  <path d="M16.2 -48.4l-3 -2.4M22.8 -48.6l3 -2" stroke="#e8e0d0" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M17.6 -49L10.4 -74M21 -49L18 -75" stroke="#2e2219" stroke-width="2.4" stroke-linecap="round"/><path d="M17.6 -49L10.4 -74M21 -49L18 -75" stroke="#6d5442" stroke-width=".8" stroke-linecap="round" stroke-dasharray="1 2"/>`,
+ p_flamingo:i=>`${sh(9)}<defs><linearGradient id="flB${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2a8"/><stop offset=".55" stop-color="#ff8f70"/><stop offset="1" stop-color="#e2604a"/></linearGradient></defs>
+  <path d="M0 0V-23M0 -13l5 -4V0" stroke="#e5785e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M-14 -28Q-12 -37 0 -36Q11 -35 10 -27Q6 -20-4 -21Q-12 -22-14 -28Z" fill="url(#flB${i})"/>
+  <path d="M-12 -28Q-4 -24 6 -28" stroke="#c84b36" stroke-width="1.2" fill="none" opacity=".6"/><path d="M-14 -28l-5 3 5 0" fill="#2a1a14"/>
+  <path d="M7 -33Q13 -40 9 -48Q6 -54 10 -58" stroke="url(#flB${i})" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="11.6" cy="-58.4" rx="3.8" ry="3.2" fill="#ffb39c"/><circle cx="12.6" cy="-59.2" r=".9" fill="#2a1a14"/>
+  <path d="M14.6 -58.6q4.4 .6 4.4 4.6" stroke="#f2efe9" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17.6 -56q1.4 1 1.4 2.6" stroke="#1a1a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
 };
 
 /* ---------- collectible items ---------- */
