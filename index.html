@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رحّال القيم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: مغامرة احتفالية مشرقة لطلاب الصف الثالث، بنبرة مسابقة نهائية
    IDEA: صالة مطار حقيقية: لوحة مغادرة، بطاقة صعود، جواز سفر مختوم
@@ -2490,7 +2490,7 @@ async function drawStamp(d,size){
  return c;
 }
 async function drawCert(){
- try{await Promise.all(['700 120px "Aref Ruqaa"','400 60px "Aref Ruqaa"','400 50px Amiri','700 50px Amiri','800 40px Cairo'].map(f=>document.fonts.load(f)))}catch(e){}
+ try{await Promise.all(['700 120px "El Messiri"','600 60px "El Messiri"','700 50px "Noto Naskh Arabic"','600 50px "Noto Naskh Arabic"','800 40px Cairo'].map(f=>document.fonts.load(f)))}catch(e){}
  const W=2970,H=2100,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const TEAL='#0a4f55',INK='#2e2a24';
  const gold=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);[[0,'#8f6205'],[.22,'#e6b844'],[.42,'#fff3b8'],[.58,'#d4a12a'],[.82,'#f4d575'],[1,'#8f6205']].forEach(([o,cc])=>g.addColorStop(o,cc));return g};
@@ -2533,52 +2533,52 @@ async function drawCert(){
  // faint compass
  x.save();x.globalAlpha=.035;x.translate(RX,PY+PH*.52);x.fillStyle=TEAL;for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4);x.beginPath();x.moveTo(0,-(i%2?300:470));x.lineTo(46,0);x.lineTo(-46,0);x.closePath();x.fill();x.restore()}x.lineWidth=8;x.strokeStyle=TEAL;x.beginPath();x.arc(0,0,360,0,7);x.stroke();x.beginPath();x.arc(0,0,390,0,7);x.stroke();x.restore();
  try{const lg=$('.flyover image')&&$('.flyover image').getAttribute('href');if(lg){const im=await urlImg(lg);x.drawImage(im,RX-95,PY+70,190,132)}}catch(e){}
- T('مدارس الدر المنثور',RX,PY+252,'700 54px Amiri, serif','#063a3f');
- T('وَثِيقَةُ الشَّرَفِ وَالإِنْجَازِ',RX,PY+390,'700 112px "Aref Ruqaa", Amiri, serif',TEAL);
+ T('مدارس الدر المنثور',RX,PY+252,'700 54px "Noto Naskh Arabic", serif','#063a3f');
+ T('وَثِيقَةُ الشَّرَفِ وَالإِنْجَازِ',RX,PY+390,'700 112px "El Messiri", sans-serif',TEAL);
  divider(RX,PY+440,420);
  const tx=certTexts();
- T(tx.crown,RX,PY+532,'700 58px Amiri, serif','#0d0b08');
- x.font='700 172px "Aref Ruqaa", Amiri, serif';x.save();x.shadowColor='rgba(60,35,0,.35)';x.shadowBlur=10;x.shadowOffsetY=5;x.lineWidth=14;x.strokeStyle='#4a2f00';x.strokeText(S.name,RX,PY+720);x.restore();{const gg=x.createLinearGradient(0,PY+590,0,PY+730);gg.addColorStop(0,'#f7d46a');gg.addColorStop(.5,'#c98f12');gg.addColorStop(1,'#8a5a00');x.fillStyle=gg}x.fillText(S.name,RX,PY+720);
+ T(tx.crown,RX,PY+532,'700 58px "Noto Naskh Arabic", serif','#0d0b08');
+ x.font='700 172px "El Messiri", sans-serif';x.save();x.shadowColor='rgba(60,35,0,.35)';x.shadowBlur=10;x.shadowOffsetY=5;x.lineWidth=14;x.strokeStyle='#4a2f00';x.strokeText(S.name,RX,PY+720);x.restore();{const gg=x.createLinearGradient(0,PY+590,0,PY+730);gg.addColorStop(0,'#f7d46a');gg.addColorStop(.5,'#c98f12');gg.addColorStop(1,'#8a5a00');x.fillStyle=gg}x.fillText(S.name,RX,PY+720);
  x.strokeStyle='rgba(10,79,85,.3)';x.lineWidth=2.5;x.beginPath();x.moveTo(RX-470,PY+762);x.lineTo(RX+470,PY+762);x.stroke();
- let y=wrap(tx.body,RX,PY+840,'700 52px Amiri, serif','#0d0b08',maxW+130,74);
- y=wrap(tx.earn,RX,y+86,'700 52px Amiri, serif','#0d0b08',maxW+130,74);
- x.font='700 100px "Aref Ruqaa", Amiri, serif';x.lineWidth=10;x.strokeStyle='#4a2f00';x.strokeText(tx.title,RX,y+134);{const gg=x.createLinearGradient(0,y+50,0,y+140);gg.addColorStop(0,'#f7d46a');gg.addColorStop(.5,'#c98f12');gg.addColorStop(1,'#8a5a00');x.fillStyle=gg}x.fillText(tx.title,RX,y+134);
- y=wrap(tx.wish,RX,y+204,'700 50px Amiri, serif','#03383d',maxW+150,66);
+ let y=wrap(tx.body,RX,PY+840,'700 56px "Noto Naskh Arabic", serif','#0d0b08',maxW+110,84);
+ y=wrap(tx.earn,RX,y+92,'700 56px "Noto Naskh Arabic", serif','#0d0b08',maxW+110,84);
+ x.font='700 100px "El Messiri", sans-serif';x.lineWidth=10;x.strokeStyle='#4a2f00';x.strokeText(tx.title,RX,y+134);{const gg=x.createLinearGradient(0,y+50,0,y+140);gg.addColorStop(0,'#f7d46a');gg.addColorStop(.5,'#c98f12');gg.addColorStop(1,'#8a5a00');x.fillStyle=gg}x.fillText(tx.title,RX,y+134);
+ y=wrap(tx.wish,RX,y+224,'700 52px "Noto Naskh Arabic", serif','#03383d',maxW+150,74);
  const ry=y+48;x.fillStyle=TEAL;x.beginPath();x.moveTo(RX-330,ry);x.lineTo(RX+330,ry);x.lineTo(RX+300,ry+40);x.lineTo(RX+330,ry+80);x.lineTo(RX-330,ry+80);x.lineTo(RX-300,ry+40);x.closePath();x.fill();x.strokeStyle=gold(RX-330,0,RX+330,0);x.lineWidth=4;x.stroke();
- T('بِبَرْمَجَتِي أَصْنَعُ أَثَرِي',RX,ry+58,'700 54px Amiri, serif','#ffffff');
+ T('بِبَرْمَجَتِي أَصْنَعُ أَثَرِي',RX,ry+58,'700 54px "Noto Naskh Arabic", serif','#ffffff');
  // teacher signature
- T('تاريخ الإنجاز',RX,PY+PH-150,'700 38px Amiri, serif','#063a3f');x.direction='ltr';T(S.finishedAt||today(),RX,PY+PH-98,'900 46px Cairo, sans-serif','#1a1208');x.direction='rtl';
- T('توقيع المعلمة',RX+300,PY+PH-110,'700 40px Amiri, serif','#063a3f');x.strokeStyle='#9a8a6a';x.lineWidth=2.5;x.setLineDash([9,9]);x.beginPath();x.moveTo(RX+150,PY+PH-160);x.lineTo(RX+450,PY+PH-160);x.stroke();x.setLineDash([]);
+ T('تاريخ الإنجاز',RX,PY+PH-150,'700 38px "Noto Naskh Arabic", serif','#063a3f');x.direction='ltr';T(S.finishedAt||today(),RX,PY+PH-98,'900 46px Cairo, sans-serif','#1a1208');x.direction='rtl';
+ T('توقيع المعلمة',RX+300,PY+PH-110,'700 40px "Noto Naskh Arabic", serif','#063a3f');x.strokeStyle='#9a8a6a';x.lineWidth=2.5;x.setLineDash([9,9]);x.beginPath();x.moveTo(RX+150,PY+PH-160);x.lineTo(RX+450,PY+PH-160);x.stroke();x.setLineDash([]);
  x.direction='ltr';T(passNo(),RX-300,PY+PH-110,'800 32px Cairo, sans-serif','#5a4a2a');x.direction='rtl';
  /* ---------- LEFT PAGE: travel & impact record ---------- */
  try{const m=await svgImg(arabMapSvg(TEAL));x.save();x.globalAlpha=.04;x.drawImage(m,LXc-560,PY+330,1120,582);x.restore()}catch(e){}
- T('رِحْلَةٌ مِنَ العِلْمِ إِلَى الأَثَرِ',LXc,PY+190,'700 94px "Aref Ruqaa", Amiri, serif',TEAL);
+ T('رِحْلَةٌ مِنَ العِلْمِ إِلَى الأَثَرِ',LXc,PY+190,'700 94px "El Messiri", sans-serif',TEAL);
  divider(LXc,PY+236,380);
  const cols=5,cw=(PW-160)/cols,ss=226,rowsY=[PY+405,PY+775];
  for(let i=0;i<10;i++){const d=DESTS[i],col=i%cols,row=Math.floor(i/cols),cx=LPx+PW-80-cw*(col+.5),cy=rowsY[row];
   if(isDone(d.id)){const st=await drawStamp(d,ss);x.save();x.translate(cx,cy);x.rotate(((hash(d.id)%24)-12)*Math.PI/180);x.globalAlpha=.9;x.globalCompositeOperation='multiply';x.drawImage(st,-ss/2,-ss/2);x.restore()}
-  else{x.strokeStyle='rgba(150,130,90,.5)';x.setLineDash([8,8]);x.lineWidth=3;x.beginPath();x.arc(cx,cy,ss*.42,0,7);x.stroke();x.setLineDash([]);T(d.name,cx,cy+12,'700 38px Amiri, serif','#7a6a48')}
+  else{x.strokeStyle='rgba(150,130,90,.5)';x.setLineDash([8,8]);x.lineWidth=3;x.beginPath();x.arc(cx,cy,ss*.42,0,7);x.stroke();x.setLineDash([]);T(d.name,cx,cy+12,'700 38px "Noto Naskh Arabic", serif','#7a6a48')}
   const tm=tOf(d.id)||'--:--';x.direction='ltr';x.font='900 36px Cairo, sans-serif';const tw=x.measureText(tm).width+44;rr(cx-tw/2,cy+ss*.55,tw,52,26);x.fillStyle=tOf(d.id)?TEAL:'#e8dfc8';x.fill();x.fillStyle=tOf(d.id)?'#ffe9a6':'#a89a78';x.fillText(tm,cx,cy+ss*.55+39);x.direction='rtl';
  }
  // summary
  const Tm=totals(),boxY=PY+1055,bw=(PW-200)/3,items=[['الوقت الإجمالي للرحلات البرمجية',mmss(Tm.time)],['الرحلات المكتملة',`${doneCount()}/10`],['تاريخ الإنجاز',S.finishedAt||today()]];
  items.forEach(([k,v],i)=>{const bx=LPx+PW-100-bw*(i+1)+10,w=bw-20;rr(bx,boxY,w,170,20);x.fillStyle=i===0?'rgba(255,236,170,.85)':'rgba(255,255,255,.8)';x.fill();x.strokeStyle=gold(bx,boxY,bx+w,boxY+170);x.lineWidth=3;x.stroke();
-  T(k,bx+w/2,boxY+58,`700 ${i===0?29:38}px Amiri, serif`,'#03383d');x.direction='ltr';T(v,bx+w/2,boxY+136,'900 66px Cairo, sans-serif',i===0?'#4a2c00':'#0d0b08');x.direction='rtl'});
+  T(k,bx+w/2,boxY+58,`700 ${i===0?29:38}px "Noto Naskh Arabic", serif`,'#03383d');x.direction='ltr';T(v,bx+w/2,boxY+136,'900 66px Cairo, sans-serif',i===0?'#4a2c00':'#0d0b08');x.direction='rtl'});
  // «زاد الرحّال» QR + honour seal + personal certificate QR
  const sx=LXc,sy=PY+PH-292,qs=262;
- T('لِأَنَّ رِحْلَةَ الْقِيَمِ لَا تَنْتَهِي...',LXc,PY+1292,'700 50px "Aref Ruqaa", Amiri, serif',TEAL);
- T('امْسَحِ الرَّمْزَ وَاحْمِلْ زَادَكَ مِنَ الْهَدْيِ النَّبَوِيِّ.',LXc,PY+1352,'700 42px Amiri, serif','#1a1208');
+ T('لِأَنَّ رِحْلَةَ الْقِيَمِ لَا تَنْتَهِي...',LXc,PY+1292,'700 50px "El Messiri", sans-serif',TEAL);
+ T('امْسَحِ الرَّمْزَ وَاحْمِلْ زَادَكَ مِنَ الْهَدْيِ النَّبَوِيِّ.',LXc,PY+1352,'700 42px "Noto Naskh Arabic", serif','#1a1208');
  const qrBox=(text,cx,label,sub)=>{const qx=cx-qs/2,qy=sy-qs/2-26;
    rr(qx-26,qy-26,qs+52,qs+52,20);x.fillStyle='#ffffff';x.fill();x.strokeStyle=gold(qx,qy,qx+qs,qy+qs);x.lineWidth=5;x.stroke();
    try{QR.draw(x,text,qx,qy,qs,'#000000','#ffffff')}catch(e){}
-   x.textAlign='center';T(label,cx,qy+qs+74,'700 40px Amiri, serif','#03383d');if(sub){T(sub,cx,qy+qs+114,'800 28px Cairo, sans-serif','#5a4a2a')}};
+   x.textAlign='center';T(label,cx,qy+qs+74,'700 40px "Noto Naskh Arabic", serif','#03383d');if(sub){T(sub,cx,qy+qs+114,'800 28px Cairo, sans-serif','#5a4a2a')}};
  qrBox(zadUrl(),LXc+392,'زَادُ الرَّحَّالِ','للطالب والأهل');
  {const link=certLink();qrBox(link||certSummary(),LXc-392,link?'امسح لحفظ شهادتك':'رمز الشهادة','')}
  x.save();x.translate(sx,sy);
  x.fillStyle=TEAL;[[-56,1],[56,-1]].forEach(([dx])=>{x.beginPath();x.moveTo(dx-30,40);x.lineTo(dx+30,40);x.lineTo(dx+30,210);x.lineTo(dx,180);x.lineTo(dx-30,210);x.closePath();x.fill()});
  x.beginPath();for(let i=0;i<72;i++){const a=i*Math.PI/36,r=i%2?160:178;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fillStyle=gold(-180,-180,180,180);x.shadowColor='rgba(90,58,0,.45)';x.shadowBlur=24;x.shadowOffsetY=10;x.fill();x.shadowColor='transparent';
  x.beginPath();x.arc(0,0,135,0,7);x.lineWidth=6;x.strokeStyle='#8f6205';x.stroke();x.beginPath();x.arc(0,0,118,0,7);x.lineWidth=2.5;x.stroke();
- x.fillStyle='#5e3c00';x.font='700 30px Amiri, serif';x.fillText('وِسَامُ الشَّرَفِ',0,-58);x.font='700 42px "Aref Ruqaa", Amiri, serif';x.fillText('رحّال القيم',0,8);x.direction='ltr';x.font='800 32px Cairo, sans-serif';x.fillText('10/10 · 2026',0,56);x.direction='rtl';star8(0,-96,10,'#5e3c00');
+ x.fillStyle='#5e3c00';x.font='700 30px "Noto Naskh Arabic", serif';x.fillText('وِسَامُ الشَّرَفِ',0,-58);x.font='700 42px "El Messiri", sans-serif';x.fillText('رحّال القيم',0,8);x.direction='ltr';x.font='800 32px Cairo, sans-serif';x.fillText('10/10 · 2026',0,56);x.direction='rtl';star8(0,-96,10,'#5e3c00');
  x.restore();
  return c;
 }
