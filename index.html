@@ -1278,6 +1278,7 @@ function mount(host,o){
   if(!drag)return;const d=drag;drag=null;
   if(d.pending){if(d.pal){prog.push(newNode(d.type));changed();S('click');flash(prog[prog.length-1].id)}return}
   d.gh.remove();ins.style.display='none';tb.classList.remove('trash');document.body.classList.remove('rx-dragging');
+  if(d.tgt&&d.node.type==='repeat'&&d.tgt.k!=='root'){S('err');const m=MSG.nest();showFb(m[0],m[1],'#ff8a5a');if(!d.pal)prog.push(d.node);changed();return}
   if(d.tgt){const l=listOf(d.tgt.k);if(l){l.splice(Math.min(d.tgt.i,l.length),0,d.node);S('click')}}
   else if(!d.pal)S('err');
   changed();if(d.tgt)flash(d.node.id);
@@ -1318,6 +1319,8 @@ function mount(host,o){
   remain:n=>[g('عمل رائع، اقتربت!','عمل رائع، اقتربتِ!'),g(`بقي ${n} من ${noun} لم تُجمع بعد. أكمل الكود وتأكد من Collect في كل مكان.`,`بقي ${n} من ${noun} لم تُجمع بعد. أكملي الكود وتأكدي من Collect في كل مكان.`)],
   goal:()=>[g('جمعت كل شيء!','جمعتِ كل شيء!'),g(`بقي أن يصل ${who} إلى ${L.goalName||'نقطة الوصول'}: المربع ذو الدائرة الذهبية.`,`بقي أن تصل ${who} إلى ${L.goalName||'نقطة الوصول'}: المربع ذو الدائرة الذهبية.`)],
   max:n=>[g('أنجزت المهمة، لكن الكود طويل','أنجزتِ المهمة، لكن الكود طويل'),g(`استخدمت ${n} ${n<=10?'بلوكات':'بلوكًا'} والحد ${L.maxBlocks}. ابحث عن النمط المتكرر واستخدم Repeat لتختصر الكود.`,`استخدمتِ ${n} ${n<=10?'بلوكات':'بلوكًا'} والحد ${L.maxBlocks}. ابحثي عن النمط المتكرر واستخدمي Repeat لتختصري الكود.`)],
+  norep:()=>[g('أحسنت!','أحسنتِ!'),g('أَحْسَنْتَ! لَقَدْ أَنْجَزْتَ الْمُهِمَّةَ، وَلَكِنَّ اسْتِخْدَامَ Repeat شَرْطٌ لِإِتْمَامِ الرِّحْلَةِ. حَاوِلْ اخْتِصَارَ أَوَامِرِكَ بِاسْتِخْدَامِ التَّكْرَارِ.','أَحْسَنْتِ! لَقَدْ أَنْجَزْتِ الْمُهِمَّةَ، وَلَكِنَّ اسْتِخْدَامَ Repeat شَرْطٌ لِإِتْمَامِ الرِّحْلَةِ. حَاوِلِي اخْتِصَارَ أَوَامِرِكِ بِاسْتِخْدَامِ التَّكْرَارِ.')],
+  nest:()=>['Repeat داخل Repeat',g('يُمْكِنُكَ اسْتِخْدَامُ أَكْثَرَ مِنْ Repeat، وَلَكِنْ لَا يُمْكِنُ وَضْعُ أَحَدِهَا دَاخِلَ الْآخَرِ.','يُمْكِنُكِ اسْتِخْدَامُ أَكْثَرَ مِنْ Repeat، وَلَكِنْ لَا يُمْكِنُ وَضْعُ أَحَدِهَا دَاخِلَ الْآخَرِ.')],
   long:()=>['الكود طويل جدًا',g('قلّل عدد مرات التكرار وجرّب مرة أخرى.','قلّلي عدد مرات التكرار وجرّبي مرة أخرى.')]
  };
 
@@ -1330,22 +1333,26 @@ function mount(host,o){
   if(st.running){return}
   hideFb();clearMarks();
   if(!prog.length){S('err');const m=MSG.empty();showFb(m[0],m[1]);return}
+  if(hasNested(prog)){S('err');const m=MSG.nest();showFb(m[0],m[1],'#ff8a5a');return}
+  st.repUsed=false;
   st.running=true;st.stop=false;rx.classList.add('running');
   W.reset();await sleep(260);
   st.attempts++;setV('att',st.attempts);o.onTime&&o.onTime(elapsed(),st.attempts);steps=0;S('click');
   let fail=null;
-  try{await execList(prog);const rem=W.remaining();if(rem>0)fail=['remain',rem];else if(!W.atGoal())fail=['goal'];else if(L.maxBlocks&&countBlocks()>L.maxBlocks)fail=['max',countBlocks()];else{await win();return}}
+  try{await execList(prog);const rem=W.remaining();if(rem>0)fail=['remain',rem];else if(!W.atGoal())fail=['goal'];else if(L.maxBlocks&&countBlocks()>L.maxBlocks)fail=['max',countBlocks()];else if(!st.repUsed)fail=['norep'];else{await win();return}}
   catch(err){if(err&&err.kind)fail=[err.kind]}
   finally{st.running=false;rx.classList.remove('running');ws.querySelectorAll('.run,.loop').forEach(el=>el.classList.remove('run','loop'))}
-  if(fail&&!st.stop){S('err');W.sad();const m=MSG[fail[0]](fail[1]);showFb(m[0],m[1],/remain|goal|max/.test(fail[0])?'#43cf74':'#ff8a5a')}
+  if(fail&&!st.stop){S('err');W.sad();const m=MSG[fail[0]](fail[1]);showFb(m[0],m[1],/remain|goal|max|norep/.test(fail[0])?'#43cf74':'#ff8a5a')}
  }
+ function hasNested(list,inRep){for(const n of list){if(n.type==='repeat'){if(inRep)return true;if(hasNested(n.children,true))return true}}return false}
  async function execList(list){
   for(const n of list){
    if(st.stop)throw{stop:1};
    const el=ws.querySelector(`[data-id="${n.id}"]`);
    if(n.type==='repeat'){
     el&&el.classList.add('loop');const bd=el&&el.querySelector('.badge');
-    for(let k=0;k<n.count;k++){if(bd)bd.textContent=(k+1)+'/'+n.count;await execList(n.children)}
+    const s0=steps;for(let k=0;k<n.count;k++){if(bd)bd.textContent=(k+1)+'/'+n.count;await execList(n.children)}
+    if(n.count>=2&&n.children.length&&steps-s0>=2)st.repUsed=true;
     el&&el.classList.remove('loop');
    }else{
     if(++steps>250)throw{kind:'long'};
@@ -1832,98 +1839,98 @@ const LEVELS={
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ شَتَلَاتِ الزَّيْتُونِ، وَيُسَاهِمَ فِي زِيَادَةِ المَسَاحَاتِ الخَضْرَاءِ فِي وَطَنِهِ.',
   w:9,h:5,start:{x:0,y:2,dir:'E'},
   path:[[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2]],
-  items:[[1,2,'sapling'],[3,2,'sapling'],[5,2,'sapling']],
+  items:[[2,2,'sapling'],[4,2,'sapling'],[6,2,'sapling']],
   grow:[[0,0,'olive',.8],[1,1,'olive',.8],[3,0,'olive',.8],[3,4,'olive',.8],[5,4,'olive',.8],[7,3,'olive',.8],[5,0,'olive',.8],[8,3,'olive',.8],[7,1,'olive',.8],[1,4,'olive',.8]],
   impact:{rain:true,plant:true,tufts:true},
   itemLabel:'شتلات الزيتون',noun:'الشتلات',itemSing:'شتلة',best:4,
   value:'أُحَافِظُ عَلَى وَطَنِي الأُرْدُنِّ، وَأُسَاهِمُ فِي ازْدِهَارِهِ',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي زِيَادَةِ المَسَاحَاتِ الخَضْرَاءِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي زِيَادَةِ المَسَاحَاتِ الخَضْرَاءِ'},
-  hints:['الطريق مستقيم. عُدّ المربعات بين كل شتلة والتي تليها.','قِف فوق الشتلة تمامًا، ثم استخدم Collect لجمعها.','هل لاحظت أن الحركة نفسها تتكرر؟ جرّب وضعها داخل Repeat.']},
+  hints:['الطريق مستقيم، والشتلات على مسافات متساوية: خطوتان بين كل شتلة والتي تليها.','قِف فوق الشتلة تمامًا، ثم استخدم Collect لجمعها.','الحركة نفسها تتكرر: Move Forward مرتين ثم Collect. ضعها داخل Repeat.']},
 
  eg:{id:'eg-1',title:'تحدي مصر: احتياجات الجدّ',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ احْتِيَاجَاتِ الجَدِّ، ثُمَّ يَصِلَ إِلَيْهِ وَيُقَدِّمَهَا لَهُ.',
-  w:7,h:5,start:{x:0,y:1,dir:'E'},
-  path:[[0,1],[1,1],[2,1],[3,1],[4,1],[4,2],[4,3],[4,4]],
-  items:[[2,1,'water'],[4,1,'bread'],[4,3,'fruit']],
-  goal:[4,4],goalName:'الجدّ',goalLabel:'مكان الجدّ',
-  npcs:[{at:[5,4],kind:'elder'}],targets:[{npc:0}],
+  w:7,h:5,start:{x:1,y:1,dir:'E'},
+  path:[[1,1],[2,1],[3,1],[3,2],[3,3]],
+  items:[[3,1,'water'],[3,3,'bread']],
+  goal:[3,3],goalName:'الجدّ',goalLabel:'مكان الجدّ',
+  npcs:[{at:[4,3],kind:'elder'}],targets:[{npc:0}],
   decor:[[0,3,'house'],[6,0,'house'],[1,4,'palm'],[4,0,'palm'],[2,4,'lantern'],[6,1,'house']],
   ground:{g1:'#f3d29b',g2:'#ebc88e',h1:'#f3d29b',h2:'#ebc88e',crack:false},scatter:['pebble'],
   tile:{top:'#f9e6c2',inner:'#fff6e3',edge:'#c79a5a',s1:'#d9a865',s2:'#c4924f'},side:{l:'#e0b878',r:'#cfa264',line:'#c29457'},
-  itemLabel:'الاحتياجات',noun:'الاحتياجات',itemSing:'شيء',best:9,
+  itemLabel:'الاحتياجات',noun:'الاحتياجات',itemSing:'شيء',best:5,
   value:'أَرْحَمُ كِبَارَ السِّنِّ وَأُسَاعِدُهُمْ',
   impactMsg:{m:'بِبَرْمَجَتِكَ أَدْخَلْتَ السُّرُورَ إِلَى قَلْبِ إِنْسَانٍ',f:'بِبَرْمَجَتِكِ أَدْخَلْتِ السُّرُورَ إِلَى قَلْبِ إِنْسَانٍ'},
-  hints:['في الطريق انعطاف واحد فقط. أين يجب أن يستدير الرحّال؟','الاحتياجات على مسافات متساوية في أول الطريق… هل يفيدك Repeat؟','بعد جمع كل الاحتياجات يجب أن يصل الرحّال إلى المربع الذهبي بجانب الجدّ.']},
+  hints:['في الطريق انعطاف واحد إلى اليمين.','خطوتان، ثم Collect، ثم دوران… والنمط نفسه يتكرر.','بعد جمع الاحتياجات يصل الرحّال إلى المربع الذهبي بجانب الجدّ.']},
 
  sa:{id:'sa-1',title:'تحدي السعودية: سلال الخير',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ التُّمُورَ وَالمَوَادَّ الغِذَائِيَّةَ، وَيُجَهِّزَ سِلَالَ الخَيْرِ لِلْأُسَرِ.',
   w:8,h:5,start:{x:0,y:4,dir:'E'},
-  path:[[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4]],
-  items:[[2,4,'dates'],[4,4,'rice'],[6,4,'bread']],
+  path:[[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4]],
+  items:[[3,4,'dates'],[6,4,'rice']],
   targets:[{at:[2,2],art:'basket'},{at:[3,2],art:'basket'},{at:[4,2],art:'basket'}],
   npcs:[{at:[2,1],kind:'saudiW'},{at:[3,1],kind:'thobe'},{at:[4,1],kind:'saudiG'}],
   decor:[[0,0,'najdi'],[5,0,'najdi'],[0,2,'palm'],[7,3,'palm'],[7,0,'palm'],[6,1,'lantern'],[1,3,'palm']],
   ground:{g1:'#efcf9f',g2:'#e6c38f',h1:'#efcf9f',h2:'#e6c38f',crack:false},scatter:['pebble'],
   tile:{top:'#f6e0bf',inner:'#fff3e0',edge:'#b98250',s1:'#d9a066',s2:'#c48a52'},side:{l:'#d9a066',r:'#c48a52',line:'#b07a45'},
-  itemLabel:'المواد الغذائية',noun:'المواد الغذائية',itemSing:'طعام',best:4,
+  itemLabel:'المواد الغذائية',noun:'المواد الغذائية',itemSing:'طعام',best:5,
   value:'أُحِبُّ العَطَاءَ وَأُشَارِكُ الخَيْرَ مَعَ الآخَرِينَ',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي إِطْعَامِ أُسَرٍ مُحْتَاجَةٍ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي إِطْعَامِ أُسَرٍ مُحْتَاجَةٍ'},
-  hints:['الطريق مستقيم والطعام على مسافات متساوية: كم خطوة بين كل طعام وآخر؟','الحركة تتكرر: خطوتان ثم جمع. ضعها داخل Repeat.','كم مرة يجب أن يتكرر النمط حتى يجمع الرحّال كل الطعام؟']},
+  hints:['الطريق مستقيم: كم خطوة بين الرحّال وأول طعام؟','بين كل طعام وآخر ثلاث خطوات.','ثلاث خطوات ثم Collect… كم مرة يتكرر هذا النمط؟']},
 
  ma:{id:'ma-1',title:'تحدي المغرب: حديقة جميلة',
-  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ النُّفَايَاتِ مِنَ الحَدِيقَةِ، وَيَتَجَنَّبَ العَوَائِقَ فِي طَرِيقِهِ.',
+  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ النُّفَايَاتِ مِنَ الحَدِيقَةِ، وَيُعِيدَ إِلَيْهَا جَمَالَهَا.',
   w:8,h:6,start:{x:0,y:0,dir:'S'},
-  path:[[0,0],[0,1],[1,1],[1,2],[2,2],[2,3],[3,3]],
-  walls:[[0,2,'fountain'],[1,3,'planter'],[2,4,'planter']],
-  items:[[1,1,'paper'],[2,2,'tin'],[3,3,'bottle']],
+  path:[[0,0],[0,1],[0,2],[1,2],[2,2]],
+  
+  items:[[0,2,'paper'],[2,2,'bottle']],
   targets:[{at:[7,1],art:'bin'}],
   grow:[[0,4,'bigflower'],[3,1,'bigflower'],[4,1,'bigflower'],[5,1,'bigflower'],[1,0,'bigflower'],[2,1,'bigflower'],[4,4,'bigflower'],[7,5,'bigflower'],[5,4,'bigflower'],[6,2,'bigflower'],[4,2,'bigflower']],
   decor:[[0,3,'palm'],[5,0,'lantern'],[7,4,'palm'],[2,0,'planter']],
   ground:{g1:'#c9b88f',g2:'#bfae84',h1:'#86d870',h2:'#72c85e',crack:true},scatter:['pebble'],
   tile:{top:'#f7efe2',inner:'#e3f4f6',edge:'#2f8f9f',s1:'#d8c7ad',s2:'#c4b296'},side:{l:'#c96b4a',r:'#b35a3c',line:'#2f8f9f'},
-  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:6,
+  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:5,
   value:'أُحْسِنُ فِي عَمَلِي وَأُجَمِّلُ المَكَانَ مِنْ حَوْلِي',
   impactMsg:{m:'بِبَرْمَجَتِكَ جَعَلْتَ الحَدِيقَةَ أَجْمَلَ',f:'بِبَرْمَجَتِكِ جَعَلْتِ الحَدِيقَةَ أَجْمَلَ'},
-  hints:['ابدأ بالنظر إلى السهم الذهبي: إلى أي جهة يتجه الرحّال في البداية؟','النافورة والأحواض عوائق: إذا مشيت مستقيمًا ستصطدم بها.','كل درجة في الطريق متشابهة: خطوة، دوران، خطوة، دوران، جمع… هل تضعها في Repeat؟']},
+  hints:['انظر إلى السهم الذهبي: الرحّال يتجه في البداية إلى الأسفل.','بعد أول نفايات يستدير الرحّال إلى اليسار.','خطوتان ثم Collect ثم Turn Left… ضعها داخل Repeat.']},
 
  ps:{id:'ps-1',title:'تحدي فلسطين: حقائب المدرسة',
-  mission:'أَكْمِلِ الكُودَ النَّاقِصَ لِيَجْمَعَ رَحَّالُ القِيَمِ الحَقَائِبَ وَالأَدَوَاتِ المَدْرَسِيَّةَ، وَيُوصِلَهَا إِلَى بَابِ المَدْرَسَةِ.',
-  w:7,h:5,start:{x:0,y:4,dir:'E'},
-  path:[[0,4],[1,4],[2,4],[2,3],[3,3],[4,3],[4,2],[5,2],[6,2],[6,1]],
-  items:[[2,3,'bag'],[4,2,'pencils'],[6,1,'bag']],
-  goal:[6,1],goalName:'باب المدرسة',goalLabel:'باب المدرسة',
-  starter:[{type:'repeat',count:3,children:[{type:'move'},{type:'move'},{type:'left'},{type:'move'}]}],
-  npcs:[{at:[5,1],kind:'stuG'},{at:[5,0],kind:'stuB'},{at:[4,1],kind:'stuG'}],targets:[{npc:0},{npc:1},{npc:2}],
-  decor:[[6,0,'school'],[0,0,'olivetree'],[1,1,'olivetree'],[0,2,'olivetree'],[3,4,'olivetree'],[5,3,'stonewall'],[6,4,'stonewall']],
+  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ الحَقَائِبَ وَالأَدَوَاتِ المَدْرَسِيَّةَ، وَيُوصِلَهَا إِلَى بَابِ المَدْرَسَةِ.',
+  w:7,h:5,start:{x:1,y:3,dir:'E'},
+  path:[[1,3],[2,3],[3,3],[3,2],[3,1],[2,1],[1,1]],
+  items:[[3,3,'bag'],[3,1,'pencils'],[1,1,'bag']],
+  goal:[1,1],goalName:'باب المدرسة',goalLabel:'باب المدرسة',
+  
+  npcs:[{at:[2,0],kind:'stuG'},{at:[3,0],kind:'stuB'},{at:[0,1],kind:'stuG'}],targets:[{npc:0},{npc:1},{npc:2}],
+  decor:[[1,0,'school'],[5,0,'olivetree'],[6,2,'olivetree'],[5,4,'olivetree'],[0,4,'olivetree'],[4,1,'stonewall'],[6,4,'stonewall']],
   ground:{g1:'#cfdc9a',g2:'#c3d18c',h1:'#cfdc9a',h2:'#c3d18c',crack:false},scatter:['grass','pebble'],
   tile:{top:'#f3ecdf',inner:'#fbf7ef',edge:'#b8a88b',s1:'#d9ccb4',s2:'#c7b89d'},side:{l:'#d9ccb4',r:'#c4b69a',line:'#b8a88b'},
-  itemLabel:'الحقائب والأدوات',noun:'الحقائب والأدوات',itemSing:'حقيبة',best:7,
+  itemLabel:'الحقائب والأدوات',noun:'الحقائب والأدوات',itemSing:'حقيبة',best:5,
   value:'أَتَكَافَلُ مَعَ الآخَرِينَ وَأُسَاعِدُهُمْ',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي دَعْمِ تَعْلِيمِ الأَطْفَالِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي دَعْمِ تَعْلِيمِ الأَطْفَالِ'},
-  hints:['جزء من الكود موجود. شغّله أولًا وراقب أين يتوقف الرحّال.','كل درجة: خطوتان، دوران، خطوة… ثم ماذا ينقص حتى يعود للاتجاه الأول ويجمع؟','الحقيبة الأخيرة عند باب المدرسة، فلا تحتاج خطوات بعد Repeat.']},
+  hints:['الطريق يلتفّ مرتين إلى اليسار حتى يصل إلى باب المدرسة.','في نهاية كل جزء من الطريق حقيبة أو أدوات، ثم دوران إلى اليسار.','خطوتان، Collect، ثم Turn Left… كم مرة يتكرر هذا؟']},
 
  qa:{id:'qa-1',title:'تحدي قطر: محمية الرفق',
-  mission:'فِي الكُودِ أَخْطَاءٌ! اكْتَشِفْهَا وَصَحِّحْهَا لِيَجْمَعَ رَحَّالُ القِيَمِ أَوْعِيَةَ المَاءِ وَالغِذَاءِ، وَيَصِلَ إِلَى الحَيَوَانَاتِ.',
-  w:8,h:5,start:{x:0,y:3,dir:'E'},
-  path:[[0,3],[1,3],[1,2],[2,2],[2,3],[3,3],[3,2],[4,2],[4,3],[5,3],[5,2],[6,2],[6,3],[7,3]],
-  items:[[1,2,'jug',0],[3,2,'feed',1],[5,2,'jug',0]],
+  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ أَوْعِيَةَ المَاءِ وَالغِذَاءِ، وَيَصِلَ إِلَى الحَيَوَانَاتِ لِيَرْعَاهَا.',
+  w:8,h:5,start:{x:1,y:3,dir:'E'},
+  path:[[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]],
+  items:[[2,3,'jug',0],[4,3,'feed',1],[6,3,'jug',0]],
   goal:[7,3],goalName:'الحيوانات',goalLabel:'مكان الحيوانات',
-  starter:[{type:'repeat',count:2,children:[{type:'move'},{type:'left'},{type:'move'},{type:'collect'},{type:'left'},{type:'move'},{type:'right'},{type:'move'},{type:'left'}]}],
+  
   targets:[{at:[7,2],art:'bowlW'},{at:[7,4],art:'bowlF'}],
   npcs:[{at:[5,0],kind:'oryx',to:[7,1]},{at:[2,0],kind:'oryx',to:[6,4],flip:true},{at:[0,4],kind:'flamingo'},{at:[0,0],kind:'flamingo'}],
   decor:[[3,0,'acacia'],[1,0,'acacia'],[4,4,'dune'],[2,4,'dune'],[5,4,'grayrock'],[3,4,'grayrock']],
   ground:{g1:'#f3d9a8',g2:'#ecd09a',h1:'#f3d9a8',h2:'#ecd09a',crack:false},scatter:['grass'],
   tile:{top:'#fbecd0',inner:'#fff7e8',edge:'#c9a46a',s1:'#e0b878',s2:'#cda466'},side:{l:'#e0b878',r:'#cda466',line:'#bf9558'},
-  itemLabel:'أوعية الماء والغذاء',noun:'الأوعية',itemSing:'وعاء',best:11,
+  itemLabel:'أوعية الماء والغذاء',noun:'الأوعية',itemSing:'وعاء',best:4,
   value:'أَرْفُقُ بِالحَيَوَانِ وَأَعْتَنِي بِهِ',
   impactMsg:{m:'بِبَرْمَجَتِكَ وَفَّرْتَ المَاءَ وَالغِذَاءَ لِلْحَيَوَانَاتِ',f:'بِبَرْمَجَتِكِ وَفَّرْتِ المَاءَ وَالغِذَاءَ لِلْحَيَوَانَاتِ'},
-  hints:['اضغط Run وراقب: البلوك الذي يتلوّن بالأحمر هو مكان الخطأ.','في الكود ثلاثة أخطاء: اتجاه دوران خاطئ، وعدد تكرار ناقص، وخطوة ناقصة في النهاية.','بعد تصحيح كل خطأ شغّل الكود من جديد. زر «الكود الأصلي» يعيد الكود الأول إن احتجت.']},
+  hints:['الطريق مستقيم، والأوعية في المربعات بالتناوب.','خطوة، ثم Collect، ثم خطوة… وهكذا.','بعد آخر وعاء خطوة واحدة توصلك إلى الحيوانات.']},
 
  iq:{id:'iq-1',title:'تحدي العراق: مكتبة الحكمة',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ الكُتُبَ المُتَنَاثِرَةَ فِي المَكْتَبَةِ، وَاسْتَخْدِمْ Collect دَاخِلَ Repeat.',
   w:7,h:5,start:{x:1,y:4,dir:'E'},
-  path:[[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[1,1]],
-  items:[[4,4,'book'],[4,1,'book'],[1,1,'book']],
+  path:[[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1]],
+  items:[[4,4,'book'],[4,1,'book']],
   targets:[{at:[0,0],art:'shelf'},{at:[1,0],art:'shelf'},{at:[2,0],art:'shelf'}],
   decor:[[1,2,'table'],[5,2,'table'],[0,2,'lamp'],[6,2,'lamp'],[5,4,'rug'],[2,3,'rug']],
   ground:{g1:'#c8996a',g2:'#bd8d5e',h1:'#d9ad7f',h2:'#cfa173',crack:false},scatter:[],
@@ -1931,57 +1938,57 @@ const LEVELS={
   itemLabel:'الكتب',noun:'الكتب',itemSing:'كتاب',best:6,
   value:'أُقَدِّرُ العِلْمَ وَأُحَافِظُ عَلَى الكُتُبِ',
   impactMsg:{m:'بِبَرْمَجَتِكَ أَصْبَحَتِ المَكْتَبَةُ جَاهِزَةً لِطُلَّابِ العِلْمِ',f:'بِبَرْمَجَتِكِ أَصْبَحَتِ المَكْتَبَةُ جَاهِزَةً لِطُلَّابِ العِلْمِ'},
-  hints:['الطريق يشبه حرف U: ثلاثة أضلاع متساوية.','في نهاية كل ضلع كتاب، ثم دوران في الاتجاه نفسه.','ضع الحركة وCollect والدوران كلها داخل Repeat.']},
+  hints:['ثلاث خطوات توصلك إلى أول كتاب.','بعد الكتاب يستدير الرحّال إلى اليسار.','ثلاث خطوات، Collect، Turn Left… ضعها داخل Repeat.']},
 
  om:{id:'om-1',title:'تحدي عُمان: المحفظة المفقودة',
-  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ المِحْفَظَةَ المَفْقُودَةَ وَنُقُودَهَا المُتَنَاثِرَةَ، ثُمَّ يُعِيدَهَا إِلَى صَاحِبِهَا، وَيَتَجَنَّبَ الطُّرُقَ المُغْلَقَةَ.',
-  w:8,h:6,start:{x:0,y:5,dir:'E'},
-  path:[[0,5],[1,5],[2,5],[2,4],[2,3],[3,3],[4,3],[4,2],[4,1],[5,1],[6,1],[6,2],[6,3],[6,4],[1,4],[1,3],[3,1],[7,3]],
-  walls:[[3,5,'barrier'],[5,3,'barrier'],[2,2,'barrier'],[4,0,'barrier'],[7,1,'barrier']],
-  items:[[2,5,'coin'],[4,3,'wallet'],[6,1,'coin'],[6,3,'coin']],
-  goal:[6,4],goalName:'صاحب المحفظة',goalLabel:'صاحب المحفظة',
-  npcs:[{at:[7,4],kind:'omani'}],targets:[{npc:0}],
+  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ المِحْفَظَةَ المَفْقُودَةَ وَنُقُودَهَا، ثُمَّ يُعِيدَهَا إِلَى صَاحِبِهَا.',
+  w:8,h:6,start:{x:3,y:1,dir:'E'},
+  path:[[3,1],[4,1],[5,1],[5,2],[5,3],[4,3],[3,3]],
+  
+  items:[[5,1,'wallet'],[5,3,'coin'],[3,3,'coin']],
+  goal:[3,3],goalName:'صاحب المحفظة',goalLabel:'صاحب المحفظة',
+  npcs:[{at:[2,3],kind:'omani'}],targets:[{npc:0}],
   decor:[[0,1,'stall'],[3,4,'stall'],[0,2,'pots'],[5,5,'crates'],[7,5,'pots'],[0,0,'stall'],[5,4,'lantern'],[3,0,'stall'],[7,0,'pots'],[0,4,'lantern']],
   ground:{g1:'#e6cfa6',g2:'#dcc398',h1:'#e6cfa6',h2:'#dcc398',crack:false},scatter:['pebble'],
   tile:{top:'#f6e6c8',inner:'#fff5e2',edge:'#a5754a',s1:'#c99a6a',s2:'#b5855a'},side:{l:'#c99a6a',r:'#b5855a',line:'#a5754a'},
-  itemLabel:'المحفظة والنقود',noun:'المحفظة والنقود',itemSing:'شيء',best:16,
+  itemLabel:'المحفظة والنقود',noun:'المحفظة والنقود',itemSing:'شيء',best:5,
   value:'أُؤَدِّي الأَمَانَةَ وَأُعِيدُ الحُقُوقَ إِلَى أَصْحَابِهَا',
   impactMsg:{m:'بِبَرْمَجَتِكَ أَعَدْتَ الأَمَانَةَ إِلَى صَاحِبِهَا',f:'بِبَرْمَجَتِكِ أَعَدْتِ الأَمَانَةَ إِلَى صَاحِبِهَا'},
-  hints:['ابحث أولًا عن المحفظة والنقود بعينك، ثم خطّط الطريق.','الحواجز الحمراء طرق مغلقة، وبعض الطرق الفرعية لا تؤدي إلى شيء.','في أول الطريق درجتان متشابهتان يمكن وضعهما في Repeat، ثم أكمل إلى صاحب المحفظة.']},
+  hints:['الطريق يلتفّ مرتين إلى اليمين حتى يصل إلى صاحب المحفظة.','في كل زاوية من الطريق شيء يجب جمعه.','خطوتان، Collect، ثم Turn Right… كم مرة؟']},
 
  lb:{id:'lb-1',title:'تحدي لبنان: شاطئ نظيف',
-  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ النُّفَايَاتِ عَنِ الشَّاطِئِ، وَيَصِلَ إِلَى حَاوِيَاتِ إِعَادَةِ التَّدْوِيرِ، بِـ 8 بُلُوكَاتٍ أَوْ أَقَلَّ.',
-  w:9,h:5,start:{x:0,y:4,dir:'E'},
-  path:[[0,4],[1,4],[2,4],[2,3],[3,3],[4,3],[4,2],[5,2],[6,2],[6,1],[7,1],[8,1],[8,0]],
-  items:[[2,4,'bottle',0],[4,3,'tin',1],[6,2,'bottle',0],[8,1,'tin',1]],
-  goal:[8,0],goalName:'حاويات إعادة التدوير',goalLabel:'حاويات التدوير',maxBlocks:8,
-  targets:[{at:[7,0],art:'bin'},{at:[6,0],art:'bin'}],
+  mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ النُّفَايَاتِ عَنِ الشَّاطِئِ، وَيُوصِلَهَا إِلَى حَاوِيَاتِ إِعَادَةِ التَّدْوِيرِ.',
+  w:9,h:5,start:{x:1,y:3,dir:'E'},
+  path:[[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]],
+  items:[[2,3,'bottle',0],[5,3,'tin',1]],
+  goal:[7,3],goalName:'حاويات إعادة التدوير',goalLabel:'حاويات التدوير',
+  targets:[{at:[8,3],art:'bin'},{at:[8,2],art:'bin'}],
   dirt:[[1,1,'oil'],[3,2,'oil'],[5,4,'oil'],[5,0,'oil'],[2,0,'oil']],
-  grow:[[1,3,'shell'],[3,4,'shell'],[7,4,'shell'],[0,1,'shell'],[4,1,'shell']],
-  decor:[[1,0,'umbrella'],[4,0,'umbrella'],[7,3,'umbrella'],[0,3,'grayrock'],[8,4,'grayrock']],
+  grow:[[1,4,'shell'],[3,4,'shell'],[6,4,'shell'],[0,1,'shell'],[4,1,'shell']],
+  decor:[[1,0,'umbrella'],[4,0,'umbrella'],[7,4,'umbrella'],[0,3,'grayrock'],[8,4,'grayrock']],
   ground:{g1:'#e8cf9c',g2:'#dfc690',h1:'#f8e6bf',h2:'#f3dfb3',crack:false},scatter:[],
   tile:{top:'#e8c38c',inner:'#f3d6a8',edge:'#a0703f',s1:'#b9875a',s2:'#a5764c'},side:{l:'#e9cf9a',r:'#d8bd88',line:'#c9ad78'},
-  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:7,
+  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:5,
   value:'أُحَافِظُ عَلَى نَظَافَةِ بِيئَتِي',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي حِمَايَةِ البِيئَةِ البَحْرِيَّةِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي حِمَايَةِ البِيئَةِ البَحْرِيَّةِ'},
-  hints:['انظر إلى عدّاد البلوكات في الأعلى: الحد 8 بلوكات.','الطريق درجات متشابهة، وفي كل درجة نفايات في المكان نفسه.','Repeat يُحسب بلوكًا واحدًا، وكل بلوك داخله يُحسب أيضًا.']},
+  hints:['الطريق مستقيم حتى حاويات التدوير.','خطوة ثم Collect، ثم خطوتان… هل يتكرر هذا النمط؟','بعد التكرار يصل الرحّال مباشرة إلى الحاويات.']},
 
  tn:{id:'tn-1',title:'تحدي تونس: احترام الدور',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ عَلَامَاتِ تَنْظِيمِ الدَّوْرِ، وَيَصِلَ إِلَى نُقْطَةِ النِّهَايَةِ.',
-  w:9,h:6,start:{x:0,y:5,dir:'E'},
-  path:[[0,5],[1,5],[2,5],[2,4],[3,4],[4,4],[4,3],[5,3],[6,3],[6,4],[7,4],[8,4],[8,5],[2,3],[6,2],[6,1]],
-  walls:[[3,5,'barrier'],[5,4,'barrier'],[4,2,'barrier'],[7,3,'barrier']],
-  items:[[2,5,'qsign'],[4,4,'qsign'],[6,3,'qsign'],[8,4,'qsign']],
-  goal:[8,5],goalName:'نقطة النهاية',goalLabel:'نقطة النهاية',
+  w:9,h:6,start:{x:2,y:1,dir:'E'},
+  path:[[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[5,4]],
+  
+  items:[[5,1,'qsign'],[5,4,'qsign']],
+  goal:[5,4],goalName:'نقطة النهاية',goalLabel:'نقطة النهاية',
   targets:[{at:[7,0],art:'mark'},{at:[6,0],art:'mark'},{at:[5,0],art:'mark'},{at:[4,0],art:'mark'}],
   npcs:[{at:[1,2],kind:'woman',to:[7,0]},{at:[5,5],kind:'tunman',to:[6,0]},{at:[3,2],kind:'girl',to:[5,0]},{at:[7,5],kind:'boy',to:[4,0]}],
-  decor:[[8,0,'kiosk'],[0,1,'bluehouse'],[1,0,'bluehouse'],[2,0,'bluehouse'],[3,3,'planter'],[5,1,'planter'],[0,0,'planter'],[0,3,'bluehouse']],
+  decor:[[8,0,'kiosk'],[0,1,'bluehouse'],[1,0,'bluehouse'],[2,0,'bluehouse'],[3,3,'planter'],[7,2,'planter'],[0,0,'planter'],[0,3,'bluehouse']],
   ground:{g1:'#eef1f5',g2:'#e4e9ef',h1:'#eef1f5',h2:'#e4e9ef',crack:false},scatter:[],
   tile:{top:'#ffffff',inner:'#eaf3ff',edge:'#2f6fbf',s1:'#cfdbe8',s2:'#bccbdb'},side:{l:'#dfe7f0',r:'#cbd6e2',line:'#2f6fbf'},
-  itemLabel:'علامات الدور',noun:'العلامات',itemSing:'علامة',best:14,
+  itemLabel:'علامات الدور',noun:'العلامات',itemSing:'علامة',best:6,
   value:'أَحْتَرِمُ الآخَرِينَ وَأَلْتَزِمُ بِدَوْرِي',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي نَشْرِ النِّظَامِ وَالاحْتِرَامِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي نَشْرِ النِّظَامِ وَالاحْتِرَامِ'},
-  hints:['خطّط أولًا: الطريق يصعد ثم ينزل مثل الجبل.','الصعود درجات متشابهة، والنزول درجات متشابهة أيضًا… ربما تحتاج Repeat لكل جزء.','الحواجز والطرق الفرعية لا تؤدي إلى النهاية؛ تابع الطريق الذي يمرّ بكل العلامات.']}
+  hints:['ثلاث خطوات توصلك إلى أول علامة.','بعد العلامة يستدير الرحّال إلى اليمين.','ثلاث خطوات، Collect، Turn Right… ضعها داخل Repeat.']}
 };
 Object.keys(LEVELS).forEach(id=>Levels.register(id,[LEVELS[id]]));
 
