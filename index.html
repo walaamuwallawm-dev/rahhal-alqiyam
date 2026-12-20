@@ -878,6 +878,51 @@ button,.bk,.char{-webkit-tap-highlight-color:transparent}
 .exit-box .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @media print{.exit-btn2{display:none!important}}
 [hidden]{display:none!important}
+
+/* ===== «بصمة القيم» question card ===== */
+#vq{position:fixed;inset:0;z-index:380;display:grid;place-items:center;padding:16px;background:rgba(8,40,58,.62);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s}
+#vq.on{opacity:1}
+.vq-card{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(180deg,#fffdf6,#fff6df);border-radius:28px;padding:22px 24px 20px;box-shadow:0 0 0 4px #f2c84b,0 0 0 7px #fff3c4,0 30px 70px rgba(0,0,0,.4);transform:scale(.9) translateY(20px);transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .5s}
+#vq.on .vq-card{transform:none}
+.vq-hd{display:flex;align-items:center;gap:14px;border-bottom:2px dashed #f0d99a;padding-bottom:12px;margin-bottom:14px}
+.vq-hd>div{flex:1;text-align:center}
+.vq-hd h2{margin:0;font-family:Lalezar,"El Messiri",sans-serif;font-weight:400;font-size:clamp(30px,5vw,42px);color:#b07a08;text-shadow:0 2px 0 #fff2bd}
+.vq-hd p{margin:4px 0 0;font-weight:800;color:#145a6e;font-size:clamp(14px,2.2vw,18px);line-height:1.7}
+.vq-fl .flg{width:58px;height:39px;border-radius:5px;box-shadow:0 0 0 2px #f2c84b}
+.vq-fp{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe27a,#d59a12);box-shadow:0 4px 12px rgba(180,120,0,.4)}
+.vq-fp svg{width:32px;height:32px}
+.vq-q{font-size:clamp(20px,3.2vw,27px);font-weight:900;color:#0d3b52;text-align:center;line-height:1.8;margin:4px 0 14px}
+.vq-opts{display:grid;gap:12px}
+.vq-o{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:10px 16px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2.5px #cfe6ef,0 4px 0 #b9d6e2;font:inherit;font-size:clamp(17px,2.6vw,22px);font-weight:800;color:#123c50;text-align:right;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.vq-o i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#e6f5fa;color:#145a6e;font-weight:900}
+.vq-o:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 0 0 2.5px #12c2bd,0 6px 0 #9fcfd9}
+.vq-o:disabled{cursor:default}
+.vq-o.no{background:#fff1ec;box-shadow:inset 0 0 0 2.5px #f3a38a,0 4px 0 #e9b8a8;opacity:.75;animation:vqShake .45s}
+.vq-o.yes{background:linear-gradient(180deg,#fff7cf,#ffe58a);box-shadow:inset 0 0 0 3px #e2a72e,0 0 0 4px rgba(242,200,75,.5),0 0 30px rgba(255,205,70,.9);animation:vqPop .6s}
+.vq-o.yes i{background:#e2a72e;color:#fff}
+.vq-msg{min-height:30px;margin-top:14px;text-align:center;font-weight:900;font-size:clamp(16px,2.4vw,21px);line-height:1.7}
+.vq-msg.try{color:#c2552d}
+.vq-msg.ok{color:#9a6a08;font-size:clamp(19px,3vw,26px);animation:vqPop .6s}
+#vq.gold .vq-card{box-shadow:0 0 0 5px #f2c84b,0 0 0 9px #fff3c4,0 0 60px 10px rgba(255,205,70,.85),0 30px 70px rgba(0,0,0,.4)}
+@keyframes vqShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes vqPop{0%{transform:scale(.92)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+.win .vq-go svg{width:26px;height:26px}
+@media (max-width:560px){.vq-card{padding:16px 14px}.vq-fp{display:none}.vq-o{min-height:58px}}
+/* ===== airport board: completed / ready for take-off / locked ===== */
+#rows .row .pcol{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap}
+#rows>.row{flex-shrink:0}
+#rows .row.st-open .pcol{flex-direction:column;align-items:stretch;gap:5px}
+#rows .row.st-open .pill{justify-content:center}
+#rows .row .go{display:block;text-align:center;font-style:normal;font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;background:#fff;color:#0f6b35;box-shadow:0 3px 0 #0b4d26;animation:goBeat 1.6s ease-in-out infinite}
+@keyframes goBeat{50%{transform:scale(1.06)}}
+@media (max-width:640px){#rows .row.st-open .pill{font-size:11px;padding:3px 8px}#rows .row .go{font-size:14px;padding:3px 10px}}
+#rows .row.st-done{box-shadow:inset 0 0 0 2.5px #f2c84b,0 0 12px rgba(242,200,75,.35)!important}
+#rows .row.st-done .pill{background:linear-gradient(180deg,#ffe58a,#e2a72e)!important;color:#4a2b00!important}
+#rows .row.st-lock{opacity:.5;filter:saturate(.4);cursor:not-allowed}
+#rows .row.st-lock .pill{background:#5d7380!important;color:#e7eef2!important}
+.co-qr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto}
+.co-qr canvas{width:96px;height:96px;background:#fff;padding:5px;border-radius:10px;box-shadow:0 0 0 2px #f2c84b}
+.co-qr span{font-weight:900;color:#ffe08a;font-size:13px}
 </style>
 </head>
 <body>
@@ -1807,7 +1852,7 @@ DESTS.forEach((d,i)=>{d.no=i+1;d.flight='RQ '+(101+i)});
 
 /* ---------- Store (localStorage, safe) ---------- */
 const KEY='rahhal-alqiyam-v1';
-const DEF={v:1,name:'',avatar:'',completed:[],stamps:{},results:{},code:{},prog:{},finishedAt:'',sid:'',sound:true,teacher:false,created:''};
+const DEF={v:1,name:'',avatar:'',completed:[],stamps:{},results:{},code:{},prog:{},coded:{},finishedAt:'',sid:'',sound:true,teacher:false,created:''};
 const fresh=()=>JSON.parse(JSON.stringify(DEF));
 const Store={
  load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.v===1?{...fresh(),...s}:fresh()}catch(e){return fresh()}},
@@ -1837,83 +1882,83 @@ const BlockEngine={
 const LEVELS={
  jo:{id:'jo-1',title:'تحدي الأردن: شتلات الزيتون',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ شَتَلَاتِ الزَّيْتُونِ، وَيُسَاهِمَ فِي زِيَادَةِ المَسَاحَاتِ الخَضْرَاءِ فِي وَطَنِهِ.',
-  w:9,h:5,start:{x:0,y:2,dir:'E'},
-  path:[[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2]],
+  w:9,h:5,goal:[8,2],goalName:'أرض الزراعة',goalLabel:'أرض الزراعة',start:{x:0,y:2,dir:'E'},
+  path:[[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2]],
   items:[[2,2,'sapling'],[4,2,'sapling'],[6,2,'sapling']],
   grow:[[0,0,'olive',.8],[1,1,'olive',.8],[3,0,'olive',.8],[3,4,'olive',.8],[5,4,'olive',.8],[7,3,'olive',.8],[5,0,'olive',.8],[8,3,'olive',.8],[7,1,'olive',.8],[1,4,'olive',.8]],
   impact:{rain:true,plant:true,tufts:true},
-  itemLabel:'شتلات الزيتون',noun:'الشتلات',itemSing:'شتلة',best:4,
+  itemLabel:'شتلات الزيتون',noun:'الشتلات',itemSing:'شتلة',best:6,
   value:'أُحَافِظُ عَلَى وَطَنِي الأُرْدُنِّ، وَأُسَاهِمُ فِي ازْدِهَارِهِ',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي زِيَادَةِ المَسَاحَاتِ الخَضْرَاءِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي زِيَادَةِ المَسَاحَاتِ الخَضْرَاءِ'},
-  hints:['الطريق مستقيم، والشتلات على مسافات متساوية: خطوتان بين كل شتلة والتي تليها.','قِف فوق الشتلة تمامًا، ثم استخدم Collect لجمعها.','الحركة نفسها تتكرر: Move Forward مرتين ثم Collect. ضعها داخل Repeat.']},
+  hints:['الطريق مستقيم، والشتلات على مسافات متساوية.','قِف فوق الشتلة تمامًا، ثم استخدم Collect لجمعها.','لاحظ الأوامر التي تتكرر بين كل شتلة وأخرى، ولا تنسَ الوصول إلى أرض الزراعة.']},
 
  eg:{id:'eg-1',title:'تحدي مصر: احتياجات الجدّ',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ احْتِيَاجَاتِ الجَدِّ، ثُمَّ يَصِلَ إِلَيْهِ وَيُقَدِّمَهَا لَهُ.',
-  w:7,h:5,start:{x:1,y:1,dir:'E'},
-  path:[[1,1],[2,1],[3,1],[3,2],[3,3]],
-  items:[[3,1,'water'],[3,3,'bread']],
-  goal:[3,3],goalName:'الجدّ',goalLabel:'مكان الجدّ',
-  npcs:[{at:[4,3],kind:'elder'}],targets:[{npc:0}],
+  w:7,h:5,start:{x:0,y:1,dir:'E'},
+  path:[[0,1],[1,1],[2,1],[3,1],[4,1],[4,2],[4,3],[4,4]],
+  items:[[2,1,'water'],[4,1,'bread'],[4,3,'fruit']],
+  goal:[4,4],goalName:'الجدّ',goalLabel:'مكان الجدّ',
+  npcs:[{at:[5,4],kind:'elder'}],targets:[{npc:0}],
   decor:[[0,3,'house'],[6,0,'house'],[1,4,'palm'],[4,0,'palm'],[2,4,'lantern'],[6,1,'house']],
   ground:{g1:'#f3d29b',g2:'#ebc88e',h1:'#f3d29b',h2:'#ebc88e',crack:false},scatter:['pebble'],
   tile:{top:'#f9e6c2',inner:'#fff6e3',edge:'#c79a5a',s1:'#d9a865',s2:'#c4924f'},side:{l:'#e0b878',r:'#cfa264',line:'#c29457'},
-  itemLabel:'الاحتياجات',noun:'الاحتياجات',itemSing:'شيء',best:5,
+  itemLabel:'الاحتياجات',noun:'الاحتياجات',itemSing:'شيء',best:8,
   value:'أَرْحَمُ كِبَارَ السِّنِّ وَأُسَاعِدُهُمْ',
   impactMsg:{m:'بِبَرْمَجَتِكَ أَدْخَلْتَ السُّرُورَ إِلَى قَلْبِ إِنْسَانٍ',f:'بِبَرْمَجَتِكِ أَدْخَلْتِ السُّرُورَ إِلَى قَلْبِ إِنْسَانٍ'},
-  hints:['في الطريق انعطاف واحد إلى اليمين.','خطوتان، ثم Collect، ثم دوران… والنمط نفسه يتكرر.','بعد جمع الاحتياجات يصل الرحّال إلى المربع الذهبي بجانب الجدّ.']},
+  hints:['الطريق يتجه إلى اليسار أولًا، ثم ينعطف مرة واحدة نحو الجدّ.','المسافة بين أول احتياجين متساوية، فاستفد من Repeat.','بعد آخر احتياج خطوة واحدة توصلك إلى الجدّ.']},
 
  sa:{id:'sa-1',title:'تحدي السعودية: سلال الخير',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ التُّمُورَ وَالمَوَادَّ الغِذَائِيَّةَ، وَيُجَهِّزَ سِلَالَ الخَيْرِ لِلْأُسَرِ.',
   w:8,h:5,start:{x:0,y:4,dir:'E'},
-  path:[[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4]],
-  items:[[3,4,'dates'],[6,4,'rice']],
+  path:[[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[6,3],[6,2]],
+  items:[[3,4,'dates'],[6,4,'rice'],[6,2,'bread']],
   targets:[{at:[2,2],art:'basket'},{at:[3,2],art:'basket'},{at:[4,2],art:'basket'}],
   npcs:[{at:[2,1],kind:'saudiW'},{at:[3,1],kind:'thobe'},{at:[4,1],kind:'saudiG'}],
   decor:[[0,0,'najdi'],[5,0,'najdi'],[0,2,'palm'],[7,3,'palm'],[7,0,'palm'],[6,1,'lantern'],[1,3,'palm']],
   ground:{g1:'#efcf9f',g2:'#e6c38f',h1:'#efcf9f',h2:'#e6c38f',crack:false},scatter:['pebble'],
   tile:{top:'#f6e0bf',inner:'#fff3e0',edge:'#b98250',s1:'#d9a066',s2:'#c48a52'},side:{l:'#d9a066',r:'#c48a52',line:'#b07a45'},
-  itemLabel:'المواد الغذائية',noun:'المواد الغذائية',itemSing:'طعام',best:5,
+  itemLabel:'المواد الغذائية',noun:'المواد الغذائية',itemSing:'طعام',best:8,
   value:'أُحِبُّ العَطَاءَ وَأُشَارِكُ الخَيْرَ مَعَ الآخَرِينَ',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي إِطْعَامِ أُسَرٍ مُحْتَاجَةٍ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي إِطْعَامِ أُسَرٍ مُحْتَاجَةٍ'},
-  hints:['الطريق مستقيم: كم خطوة بين الرحّال وأول طعام؟','بين كل طعام وآخر ثلاث خطوات.','ثلاث خطوات ثم Collect… كم مرة يتكرر هذا النمط؟']},
+  hints:['الطريق طويل، ثم ينعطف مرة واحدة إلى الأعلى.','بين أول طعام والثاني المسافة نفسها.','بعد الانعطاف بقي طعام واحد، كم خطوة يحتاج؟']},
 
  ma:{id:'ma-1',title:'تحدي المغرب: حديقة جميلة',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ النُّفَايَاتِ مِنَ الحَدِيقَةِ، وَيُعِيدَ إِلَيْهَا جَمَالَهَا.',
   w:8,h:6,start:{x:0,y:0,dir:'S'},
-  path:[[0,0],[0,1],[0,2],[1,2],[2,2]],
+  path:[[0,0],[0,1],[1,1],[2,1],[2,2],[3,2],[4,2],[4,3],[5,3],[6,3]],
   
-  items:[[0,2,'paper'],[2,2,'bottle']],
+  items:[[2,1,'paper'],[4,2,'tin'],[6,3,'bottle']],
   targets:[{at:[7,1],art:'bin'}],
-  grow:[[0,4,'bigflower'],[3,1,'bigflower'],[4,1,'bigflower'],[5,1,'bigflower'],[1,0,'bigflower'],[2,1,'bigflower'],[4,4,'bigflower'],[7,5,'bigflower'],[5,4,'bigflower'],[6,2,'bigflower'],[4,2,'bigflower']],
-  decor:[[0,3,'palm'],[5,0,'lantern'],[7,4,'palm'],[2,0,'planter']],
+  grow:[[0,4,'bigflower'],[3,1,'bigflower'],[4,1,'bigflower'],[5,1,'bigflower'],[1,0,'bigflower'],[1,3,'bigflower'],[4,4,'bigflower'],[7,5,'bigflower'],[5,4,'bigflower'],[6,1,'bigflower'],[2,4,'bigflower']],
+  decor:[[0,3,'palm'],[5,0,'lantern'],[7,4,'palm'],[2,0,'planter'],[0,2,'fountain']],
   ground:{g1:'#c9b88f',g2:'#bfae84',h1:'#86d870',h2:'#72c85e',crack:true},scatter:['pebble'],
   tile:{top:'#f7efe2',inner:'#e3f4f6',edge:'#2f8f9f',s1:'#d8c7ad',s2:'#c4b296'},side:{l:'#c96b4a',r:'#b35a3c',line:'#2f8f9f'},
-  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:5,
+  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:7,
   value:'أُحْسِنُ فِي عَمَلِي وَأُجَمِّلُ المَكَانَ مِنْ حَوْلِي',
   impactMsg:{m:'بِبَرْمَجَتِكَ جَعَلْتَ الحَدِيقَةَ أَجْمَلَ',f:'بِبَرْمَجَتِكِ جَعَلْتِ الحَدِيقَةَ أَجْمَلَ'},
-  hints:['انظر إلى السهم الذهبي: الرحّال يتجه في البداية إلى الأسفل.','بعد أول نفايات يستدير الرحّال إلى اليسار.','خطوتان ثم Collect ثم Turn Left… ضعها داخل Repeat.']},
+  hints:['الطريق يشبه الدَّرَج: ينزل خطوة، ثم يتجه جانبًا.','كل درجة تنتهي بنفايات يجب جمعها.','ابحث عن مجموعة الأوامر التي تصنع درجة واحدة، ثم كرّرها.']},
 
  ps:{id:'ps-1',title:'تحدي فلسطين: حقائب المدرسة',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ الحَقَائِبَ وَالأَدَوَاتِ المَدْرَسِيَّةَ، وَيُوصِلَهَا إِلَى بَابِ المَدْرَسَةِ.',
-  w:7,h:5,start:{x:1,y:3,dir:'E'},
-  path:[[1,3],[2,3],[3,3],[3,2],[3,1],[2,1],[1,1]],
-  items:[[3,3,'bag'],[3,1,'pencils'],[1,1,'bag']],
-  goal:[1,1],goalName:'باب المدرسة',goalLabel:'باب المدرسة',
+  w:7,h:5,start:{x:0,y:4,dir:'E'},
+  path:[[0,4],[1,4],[2,4],[2,3],[3,3],[4,3],[4,2],[5,2],[6,2],[6,1]],
+  items:[[2,3,'bag'],[4,2,'pencils'],[6,1,'bag']],
+  goal:[6,1],goalName:'باب المدرسة',goalLabel:'باب المدرسة',
   
-  npcs:[{at:[2,0],kind:'stuG'},{at:[3,0],kind:'stuB'},{at:[0,1],kind:'stuG'}],targets:[{npc:0},{npc:1},{npc:2}],
-  decor:[[1,0,'school'],[5,0,'olivetree'],[6,2,'olivetree'],[5,4,'olivetree'],[0,4,'olivetree'],[4,1,'stonewall'],[6,4,'stonewall']],
+  npcs:[{at:[5,1],kind:'stuG'},{at:[5,0],kind:'stuB'},{at:[4,1],kind:'stuG'}],targets:[{npc:0},{npc:1},{npc:2}],
+  decor:[[6,0,'school'],[0,0,'olivetree'],[1,1,'olivetree'],[0,2,'olivetree'],[3,4,'olivetree'],[5,3,'stonewall'],[6,4,'stonewall']],
   ground:{g1:'#cfdc9a',g2:'#c3d18c',h1:'#cfdc9a',h2:'#c3d18c',crack:false},scatter:['grass','pebble'],
   tile:{top:'#f3ecdf',inner:'#fbf7ef',edge:'#b8a88b',s1:'#d9ccb4',s2:'#c7b89d'},side:{l:'#d9ccb4',r:'#c4b69a',line:'#b8a88b'},
-  itemLabel:'الحقائب والأدوات',noun:'الحقائب والأدوات',itemSing:'حقيبة',best:5,
+  itemLabel:'الحقائب والأدوات',noun:'الحقائب والأدوات',itemSing:'حقيبة',best:7,
   value:'أَتَكَافَلُ مَعَ الآخَرِينَ وَأُسَاعِدُهُمْ',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي دَعْمِ تَعْلِيمِ الأَطْفَالِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي دَعْمِ تَعْلِيمِ الأَطْفَالِ'},
-  hints:['الطريق يلتفّ مرتين إلى اليسار حتى يصل إلى باب المدرسة.','في نهاية كل جزء من الطريق حقيبة أو أدوات، ثم دوران إلى اليسار.','خطوتان، Collect، ثم Turn Left… كم مرة يتكرر هذا؟']},
+  hints:['الطريق يشبه الدَّرَج الصاعد نحو باب المدرسة.','كل درجة: خطوتان، ثم صعود خطوة واحدة.','بعد الصعود ستجد حقيبة أو أدوات، فاجمعها ثم استعد للدرجة التالية.']},
 
  qa:{id:'qa-1',title:'تحدي قطر: محمية الرفق',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ أَوْعِيَةَ المَاءِ وَالغِذَاءِ، وَيَصِلَ إِلَى الحَيَوَانَاتِ لِيَرْعَاهَا.',
-  w:8,h:5,start:{x:1,y:3,dir:'E'},
-  path:[[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]],
-  items:[[2,3,'jug',0],[4,3,'feed',1],[6,3,'jug',0]],
+  w:8,h:5,start:{x:0,y:3,dir:'E'},
+  path:[[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]],
+  items:[[1,3,'jug',0],[3,3,'feed',1],[5,3,'jug',0]],
   goal:[7,3],goalName:'الحيوانات',goalLabel:'مكان الحيوانات',
   
   targets:[{at:[7,2],art:'bowlW'},{at:[7,4],art:'bowlF'}],
@@ -1921,16 +1966,16 @@ const LEVELS={
   decor:[[3,0,'acacia'],[1,0,'acacia'],[4,4,'dune'],[2,4,'dune'],[5,4,'grayrock'],[3,4,'grayrock']],
   ground:{g1:'#f3d9a8',g2:'#ecd09a',h1:'#f3d9a8',h2:'#ecd09a',crack:false},scatter:['grass'],
   tile:{top:'#fbecd0',inner:'#fff7e8',edge:'#c9a46a',s1:'#e0b878',s2:'#cda466'},side:{l:'#e0b878',r:'#cda466',line:'#bf9558'},
-  itemLabel:'أوعية الماء والغذاء',noun:'الأوعية',itemSing:'وعاء',best:4,
+  itemLabel:'أوعية الماء والغذاء',noun:'الأوعية',itemSing:'وعاء',best:5,
   value:'أَرْفُقُ بِالحَيَوَانِ وَأَعْتَنِي بِهِ',
   impactMsg:{m:'بِبَرْمَجَتِكَ وَفَّرْتَ المَاءَ وَالغِذَاءَ لِلْحَيَوَانَاتِ',f:'بِبَرْمَجَتِكِ وَفَّرْتِ المَاءَ وَالغِذَاءَ لِلْحَيَوَانَاتِ'},
-  hints:['الطريق مستقيم، والأوعية في المربعات بالتناوب.','خطوة، ثم Collect، ثم خطوة… وهكذا.','بعد آخر وعاء خطوة واحدة توصلك إلى الحيوانات.']},
+  hints:['الطريق مستقيم حتى مكان الحيوانات.','الأوعية في المربعات بالتناوب: وعاء، ثم مربع فارغ.','بعد آخر وعاء خطوتان توصلانك إلى الحيوانات.']},
 
  iq:{id:'iq-1',title:'تحدي العراق: مكتبة الحكمة',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ الكُتُبَ المُتَنَاثِرَةَ فِي المَكْتَبَةِ، وَاسْتَخْدِمْ Collect دَاخِلَ Repeat.',
   w:7,h:5,start:{x:1,y:4,dir:'E'},
-  path:[[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1]],
-  items:[[4,4,'book'],[4,1,'book']],
+  path:[[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[1,1]],
+  items:[[4,4,'book'],[4,1,'book'],[1,1,'book']],
   targets:[{at:[0,0],art:'shelf'},{at:[1,0],art:'shelf'},{at:[2,0],art:'shelf'}],
   decor:[[1,2,'table'],[5,2,'table'],[0,2,'lamp'],[6,2,'lamp'],[5,4,'rug'],[2,3,'rug']],
   ground:{g1:'#c8996a',g2:'#bd8d5e',h1:'#d9ad7f',h2:'#cfa173',crack:false},scatter:[],
@@ -1938,57 +1983,57 @@ const LEVELS={
   itemLabel:'الكتب',noun:'الكتب',itemSing:'كتاب',best:6,
   value:'أُقَدِّرُ العِلْمَ وَأُحَافِظُ عَلَى الكُتُبِ',
   impactMsg:{m:'بِبَرْمَجَتِكَ أَصْبَحَتِ المَكْتَبَةُ جَاهِزَةً لِطُلَّابِ العِلْمِ',f:'بِبَرْمَجَتِكِ أَصْبَحَتِ المَكْتَبَةُ جَاهِزَةً لِطُلَّابِ العِلْمِ'},
-  hints:['ثلاث خطوات توصلك إلى أول كتاب.','بعد الكتاب يستدير الرحّال إلى اليسار.','ثلاث خطوات، Collect، Turn Left… ضعها داخل Repeat.']},
+  hints:['الطريق يلتفّ مرتين إلى اليسار على شكل حرف U.','كل جزء من الطريق ينتهي بكتاب.','ثلاث خطوات، ثم Collect، ثم انعطاف… هل ترى النمط؟']},
 
  om:{id:'om-1',title:'تحدي عُمان: المحفظة المفقودة',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ المِحْفَظَةَ المَفْقُودَةَ وَنُقُودَهَا، ثُمَّ يُعِيدَهَا إِلَى صَاحِبِهَا.',
-  w:8,h:6,start:{x:3,y:1,dir:'E'},
-  path:[[3,1],[4,1],[5,1],[5,2],[5,3],[4,3],[3,3]],
+  w:8,h:6,start:{x:0,y:1,dir:'E'},
+  path:[[0,1],[1,1],[2,1],[3,1],[4,1],[4,2],[4,3],[4,4],[4,5],[5,5]],
   
-  items:[[5,1,'wallet'],[5,3,'coin'],[3,3,'coin']],
-  goal:[3,3],goalName:'صاحب المحفظة',goalLabel:'صاحب المحفظة',
-  npcs:[{at:[2,3],kind:'omani'}],targets:[{npc:0}],
-  decor:[[0,1,'stall'],[3,4,'stall'],[0,2,'pots'],[5,5,'crates'],[7,5,'pots'],[0,0,'stall'],[5,4,'lantern'],[3,0,'stall'],[7,0,'pots'],[0,4,'lantern']],
+  items:[[2,1,'coin'],[4,1,'wallet'],[4,3,'coin'],[4,5,'coin']],
+  goal:[5,5],goalName:'صاحب المحفظة',goalLabel:'صاحب المحفظة',
+  npcs:[{at:[6,5],kind:'omani'}],targets:[{npc:0}],
+  decor:[[0,0,'stall'],[3,0,'stall'],[6,0,'stall'],[0,3,'pots'],[2,3,'stall'],[6,2,'crates'],[7,0,'pots'],[1,5,'lantern'],[7,4,'lantern'],[2,5,'pots']],
   ground:{g1:'#e6cfa6',g2:'#dcc398',h1:'#e6cfa6',h2:'#dcc398',crack:false},scatter:['pebble'],
   tile:{top:'#f6e6c8',inner:'#fff5e2',edge:'#a5754a',s1:'#c99a6a',s2:'#b5855a'},side:{l:'#c99a6a',r:'#b5855a',line:'#a5754a'},
-  itemLabel:'المحفظة والنقود',noun:'المحفظة والنقود',itemSing:'شيء',best:5,
+  itemLabel:'المحفظة والنقود',noun:'المحفظة والنقود',itemSing:'شيء',best:10,
   value:'أُؤَدِّي الأَمَانَةَ وَأُعِيدُ الحُقُوقَ إِلَى أَصْحَابِهَا',
   impactMsg:{m:'بِبَرْمَجَتِكَ أَعَدْتَ الأَمَانَةَ إِلَى صَاحِبِهَا',f:'بِبَرْمَجَتِكِ أَعَدْتِ الأَمَانَةَ إِلَى صَاحِبِهَا'},
-  hints:['الطريق يلتفّ مرتين إلى اليمين حتى يصل إلى صاحب المحفظة.','في كل زاوية من الطريق شيء يجب جمعه.','خطوتان، Collect، ثم Turn Right… كم مرة؟']},
+  hints:['الطريق على شكل حرف L، وفيه أربعة أشياء يجب جمعها.','يمكنك استخدام أكثر من Repeat، كلُّ واحدٍ بعد الآخر.','بعد آخر قطعة نقود انعطف نحو صاحب المحفظة.']},
 
  lb:{id:'lb-1',title:'تحدي لبنان: شاطئ نظيف',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ النُّفَايَاتِ عَنِ الشَّاطِئِ، وَيُوصِلَهَا إِلَى حَاوِيَاتِ إِعَادَةِ التَّدْوِيرِ.',
-  w:9,h:5,start:{x:1,y:3,dir:'E'},
-  path:[[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]],
-  items:[[2,3,'bottle',0],[5,3,'tin',1]],
-  goal:[7,3],goalName:'حاويات إعادة التدوير',goalLabel:'حاويات التدوير',
-  targets:[{at:[8,3],art:'bin'},{at:[8,2],art:'bin'}],
+  w:9,h:5,start:{x:0,y:4,dir:'E'},
+  path:[[0,4],[1,4],[2,4],[2,3],[3,3],[4,3],[4,2],[5,2],[6,2],[6,1],[7,1],[8,1],[8,0]],
+  items:[[2,4,'bottle',0],[4,3,'tin',1],[6,2,'bottle',0],[8,1,'tin',1]],
+  goal:[8,0],goalName:'حاويات إعادة التدوير',goalLabel:'حاويات التدوير',
+  targets:[{at:[7,0],art:'bin'},{at:[6,0],art:'bin'}],
   dirt:[[1,1,'oil'],[3,2,'oil'],[5,4,'oil'],[5,0,'oil'],[2,0,'oil']],
-  grow:[[1,4,'shell'],[3,4,'shell'],[6,4,'shell'],[0,1,'shell'],[4,1,'shell']],
-  decor:[[1,0,'umbrella'],[4,0,'umbrella'],[7,4,'umbrella'],[0,3,'grayrock'],[8,4,'grayrock']],
+  grow:[[1,3,'shell'],[3,4,'shell'],[7,4,'shell'],[0,1,'shell'],[4,1,'shell']],
+  decor:[[1,0,'umbrella'],[4,0,'umbrella'],[7,3,'umbrella'],[0,3,'grayrock'],[8,4,'grayrock']],
   ground:{g1:'#e8cf9c',g2:'#dfc690',h1:'#f8e6bf',h2:'#f3dfb3',crack:false},scatter:[],
   tile:{top:'#e8c38c',inner:'#f3d6a8',edge:'#a0703f',s1:'#b9875a',s2:'#a5764c'},side:{l:'#e9cf9a',r:'#d8bd88',line:'#c9ad78'},
-  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:5,
+  itemLabel:'النفايات',noun:'النفايات',itemSing:'نفايات',best:10,
   value:'أُحَافِظُ عَلَى نَظَافَةِ بِيئَتِي',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي حِمَايَةِ البِيئَةِ البَحْرِيَّةِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي حِمَايَةِ البِيئَةِ البَحْرِيَّةِ'},
-  hints:['الطريق مستقيم حتى حاويات التدوير.','خطوة ثم Collect، ثم خطوتان… هل يتكرر هذا النمط؟','بعد التكرار يصل الرحّال مباشرة إلى الحاويات.']},
+  hints:['ابدأ بجمع أول زجاجة، ثم لاحظ الدَّرَج الصاعد.','كل درجة: صعود خطوة، ثم خطوتان، ثم Collect.','بعد آخر نفايات خطوة واحدة إلى الأعلى توصلك إلى الحاويات.']},
 
  tn:{id:'tn-1',title:'تحدي تونس: احترام الدور',
   mission:'بَرْمِجْ رَحَّالَ القِيَمِ لِيَجْمَعَ عَلَامَاتِ تَنْظِيمِ الدَّوْرِ، وَيَصِلَ إِلَى نُقْطَةِ النِّهَايَةِ.',
-  w:9,h:6,start:{x:2,y:1,dir:'E'},
-  path:[[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[5,4]],
+  w:9,h:6,start:{x:1,y:1,dir:'E'},
+  path:[[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[5,4],[5,5],[4,5]],
   
-  items:[[5,1,'qsign'],[5,4,'qsign']],
-  goal:[5,4],goalName:'نقطة النهاية',goalLabel:'نقطة النهاية',
+  items:[[3,1,'qsign'],[5,1,'qsign'],[5,3,'qsign'],[5,5,'qsign']],
+  goal:[4,5],goalName:'نقطة النهاية',goalLabel:'نقطة النهاية',
   targets:[{at:[7,0],art:'mark'},{at:[6,0],art:'mark'},{at:[5,0],art:'mark'},{at:[4,0],art:'mark'}],
-  npcs:[{at:[1,2],kind:'woman',to:[7,0]},{at:[5,5],kind:'tunman',to:[6,0]},{at:[3,2],kind:'girl',to:[5,0]},{at:[7,5],kind:'boy',to:[4,0]}],
+  npcs:[{at:[1,2],kind:'woman',to:[7,0]},{at:[6,5],kind:'tunman',to:[6,0]},{at:[3,2],kind:'girl',to:[5,0]},{at:[7,5],kind:'boy',to:[4,0]}],
   decor:[[8,0,'kiosk'],[0,1,'bluehouse'],[1,0,'bluehouse'],[2,0,'bluehouse'],[3,3,'planter'],[7,2,'planter'],[0,0,'planter'],[0,3,'bluehouse']],
   ground:{g1:'#eef1f5',g2:'#e4e9ef',h1:'#eef1f5',h2:'#e4e9ef',crack:false},scatter:[],
   tile:{top:'#ffffff',inner:'#eaf3ff',edge:'#2f6fbf',s1:'#cfdbe8',s2:'#bccbdb'},side:{l:'#dfe7f0',r:'#cbd6e2',line:'#2f6fbf'},
-  itemLabel:'علامات الدور',noun:'العلامات',itemSing:'علامة',best:6,
+  itemLabel:'علامات الدور',noun:'العلامات',itemSing:'علامة',best:9,
   value:'أَحْتَرِمُ الآخَرِينَ وَأَلْتَزِمُ بِدَوْرِي',
   impactMsg:{m:'بِبَرْمَجَتِكَ سَاهَمْتَ فِي نَشْرِ النِّظَامِ وَالاحْتِرَامِ',f:'بِبَرْمَجَتِكِ سَاهَمْتِ فِي نَشْرِ النِّظَامِ وَالاحْتِرَامِ'},
-  hints:['ثلاث خطوات توصلك إلى أول علامة.','بعد العلامة يستدير الرحّال إلى اليمين.','ثلاث خطوات، Collect، Turn Right… ضعها داخل Repeat.']}
+  hints:['الطريق على شكل حرف U مقلوب، وفيه أربع علامات.','بعد كل علامتين ينعطف الطريق إلى اليمين.','يمكن أن يكون الانعطاف داخل Repeat نفسه.']}
 };
 Object.keys(LEVELS).forEach(id=>Levels.register(id,[LEVELS[id]]));
 
@@ -2228,20 +2273,22 @@ function renderLounge(){
  $('#progBar').style.width=(n*10)+'%';$('#progTxt').textContent=`${n} / 10`;
  $('#progDots').innerHTML=DESTS.map(d=>`<span class="${isDone(d.id)?'on':''}" title="${esc(d.name)}"></span>`).join('');
  $('#rows').innerHTML=DESTS.map((d,i)=>{const st=status(d);
-  const pill=st==='open'?`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>صعود الآن</i>`:st==='done'?`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>وصلت</i>`:`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>مغلقة</i>`;
-  return `<button class="row st-${st}" data-id="${d.id}" style="--i:${i}" aria-label="رحلة ${esc(d.name)}"><span class="led">${d.flight}</span><span class="dst">${flag(d.id)}<span><b>${esc(d.name)}</b> <small>${esc(d.city)} · ${d.code}</small></span></span><span class="led">${d.gate}</span><span class="led c-time">${d.time}</span><span>${pill}</span></button>`}).join('');
+  const pill=st==='open'?(pendingQ(d)?`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>بَصْمَةُ الْقِيَمِ</i><i class="go">أَكْمِلْ</i>`:`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>جَاهِزَةٌ لِلْإِقْلَاعِ</i><i class="go">انْطَلِقْ</i>`):st==='done'?`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>اكْتَمَلَتِ الرِّحْلَةُ</i>`:`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>مُغْلَقَةٌ</i>`;
+  return `<button class="row st-${st}" data-id="${d.id}" style="--i:${i}" aria-label="رحلة ${esc(d.name)}"><span class="led">${d.flight}</span><span class="dst">${flag(d.id)}<span><b>${esc(d.name)}</b> <small>${esc(d.city)} · ${d.code}</small></span></span><span class="led">${d.gate}</span><span class="led c-time">${d.time}</span><span class="pcol">${pill}</span></button>`}).join('');
+ setTimeout(()=>{const box=$('#rows'),r=box&&box.querySelector('.st-open');if(r&&box.scrollHeight>box.clientHeight)box.scrollTo({top:Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2),behavior:'smooth'})},700);
  const nx=nextDest();
  $('#nextCard').innerHTML=nx?`<span class="k">وجهتك التالية · بوابة <b dir="ltr">${nx.gate}</b></span>
   <div class="dest">${flag(nx.id)}<div><b>${esc(nx.name)}</b><div style="font-weight:700;color:#35617c">${esc(nx.city)} · رحلة <span dir="ltr">${nx.flight}</span></div></div></div>
   <div class="val">قيمة هذه الرحلة: ${esc(nx.value)}</div>
   <span class="k">خريطة رحلتك</span><div class="route">${DESTS.map(d=>flag(d.id).replace('class="flg"',`class="flg ${isDone(d.id)?'':d===nx?'cur':'lk'}"`)).join('')}</div>
-  <div class="btns"><button class="btn btn-gold" data-board="${nx.id}"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>احصل على بطاقة الصعود</button><button class="btn btn-ghost" data-pass>جواز السفر</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`
+  <div class="btns"><button class="btn btn-gold" data-board="${nx.id}"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>${pendingQ(nx)?'أَكْمِلْ سُؤَالَ بَصْمَةِ الْقِيَمِ':'احصل على بطاقة الصعود'}</button><button class="btn btn-ghost" data-pass>جواز السفر</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`
   :`<span class="k">${S.avatar==='girl'?'أتممتِ':'أتممتَ'} الرحلة كاملة</span><div class="dest"><b>${S.avatar==='girl'?'سفيرة القيم وصانعة الأثر':'سفير القيم وصانع الأثر'}</b></div><div class="val">جمعت أختام الدول العشر. أثرك الطيب وصل إلى كل مكان!</div><div class="btns"><button class="btn btn-gold" data-final>وثيقة الشرف والإنجاز</button><button class="btn btn-ghost" data-zadl>زاد الرحّال</button></div>`;
 }
 $('#rows').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const d=DESTS.find(x=>x.id===r.dataset.id),st=status(d);
  if(st==='lock'){Sfx.err();const p=DESTS.slice(0,d.no-1).find(x=>!isDone(x.id));toast(`رحلة ${d.name} مغلقة. أكمل رحلة ${p.name} أولًا.`,'i-lock');return}
+ if(pendingQ(d)){Sfx.click();askValue(d);return}
  showBoarding(d)});
-$('#nextCard').addEventListener('click',e=>{if(e.target.closest('[data-final]')){Sfx.click();showCert();return}const b=e.target.closest('[data-board]');if(b)showBoarding(DESTS.find(x=>x.id===b.dataset.board));if(e.target.closest('[data-pass]'))showPassport();if(e.target.closest('[data-zadl]')){Sfx.click();openZad()}});
+$('#nextCard').addEventListener('click',e=>{if(e.target.closest('[data-final]')){Sfx.click();showCert();return}const b=e.target.closest('[data-board]');if(b&&pendingQ(DESTS.find(x=>x.id===b.dataset.board))){askValue(DESTS.find(x=>x.id===b.dataset.board));return}if(b)showBoarding(DESTS.find(x=>x.id===b.dataset.board));if(e.target.closest('[data-pass]'))showPassport();if(e.target.closest('[data-zadl]')){Sfx.click();openZad()}});
 $('#btnPass').addEventListener('click',showPassport);
 $('#btnSnd').addEventListener('click',()=>{S.sound=!S.sound;Store.save();syncSnd();Sfx.click()});
 function syncSnd(){$('#btnSnd use').setAttribute('href',S.sound?'#i-snd':'#i-mute')}
@@ -2428,12 +2475,13 @@ function showFinal(){
    <div class="co-side">${miniPass()}</div>
    <div class="co-cup"><div class="rays"></div>${TROPHY}</div>
    <div class="co-side"><div class="co-time"><small>الوقت الإجمالي</small><b dir="ltr">${mmss(T.time)}</b><span>دقائق : ثوانٍ</span></div>
+    <div class="co-qr"><canvas width="200" height="200" aria-label="رمز QR لزاد الرحّال"></canvas><span>زَادُ الرَّحَّالِ</span></div>
     <div class="co-mini"><div><small>المحاولات</small><b>${T.att}</b></div><div><small>البلوكات</small><b>${T.blk}</b></div></div>
     ${T.n<10?`<p class="co-note">${T.n} من 10 مراحل لها وقت مسجّل</p>`:''}</div>
   </div>
   <div class="co-flags">${DESTS.map((d,i)=>`<div class="cf" style="--i:${i}"><i></i>${flag(d.id)}<span>${esc(d.name)}</span></div>`).join('')}</div>
   <div class="co-acts"><button class="btn btn-gold" data-co="cert"><svg viewBox="0 0 24 24"><path d="M5 3h14v13l-7 5-7-5z" fill="#5a3300"/><path d="M8 8h8M8 11h6" stroke="#ffe08a" stroke-width="1.8"/></svg>وثيقة الشرف والإنجاز</button><button class="btn btn-tq" data-co="pass"><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>جواز السفر</button><button class="btn btn-ghost" data-co="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>العودة إلى المطار</button></div>`;
- go('s-final');Sfx.win();goldRain();setTimeout(goldRain,1800);
+ go('s-final');{const cv=$('#coro .co-qr canvas');if(cv){try{QR.draw(cv.getContext('2d'),zadUrl(),0,0,200,'#000000','#ffffff')}catch(e){}}}Sfx.win();goldRain();setTimeout(goldRain,1800);
 }
 $('#coro').addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;Sfx.click();
  if(b.dataset.co==='cert')showCert();else if(b.dataset.co==='pass')showPassport();else go('s-lounge')});
@@ -2592,6 +2640,7 @@ async function drawCert(){
 let certCanvas=null;
 document.addEventListener('click',e=>{const p=e.target.closest('#pass3d.open');if(!p||!certCanvas)return;const z=document.createElement('div');z.className='cert-zoom';z.innerHTML=`<button class="cz-x">✕ إغلاق</button><img alt="وثيقة الشرف والإنجاز" src="${$('#certImg').src}">`;z.addEventListener('click',()=>z.remove());document.body.appendChild(z);requestAnimationFrame(()=>{z.scrollLeft=(z.scrollWidth-z.clientWidth)})});
 async function showCert(){
+ if(doneCount()<10&&!S.teacher){toast('تظهر وثيقة الشرف والإنجاز بعد إتمام الرحلات العشر.','i-lock');return}
  go('s-cert');const p3=$('#pass3d');const em=$('.pc-emb');if(em&&!em.innerHTML)em.innerHTML=GOLD_EMB;p3.classList.remove('open');p3.classList.add('closed','loading');
  certCanvas=await drawCert();
  const cv=$('#certCv');cv.width=certCanvas.width;cv.height=certCanvas.height;cv.getContext('2d').drawImage(certCanvas,0,0);
@@ -2734,30 +2783,65 @@ function finishTrip(id,st){
  return first;
 }
 function winCard(d,lv,st,api){
- const first=finishTrip(d.id,st),fem=S.avatar==='girl',nx=nextDest(),V=VALS[d.id];
+ const fem=S.avatar==='girl',V=VALS[d.id],again=isDone(d.id);
+ if(!again&&!S.coded[d.id]){S.coded[d.id]={attempts:st.attempts,timeSec:st.timeSec,blocks:st.blocks,date:today()};Store.save()}
  celebrate(d);confetti();Sfx.win();
  const c=api.cover(`<div class="win win2">
-  <div class="win-hd"><span class="av">${avatar(S.avatar)}</span><div><small>اكتملت رحلة ${esc(d.name)} · ${esc(d.value)}</small><h2>${fem?'أحسنتِ':'أحسنتَ'} يا ${esc(S.name)}!</h2></div></div>
+  <div class="win-hd"><span class="av">${avatar(S.avatar)}</span><div><small>${esc(d.name)} · ${esc(d.value)}</small><h2>${fem?'أحسنتِ':'أحسنتَ'} يا ${esc(S.name)}!</h2></div></div>
   <div class="vcards">
    <section class="vc q" style="--d:.6s"><h4>قِيمَةٌ أَحْمِلُهَا</h4><p>${V.q}</p></section>
    <section class="vc h" style="--d:1.1s"><h4>مِنْ هَدْيِ النَّبِيِّ ﷺ</h4><p>${V.h}</p><cite>${V.src}</cite></section>
    <section class="vc a" style="--d:1.6s"><h4>أَثَرٌ أَتْرُكُهُ</h4><p>${V.a}</p></section>
   </div>
-  <div class="wnext">${nx?`فُتِحَتْ رِحْلَتُ${fem?'كِ':'كَ'} التَّالِيَةُ إِلَى <b>${esc(nx.name)}</b> ${flag(nx.id)}`:`${fem?'أَتْمَمْتِ':'أَتْمَمْتَ'} الرِّحْلَاتِ الْعَشْرَ!`}</div>
-  <div class="acts acts2">${nx?`<button class="btn btn-gold big" data-w="next"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>الانتقال إلى المرحلة التالية: ${esc(nx.name)}</button>`:`<button class="btn btn-gold big" data-w="final"><svg viewBox="0 0 24 24"><use href="#i-pass"/></svg>وثيقة الشرف والإنجاز<span class="cd"></span></button>`}<button class="btn btn-tq big" data-w="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>العودة إلى المطار</button></div>
+  <div class="acts acts2">${again?`<button class="btn btn-tq big" data-w="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>العودة إلى المطار</button>`
+   :`<button class="btn btn-gold big vq-go" data-w="vq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8v2M4 14v-2a8 8 0 0 1 4-6.9"/><path d="M12 8a4 4 0 0 1 4 4v3a6 6 0 0 1-1 3.3M8 12a4 4 0 0 1 1.2-2.8M8 14v1a8 8 0 0 0 1.3 4.4"/><path d="M12 12v3a10 10 0 0 0 1.5 5.2"/></svg>بَصْمَةُ الْقِيَمِ</button>`}</div>
  </div>`);
- setTimeout(()=>{Sfx.stamp()},2000);
- let autoT=null;
- const openDoc=()=>{clearTimeout(autoT);autoT=null;if(eng){eng.destroy();eng=null}showCert()};
- if(!nx&&first){autoT=setTimeout(openDoc,7000)}
  c.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;Sfx.click();
-  if(b.dataset.w!=='final'&&b.dataset.w!=='zad'&&autoT){clearTimeout(autoT);autoT=null}
-  if(b.dataset.w==='home'){leaveLevel();if(nx)toast(`فُتحت رحلة ${nx.name}! بوابة ${nx.gate}`,'i-check')}
-  else if(b.dataset.w==='next'){leaveLevel();showBoarding(nx)}
-  else if(b.dataset.w==='final')openDoc();
-  else if(b.dataset.w==='again'){endCelebrate();api.restart()}
-  else if(b.dataset.w==='zad'){if(autoT){clearTimeout(autoT);autoT=null}openZad()}
-  else showPassport()});
+  if(b.dataset.w==='home')leaveLevel();
+  else if(b.dataset.w==='vq')askValue(d)});
+}
+
+/* ---------- «بصمة القيم»: one simple value question per country (one reusable component) ---------- */
+const VQ={
+ jo:{q:'كَيْفَ أُسْهِمُ فِي الْمُحَافَظَةِ عَلَى وَطَنِي؟',o:['أَزْرَعُ الْأَشْجَارَ وَأَعْتَنِي بِهَا.','أَقْطِفُ النَّبَاتَاتِ دُونَ حَاجَةٍ.','أُهْدِرُ الْمَاءَ.'],a:0},
+ eg:{q:'رَأَيْتُ شَخْصًا مُسِنًّا يَحْتَاجُ إِلَى الْمُسَاعَدَةِ، مَاذَا أَفْعَلُ؟',o:['أَتَجَاهَلُهُ.','أُقَدِّمُ لَهُ الْمُسَاعَدَةَ.','أَبْتَعِدُ عَنْهُ.'],a:1},
+ sa:{q:'مَعِي طَعَامٌ زَائِدٌ، كَيْفَ أُطَبِّقُ قِيمَةَ الْعَطَاءِ؟',o:['أَرْمِيهِ.','أَحْتَفِظُ بِهِ حَتَّى يَفْسُدَ.','أُشَارِكُهُ مَعَ مَنْ يَحْتَاجُ إِلَيْهِ.'],a:2},
+ ma:{q:'رَأَيْتُ نُفَايَاتٍ فِي حَدِيقَةٍ جَمِيلَةٍ، مَاذَا أَفْعَلُ؟',o:['أَضَعُهَا فِي سَلَّةِ النُّفَايَاتِ.','أَتْرُكُهَا عَلَى الْأَرْضِ.','أُضِيفُ إِلَيْهَا الْمَزِيدَ.'],a:0},
+ ps:{q:'نَسِيَ زَمِيلِي أَدَوَاتِهِ الْمَدْرَسِيَّةَ، مَاذَا أَفْعَلُ؟',o:['أَرْفُضُ مُسَاعَدَتَهُ.','أُشَارِكُهُ أَدَوَاتِي.','أَسْخَرُ مِنْهُ.'],a:1},
+ qa:{q:'رَأَيْتُ طَائِرًا عَطْشَانَ فِي يَوْمٍ حَارٍّ، مَاذَا أَفْعَلُ؟',o:['أُخِيفُهُ.','أَطْرُدُهُ.','أَضَعُ لَهُ الْمَاءَ.'],a:2},
+ iq:{q:'كَيْفَ أُظْهِرُ تَقْدِيرِي لِلْعِلْمِ؟',o:['أَعْتَنِي بِكُتُبِي وَأَحْرِصُ عَلَى التَّعَلُّمِ.','أُمَزِّقُ صَفَحَاتِ كُتُبِي.','أُهْمِلُ وَاجِبَاتِي.'],a:0},
+ om:{q:'وَجَدْتُ مِحْفَظَةً لَيْسَتْ لِي، مَاذَا أَفْعَلُ؟',o:['أَحْتَفِظُ بِهَا لِنَفْسِي.','أُعِيدُهَا إِلَى صَاحِبِهَا أَوْ أُسَلِّمُهَا لِشَخْصٍ مَسْؤُولٍ.','أُخْفِيهَا.'],a:1},
+ lb:{q:'كَيْفَ أُحَافِظُ عَلَى نَظَافَةِ الشَّاطِئِ؟',o:['أَتْرُكُ النُّفَايَاتِ عَلَى الرِّمَالِ.','أَرْمِي النُّفَايَاتِ فِي الْبَحْرِ.','أَضَعُ النُّفَايَاتِ فِي الْمَكَانِ الْمُخَصَّصِ.'],a:2},
+ tn:{q:'وَصَلْتُ إِلَى مَكَانٍ فِيهِ طَابُورٌ، مَاذَا أَفْعَلُ؟',o:['أَنْتَظِرُ دَوْرِي بِاحْتِرَامٍ.','أَتَجَاوَزُ الْآخَرِينَ.','أَدْفَعُ مَنْ أَمَامِي.'],a:0}
+};
+const pendingQ=d=>!!(d&&S.coded&&S.coded[d.id])&&!isDone(d.id);
+function askValue(d){
+ const Q=VQ[d.id];if(!Q)return;const fem=S.avatar==='girl';
+ let ov=$('#vq');if(ov)ov.remove();
+ ov=document.createElement('div');ov.id='vq';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','بصمة القيم');
+ ov.innerHTML=`<div class="vq-card">
+  <div class="vq-hd"><span class="vq-fl">${flag(d.id)}</span><div><h2>بَصْمَةُ الْقِيَمِ</h2><p>بِبَرْمَجَتِي صَنَعْتُ أَثَرًا، وَبِأَخْلَاقِي أُوَاصِلُ الرِّحْلَةَ.</p></div><span class="vq-fp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8v2M4 14v-2a8 8 0 0 1 4-6.9"/><path d="M12 8a4 4 0 0 1 4 4v3a6 6 0 0 1-1 3.3M8 12a4 4 0 0 1 1.2-2.8M8 14v1a8 8 0 0 0 1.3 4.4"/><path d="M12 12v3a10 10 0 0 0 1.5 5.2"/></svg></span></div>
+  <div class="vq-q">${Q.q}</div>
+  <div class="vq-opts">${Q.o.map((t,i)=>`<button class="vq-o" data-i="${i}"><i>${['أ','ب','ج'][i]}</i><span>${t}</span></button>`).join('')}</div>
+  <div class="vq-msg" aria-live="polite"></div>
+ </div>`;
+ document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
+ let done=false;
+ ov.addEventListener('click',e=>{const b=e.target.closest('.vq-o');if(!b||done||b.disabled)return;const i=+b.dataset.i,m=ov.querySelector('.vq-msg');
+  if(i!==Q.a){Sfx.err();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');b.disabled=true;
+   m.className='vq-msg try';m.textContent=fem?'فَكِّرِي مَرَّةً أُخْرَى، أَنْتِ قَادِرَةٌ عَلَى اخْتِيَارِ الْأَجْمَلِ.':'فَكِّرْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ عَلَى اخْتِيَارِ الْأَجْمَلِ.';return}
+  done=true;b.classList.add('yes');ov.querySelectorAll('.vq-o').forEach(x=>{x.disabled=true});ov.classList.add('gold');
+  m.className='vq-msg ok';m.textContent=fem?'أَحْسَنْتِ! جَمَعْتِ بَيْنَ إِبْدَاعِ الْبَرْمَجَةِ وَجَمَالِ الْأَخْلَاقِ.':'أَحْسَنْتَ! جَمَعْتَ بَيْنَ إِبْدَاعِ الْبَرْمَجَةِ وَجَمَالِ الْأَخْلَاقِ.';
+  Sfx.win();goldRain();
+  const c=S.coded[d.id]||{attempts:0,timeSec:0,blocks:0};
+  finishTrip(d.id,c);delete S.coded[d.id];Store.save();
+  setTimeout(()=>{const sl=$('#slam');sl.innerHTML=`<div class="stamp" style="--c:${d.color};--r:-8deg">${flag(d.id)}<b>${esc(d.name)}</b><i>${S.stamps[d.id]||''}</i><span style="font-weight:800">تمّ الختم</span></div>`;sl.classList.add('on');Sfx.stamp()},1300);
+  setTimeout(()=>{$('#slam').classList.remove('on');ov.remove();
+   if(eng){eng.destroy();eng=null}
+   if(doneCount()===10)showFinal();
+   else{go('s-lounge');const nx=nextDest();if(nx)toast(`${fem?'أحسنتِ':'أحسنتَ'}! رحلة ${nx.name} جاهزة للإقلاع.`,'i-plane')}
+  },3300);
+ });
 }
 
 /* ---------- CELEBRATION: the traveller turns to the camera holding the official flag ---------- */
@@ -2863,6 +2947,7 @@ syncSnd();renderStart();setTimeout(flushSheet,1500);
 let viewCode=null;try{viewCode=new URLSearchParams(location.search).get('c')}catch(e){}
 if(viewCode){try{enterView(viewCode)}catch(e){go(S.name&&S.avatar?'s-lounge':'s-start')}}
 else go(S.name&&S.avatar?'s-lounge':'s-start');
+{const pq=S.name&&S.avatar&&!viewCode&&DESTS.find(pendingQ);if(pq)setTimeout(()=>askValue(pq),700)}
 }
 </script>
 </body>
