@@ -69,9 +69,14 @@ body.locked #board{animation:lock .55s ease-out}
 
 .go{position:absolute;left:50%;translate:-50% 0;height:112px;padding:0 84px 8px;border-radius:60px;font-size:54px;line-height:1;color:#5a3300;white-space:nowrap;background:linear-gradient(#fff0b4,#ffcf47 45%,#f5a81b);box-shadow:inset 0 5px 0 rgba(255,255,255,.8),0 0 0 6px #fff,0 14px 0 6px #c47d07,0 30px 44px rgba(4,32,92,.45);transition:transform .12s,opacity .3s}
 .go:hover{filter:brightness(1.05)}.go:active{transform:translateY(9px)}
-#start{top:918px;animation:beat 1.9s ease-in-out infinite}
-@keyframes beat{50%{scale:1.05}}
-body.spin #start,body.locked #start{opacity:0;pointer-events:none!important}
+#starts{position:absolute;left:0;right:0;top:924px;display:flex;justify-content:center;gap:52px;transition:opacity .3s}
+#starts .go{position:relative;left:auto;translate:none;height:104px;font-size:48px;padding:0 58px 8px}
+#starts .go.alt{color:#fff;background:linear-gradient(#4a9bf5,#1c66d2 50%,#0f4cab);box-shadow:inset 0 5px 0 rgba(255,255,255,.45),0 0 0 6px #fff,0 14px 0 6px #0a2f78,0 30px 44px rgba(4,32,92,.45)}
+#starts .go[disabled]{filter:grayscale(.7);opacity:.6;cursor:default}
+#starts .go[hidden]{display:none}
+#start:not([disabled]){animation:beat 1.9s ease-in-out infinite}
+@keyframes beat{50%{scale:1.03}}
+body.spin #starts,body.locked #starts{opacity:0}body.spin #starts .go,body.locked #starts .go{pointer-events:none}
 
 /* بطاقة الصعود */
 #pass{position:absolute;left:130px;top:56px;width:1660px;height:830px;perspective:2400px}
@@ -176,7 +181,7 @@ textarea{height:86px;resize:none;line-height:1.6}
     <div id="board"><svg id="bulbs" viewBox="0 0 1400 310"></svg><div class="in" style="background:none;box-shadow:none"></div><div id="flap" role="status" aria-live="off">
       <div class="h t" id="t0"><span><i></i></span></div><div class="h b" id="b0"><span><i></i></span></div>
       <div class="h t" id="t1"><span><i></i></span></div><div class="h b" id="b1"><span><i></i></span></div><div id="seam"></div></div></div>
-    <button class="go" id="start">ابدأ السحب</button>
+    <div id="starts"><button class="go" id="start">ابدأ السحب مع أسئلة</button><button class="go alt" id="start0">ابدأ السحب بدون أسئلة</button></div>
   </section>
 
   <section class="scene" id="s3">
@@ -200,7 +205,7 @@ textarea{height:86px;resize:none;line-height:1.6}
 
 <div class="veil" id="qv"><div class="dlg" id="qset" role="dialog" aria-labelledby="qsett">
   <header><h2 id="qsett">أسئلة السحب</h2><span id="qmsg" role="status"></span><button class="b p" id="qclose">تم</button></header>
-  <p>السؤال الأول يظهر مع أول سحبة، والثاني مع السحبة الثانية، وهكذا. الإجابة اختيارية، والخانة الفارغة لا يظهر معها سؤال.</p>
+  <p>تظهر الأسئلة بالترتيب مع زر «ابدأ السحب مع أسئلة» فقط. الإجابة اختيارية، والخانة الفارغة لا يظهر معها سؤال.</p>
   <div id="qlist"></div></div></div>
 
 <div class="veil" id="setv"><div class="dlg" id="set" role="dialog" aria-labelledby="sett">
@@ -230,9 +235,10 @@ const $=i=>document.getElementById(i), body=document.body;
 
 /* ═══════════ الحفظ ═══════════ */
 let DB;
-const fresh=()=>({next:NAMES.length+1,students:NAMES.map((name,i)=>({id:i+1,name,order:0})),current:0,ended:false,muted:false,plane:"",questions:null});
+const fresh=()=>({next:NAMES.length+1,students:NAMES.map((name,i)=>({id:i+1,name,order:0,q:0})),current:0,ended:false,muted:false,plane:"",questions:null,withQ:true});
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.students))DB=Object.assign(fresh(),d)}catch(e){}
 DB=DB||fresh();
+DB.students.forEach(s=>{if(s.q===undefined)s.q=s.order&&s.order<=5?s.order:0}); // s.q رقم سؤال الطالب، و0 بدون سؤال
 let saveOK=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));saveOK=true}catch(e){saveOK=false}return saveOK};
 const pool=()=>DB.students.filter(s=>!s.order);
@@ -504,37 +510,40 @@ let state="idle",plan=null,winner=null,busyTill=0,nameT=0;
 const show=(s,cls)=>{for(const k of["s1","s3","s5","s4"])$(k).classList.toggle("on",k===s);body.className=cls||""};
 const count=()=>{$("left").querySelector("b").textContent=pool().length;$("rst").disabled=!DB.students.some(s=>s.order)};
 function setMode(m){P.roll-=TAU2*Math.round(P.roll/TAU2);mode=m;modeT=0}
-function home(){state="idle";show("s1");setMode("idle");Vt=1;sit=0;swoop=-1;$("start").disabled=DB.students.length>0&&!pool().length;face(QUESTION);count()}
+function home(){state="idle";show("s1");setMode("idle");Vt=1;sit=0;swoop=-1;starts();face(QUESTION);count()}
 function finale(quiet){state="end";DB.current=0;DB.ended=true;save();show("s4","end");setMode("end");Vt=1.4;sit=0;swoop=-1;count();if(!quiet){audio();endSound();setTimeout(()=>{cannon(-20,1);cannon(1940,-1);burst(960,470,36,1500,true)},900);rain=14}else rain=6}
-function begin(){
+/* أول سؤال لم يُستخدم بعد، أو 0 إن انتهت الأسئلة */
+const nextQ=()=>{for(let i=1;i<=QN;i++)if(qAt(i)&&!DB.students.some(s=>s.order&&s.q===i))return i;return 0};
+function starts(){const any=[1,2,3,4,5].some(qAt),n=nextQ(),none=DB.students.length>0&&!pool().length;$("start").hidden=!any;$("start").disabled=!n||none;$("start0").disabled=none;$("start0").textContent=any?"ابدأ السحب بدون أسئلة":"ابدأ السحب"}
+function begin(withQ){
  if(state!=="idle"||body.querySelector(".veil.on"))return;const p=pool();if(!p.length){if(DB.students.length)finale();else settings();return}
- state="spin";audio();winner=p[fair(p.length)];
+ DB.withQ=withQ;state="spin";audio();winner=p[fair(p.length)];
  // جدول تبديل الأسماء: سريع ثم يتباطأ حتى الاسم المختار
  const gaps=[];let s=0;for(let i=0;i<34;i++){const g=52+610*Math.pow(i/33,3.4);gaps.push(g);s+=g}
  // يُبنى الترتيب من النهاية: كل اسم يختلف عن الذي بعده، والأخير هو المختار
  const seq=[winner.name];for(let i=0;i<33;i++){const c=p.filter(q=>q.name!==seq[0]);seq.unshift(c.length?c[Math.floor(R()*c.length)].name:"★ ★ ★")}
  let t=0;plan=seq.map((n,i)=>{t+=gaps[i]*SPIN/s;return{n,at:t,g:gaps[i]*SPIN/s}});plan.i=0;plan.t0=performance.now();
- body.className="spin";$("start").disabled=true;$("start").blur();setMode("spin");Vt=17;spinSound()}
+ body.className="spin";$("start").disabled=$("start0").disabled=true;document.activeElement.blur();setMode("spin");Vt=17;spinSound()}
 function step(now){
  if(state==="spin"){const e=now-plan.t0;let n=null;while(plan.i<plan.length&&plan[plan.i].at<=e+.5)n=plan[plan.i++];
   if(n){const nx=plan[plan.i];if(plan.i===plan.length)flip(n.n,240);else if(n.g<85){face(n.n)}else flip(n.n,Math.min(300,(nx?nx.g:300)*.85));click(.13+Math.min(.2,n.g/2500));
    if(plan.i===plan.length){state="lock";plan.t1=now;setMode("lock");Vt=2;setTimeout(()=>{if(state==="lock"){body.className="locked";lockSound();burst(215,760,26,800,true);burst(1705,760,26,800,true)}},200)}}}
  else if(state==="lock"&&now-plan.t1>HOLD+200)reveal()}
 function reveal(){
- winner.order=Math.max(0,...DB.students.map(s=>s.order))+1;DB.current=winner.id;DB.ended=false;save();
+ winner.q=DB.withQ?nextQ():0;winner.order=Math.max(0,...DB.students.map(s=>s.order))+1;DB.current=winner.id;DB.ended=false;save();
  state="card";card(winner.name,false);swoop=0;cardSound();Vt=1.2;busyTill=performance.now()+2300;
  setTimeout(()=>{if(state!=="card")return;burst(1120,570,60,1500,true);burst(1120,570,40,1300,false)},1420);
  setTimeout(()=>{if(state!=="card")return;cannon(-20,1);cannon(1940,-1);rain=4},1900)}
 function card(name,still){const s=document.querySelector("#who span");s.textContent=name;s.style.fontSize=fit(name,1130,205)+"px";$("s3").classList.toggle("still",still);$("next").textContent=curQ()?"اعرض السؤال":"المسافر التالي";show("s3","card");setMode("card");trail.length=0;count()}
 function next(){if((state!=="card"&&state!=="quest")||performance.now()<busyTill||body.querySelector(".veil.on"))return;DB.current=0;rain=0;save();audio();if(AC)hiss(AC.currentTime,.7,.25,500,.7,"bandpass",1800);
  if(!pool().length){finale();return}P.x=-700;P.y=420;P.roll=-.4;home()}
-/* ═══════════ السؤال: رقمه هو رقم السحبة ═══════════ */
+/* ═══════════ السؤال: يأخذ كل سحب «مع أسئلة» السؤال التالي بالترتيب ═══════════ */
 const qRow=i=>(DB.questions&&DB.questions[i])||QUESTIONS[i]; // تعديل المعلمة يسبق المكتوب في الملف
 const qAt=n=>{const q=n>0&&n<=QN?qRow(n-1):null;return q&&q.q&&q.q.trim()?q:null};
-const curQ=()=>{const s=DB.students.find(s=>s.id===DB.current);return s?qAt(s.order):null};
+const curQ=()=>{const s=DB.students.find(s=>s.id===DB.current);return s?qAt(s.q):null};
 const shrink=(e,mx,mn,ok)=>{let z=mx;do{e.style.fontSize=z+"px";z-=3}while(z>=mn&&!ok())};
 function quest(){const s=DB.students.find(s=>s.id===DB.current),q=curQ(),t=$("qt");if(!q)return;
- state="quest";bits.length=0;rain=0;sit=0;swoop=-1;$("qtab").textContent="السؤال "+ORD[s.order-1];$("qname").textContent=s.name;$("qa").classList.remove("on");$("qa").textContent="";
+ state="quest";bits.length=0;rain=0;sit=0;swoop=-1;$("qtab").textContent="السؤال "+ORD[s.q-1];$("qname").textContent=s.name;$("qa").classList.remove("on");$("qa").textContent="";
  t.textContent=q.q.trim();show("s5","quest");P.x=-700;P.y=300;P.roll=-.4;setMode("end");Vt=1.2;fitQ();label();
  audio();if(AC){const n=AC.currentTime+.02;hiss(n,.6,.2,500,.7,"bandpass",1800);[72,76,79].forEach((m,i)=>tone(N(m),n+.15+i*.13,.9,.14,"sine",.9))}busyTill=performance.now()+700}
 const fitQ=()=>{const t=$("qt");shrink(t,128,30,()=>{const g=document.createRange();g.selectNodeContents(t);const b=g.getBoundingClientRect(),k=$("qb").getBoundingClientRect().width/1620||1;return b.height/k<=t.clientHeight-38&&t.scrollWidth<=t.clientWidth+1})};
@@ -544,7 +553,7 @@ function advance(){if(performance.now()<busyTill||body.querySelector(".veil.on")
  if(state==="card"&&curQ()){quest();return}
  const a=state==="quest"&&pend();if(a){const e=$("qa");e.textContent=a;e.classList.add("on");shrink(e,68,26,()=>e.scrollHeight<=(a.length>60?225:125));fitQ();label();busyTill=performance.now()+500;burst(300,840,24,900,true);burst(1620,840,24,900,true);audio();lockSound();return}
  next()}
-$("start").onclick=begin;$("next").onclick=advance;$("qgo").onclick=advance;
+$("start").onclick=()=>begin(true);$("start0").onclick=()=>begin(false);$("next").onclick=advance;$("qgo").onclick=advance;
 
 /* ═══════════ أزرار التحكم ═══════════ */
 $("snd").onclick=()=>{DB.muted=!DB.muted;audio();setMute();save()};
@@ -554,7 +563,7 @@ let back;const open=v=>{back=document.activeElement;$(v).classList.add("on")},sh
 const calm=()=>state==="idle"||state==="card"||state==="quest"||state==="end";
 $("rst").onclick=()=>{if(calm()){open("ask");$("no").focus()}};
 $("no").onclick=()=>shut("ask");
-$("yes").onclick=()=>{DB.students.forEach(s=>s.order=0);DB.current=0;DB.ended=false;save();shut("ask");bits.length=0;rain=0;home()};
+$("yes").onclick=()=>{DB.students.forEach(s=>{s.order=0;s.q=0});DB.withQ=true;DB.current=0;DB.ended=false;save();shut("ask");bits.length=0;rain=0;home()};
 
 /* ═══════════ الإعدادات المخفية: ضغطة مطوّلة على شعار المدرسة أو حرف S ═══════════ */
 let hold;const lg=$("logo");lg.onpointerdown=()=>{hold=setTimeout(settings,900)};for(const e of["pointerup","pointerleave","pointercancel"])lg.addEventListener(e,()=>clearTimeout(hold));lg.oncontextmenu=e=>e.preventDefault();
@@ -571,11 +580,11 @@ function draw2(){const l=$("list"),y=l.scrollTop;l.textContent="";DB.students.fo
   const n=document.createElement("span");n.className="n";n.textContent=i+1;
   const f=document.createElement("input");f.type="text";f.value=s.name;f.maxLength=60;f.setAttribute("aria-label","اسم الطالب");f.onchange=()=>{const v=f.value.trim().replace(/\s+/g," ");if(!v){f.value=s.name;msg("لا يمكن ترك الاسم فارغًا. للحذف استخدمي زر «حذف».");return}const o=s.name;s.name=v;store();msg(`تم تعديل «${o}» إلى «${v}».`)};f.onkeydown=e=>{if(e.key==="Enter")f.blur()};
   li.append(n,f);
-  if(s.order){const r=document.createElement("button");r.className="b";r.textContent="إعادة إلى السحب";r.onclick=()=>{s.order=0;DB.ended=false;store();msg(`عاد «${s.name}» إلى السحب.`)};li.append(r)}
+  if(s.order){const r=document.createElement("button");r.className="b";r.textContent="إعادة إلى السحب";r.onclick=()=>{s.order=0;s.q=0;DB.ended=false;store();msg(`عاد «${s.name}» إلى السحب.`)};li.append(r)}
   const d=document.createElement("button");d.className="b";d.textContent="حذف";d.onclick=()=>{const at=DB.students.indexOf(s);DB.students.splice(at,1);store();msg(`حُذف «${s.name}».`,()=>DB.students.splice(at,0,s))};li.append(d);l.append(li)});l.scrollTop=y}
-$("add").onclick=()=>{const v=$("new").value.split(/[\n،,]+/).map(s=>s.trim().replace(/\s+/g," ").slice(0,60)).filter(Boolean),has=new Set(DB.students.map(s=>s.name)),ok=[],dup=[];for(const n of v){if(has.has(n)){dup.push(n);continue}has.add(n);ok.push(n);DB.students.push({id:DB.next++,name:n,order:0})}
+$("add").onclick=()=>{const v=$("new").value.split(/[\n،,]+/).map(s=>s.trim().replace(/\s+/g," ").slice(0,60)).filter(Boolean),has=new Set(DB.students.map(s=>s.name)),ok=[],dup=[];for(const n of v){if(has.has(n)){dup.push(n);continue}has.add(n);ok.push(n);DB.students.push({id:DB.next++,name:n,order:0,q:0})}
  if(!v.length){msg("اكتبي الاسم أولًا.");return}if(ok.length)DB.ended=false;$("new").value="";store();$("list").scrollTop=1e6;if(saveOK)msg((ok.length?`أُضيف: ${ok.join("، ")}. `:"")+(dup.length?`موجود مسبقًا: ${dup.join("، ")}.`:""))};
-$("std").onclick=()=>{const o=DB.students;DB.students=fresh().students.map(s=>{const m=o.find(q=>q.name===s.name);return m?{...s,order:m.order}:s});DB.next=Math.max(DB.next,NAMES.length+1);DB.ended=false;store();msg("عادت قائمة الأسماء الأصلية.",()=>{DB.students=o})};
+$("std").onclick=()=>{const o=DB.students;DB.students=fresh().students.map(s=>{const m=o.find(q=>q.name===s.name);return m?{...s,order:m.order,q:m.q}:s});DB.next=Math.max(DB.next,NAMES.length+1);DB.ended=false;store();msg("عادت قائمة الأسماء الأصلية.",()=>{DB.students=o})};
 $("close").onclick=()=>{shut("setv");if(DB.ended||!DB.students.length||!pool().length){if(DB.students.length)finale(true);else home()}else home()};
 $("pick").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement("canvas"),w=c.width=Math.round(i.width*k),h=c.height=Math.round(i.height*k),x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,w,h);cutout(x,w,h);const o=DB.plane;DB.plane=c.toDataURL("image/webp",.9);setPlane();$("orig").disabled=false;if(!save()){DB.plane=o;setPlane();save();msg("الصورة كبيرة على ذاكرة المتصفح. جرّبي صورة أصغر.")}else msg("تم تغيير صورة الطائرة.")};i.onerror=()=>msg("تعذّر فتح هذه الصورة. جرّبي صورة PNG أو JPG.");i.src=u};
@@ -591,7 +600,7 @@ function cutout(x,w,h){const D=x.getImageData(0,0,w,h),d=D.data;let clear=0;for(
 /* لوحة المفاتيح وجهاز التقديم */
 addEventListener("keydown",e=>{const v=body.querySelector(".veil.on");if(e.code==="Escape"&&v){v.id==="ask"?$("no").click():v.id==="qv"?$("qclose").click():$("close").click();return}
  if(v||e.ctrlKey||e.metaKey||e.altKey)return;
- if(["Space","Enter","NumpadEnter","PageDown"].includes(e.code)){if(e.target.closest&&e.target.closest("#tools")&&e.code!=="PageDown")return;e.preventDefault();if(e.repeat)return;state==="idle"?begin():advance()}
+ if(["Space","Enter","NumpadEnter","PageDown"].includes(e.code)){if(e.target.closest&&e.target.closest("#tools")&&e.code!=="PageDown")return;e.preventDefault();if(e.repeat)return;state==="idle"?begin(DB.withQ&&nextQ()>0):advance()}
  else if(e.code==="KeyF")full();else if(e.code==="KeyM")$("snd").click();else if(e.code==="KeyS")settings()});
 let qt;const wake=()=>{body.classList.remove("quiet");clearTimeout(qt);qt=setTimeout(()=>{body.classList.add("quiet")},2600)};addEventListener("pointermove",wake);addEventListener("pointerdown",wake);
 
