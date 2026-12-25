@@ -1323,7 +1323,6 @@ function mount(host,o){
   if(!drag)return;const d=drag;drag=null;
   if(d.pending){if(d.pal){prog.push(newNode(d.type));changed();S('click');flash(prog[prog.length-1].id)}return}
   d.gh.remove();ins.style.display='none';tb.classList.remove('trash');document.body.classList.remove('rx-dragging');
-  if(d.tgt&&d.node.type==='repeat'&&d.tgt.k!=='root'){S('err');const m=MSG.nest();showFb(m[0],m[1],'#ff8a5a');if(!d.pal)prog.push(d.node);changed();return}
   if(d.tgt){const l=listOf(d.tgt.k);if(l){l.splice(Math.min(d.tgt.i,l.length),0,d.node);S('click')}}
   else if(!d.pal)S('err');
   changed();if(d.tgt)flash(d.node.id);
@@ -1378,7 +1377,6 @@ function mount(host,o){
   if(st.running){return}
   hideFb();clearMarks();
   if(!prog.length){S('err');const m=MSG.empty();showFb(m[0],m[1]);return}
-  if(hasNested(prog)){S('err');const m=MSG.nest();showFb(m[0],m[1],'#ff8a5a');return}
   st.repUsed=false;
   st.running=true;st.stop=false;rx.classList.add('running');
   W.reset();await sleep(260);
