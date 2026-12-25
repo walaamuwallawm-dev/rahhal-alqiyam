@@ -2709,6 +2709,7 @@ let trip=null;
 function barcode(seed){let x=hash(seed),s='';let pos=0;for(let i=0;i<46;i++){x=(x*1103515245+12345)>>>0;const w=1+(x%4);s+=`<rect x="${pos}" width="${w}" height="70" fill="#0b3350"/>`;pos+=w+1+((x>>3)%3)}return `<svg class="bc" viewBox="0 0 ${pos} 70" preserveAspectRatio="none">${s}</svg>`}
 function showBoarding(d){
  trip=d;Sfx.ding();closeM('m-pass');
+ takeoff(d);return; /* straight onto the plane, no boarding pass */
  const seat=(d.no+2)+'A';
  $('#bpBody').innerHTML=`<div class="bp">
   <div class="bp-main"><div class="bp-top"><svg viewBox="0 0 24 24" width="30" height="30"><use href="#i-plane"/></svg><b>بطاقة صعود</b><span class="flt">${d.flight}</span></div>
