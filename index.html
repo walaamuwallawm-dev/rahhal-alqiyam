@@ -923,6 +923,12 @@ button,.bk,.char{-webkit-tap-highlight-color:transparent}
 .co-qr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto}
 .co-qr canvas{width:96px;height:96px;background:#fff;padding:5px;border-radius:10px;box-shadow:0 0 0 2px #f2c84b}
 .co-qr span{font-weight:900;color:#ffe08a;font-size:13px}
+#tkSub{display:flex;flex-direction:column;align-items:center;gap:8px}
+#tkSub .tk-st{font-family:Lalezar,"El Messiri",sans-serif;font-size:clamp(22px,3.4vw,32px);padding:4px 20px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#e2a72e);color:#4a2b00;box-shadow:0 3px 0 #a87412}
+#tkSub .tk-cn{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3.2vw,30px)}
+#tkSub .tk-cn .flg,#tkSub .tk-cn svg{position:static!important;inset:auto!important;transform:none!important;width:48px!important;height:32px!important;border-radius:4px;flex:none}
+#tkSub small{opacity:.85}
+.stg{font-style:normal;font-weight:900;font-size:12px;padding:2px 9px;border-radius:999px;background:#ffe58a;color:#4a2b00;margin-inline-start:4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2272,7 +2278,7 @@ function renderLounge(){
  $('#progDots').innerHTML=DESTS.map(d=>`<span class="${isDone(d.id)?'on':''}" title="${esc(d.name)}"></span>`).join('');
  $('#rows').innerHTML=DESTS.map((d,i)=>{const st=status(d);
   const pill=st==='open'?(pendingQ(d)?`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>بَصْمَةُ الْقِيَمِ</i><i class="go">أَكْمِلْ</i>`:`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>جَاهِزَةٌ لِلْإِقْلَاعِ</i><i class="go">انْطَلِقْ</i>`):st==='done'?`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>اكْتَمَلَتِ الرِّحْلَةُ</i>`:`<i class="pill"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>مُغْلَقَةٌ</i>`;
-  return `<button class="row st-${st}" data-id="${d.id}" style="--i:${i}" aria-label="رحلة ${esc(d.name)}"><span class="led">${d.flight}</span><span class="dst">${flag(d.id)}<span><b>${esc(d.name)}</b> <small>${esc(d.city)} · ${d.code}</small></span></span><span class="led">${d.gate}</span><span class="led c-time">${d.time}</span><span class="pcol">${pill}</span></button>`}).join('');
+  return `<button class="row st-${st}" data-id="${d.id}" style="--i:${i}" aria-label="رحلة ${esc(d.name)}"><span class="led">${d.flight}</span><span class="dst">${flag(d.id)}<span><b>${esc(d.name)}</b> <em class="stg">المرحلة ${d.no}</em> <small>${esc(d.city)} · ${d.code}</small></span></span><span class="led">${d.gate}</span><span class="led c-time">${d.time}</span><span class="pcol">${pill}</span></button>`}).join('');
  setTimeout(()=>{const box=$('#rows'),r=box&&box.querySelector('.st-open');if(r&&box.scrollHeight>box.clientHeight)box.scrollTo({top:Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2),behavior:'smooth'})},700);
  const nx=nextDest();
  $('#nextCard').innerHTML=nx?`<span class="k">وجهتك التالية · بوابة <b dir="ltr">${nx.gate}</b></span>
@@ -2708,7 +2714,7 @@ function showBoarding(d){
   <div class="bp-main"><div class="bp-top"><svg viewBox="0 0 24 24" width="30" height="30"><use href="#i-plane"/></svg><b>بطاقة صعود</b><span class="flt">${d.flight}</span></div>
    <div class="bp-route"><div><small>من</small><div class="cd">RQ</div><small>مطار رحّال القيم</small></div><div class="mid"><i></i><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg><i></i></div><div><small>إلى</small><div class="cd">${d.code}</div><small>${esc(d.city)} · ${esc(d.name)}</small></div></div>
    <div class="bp-grid"><div><small>المسافر</small><b>${esc(S.name)}</b></div><div><small>البوابة</small><b class="n">${d.gate}</b></div><div><small>المقعد</small><b class="n">${seat}</b></div><div><small>الصعود</small><b class="n">${d.time}</b></div></div></div>
-  <div class="bp-stub"><div style="display:flex;align-items:center;gap:10px">${flag(d.id).replace('class="flg"','class="flg" style="width:54px;height:36px"')}<b style="font-size:22px">${esc(d.name)}</b></div>
+  <div class="bp-stub"><div style="display:flex;align-items:center;gap:10px">${flag(d.id).replace('class="flg"','class="flg" style="width:54px;height:36px"')}<b style="font-size:22px">${esc(d.name)}</b><em class="stg">المرحلة ${d.no}</em></div>
    ${barcode(S.name+d.id)}<div style="font-weight:700;color:#5f8aa0">قيمة الرحلة</div><b style="font-size:22px;color:#078a92">${esc(d.value)}</b></div>
   <div class="bp-act"><button class="btn btn-ghost" data-close>العودة إلى الصالة</button><button class="btn btn-gold" data-go><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg>اصعد إلى الطائرة</button></div>
  </div>`;
@@ -2719,7 +2725,7 @@ $('#m-board').addEventListener('click',e=>{if(e.target.closest('[data-close]'))c
 /* ---------- TAKEOFF ---------- */
 let tkTimer;
 function takeoff(d){
- $('#tkTitle').textContent='استعدّوا للإقلاع';$('#tkSub').textContent=`رحلة ${d.flight} · إلى ${d.city}`;
+ $('#tkTitle').textContent='استعدّوا للإقلاع';$('#tkSub').innerHTML=`<span class="tk-st">المرحلة ${d.no} من 10</span><span class="tk-cn">${flag(d.id)}<b>${esc(d.name)}</b></span><small>رحلة ${d.flight} · إلى ${esc(d.city)}</small>`;
  const s=$('#s-takeoff');go('s-takeoff');
  s.querySelectorAll('.tk-plane,.tk-ground,.tk-bar i').forEach(el=>{el.style.animation='none';void el.getBoundingClientRect();el.style.animation=''});
  Sfx.engine();setTimeout(()=>{$('#tkTitle').textContent='أقلعنا!'},1900);
@@ -2837,7 +2843,7 @@ function askValue(d){
   setTimeout(()=>{$('#slam').classList.remove('on');ov.remove();
    if(eng){eng.destroy();eng=null}
    if(doneCount()===10)showFinal();
-   else{go('s-lounge');const nx=nextDest();if(nx)toast(`${fem?'أحسنتِ':'أحسنتَ'}! رحلة ${nx.name} جاهزة للإقلاع.`,'i-plane')}
+   else{const nx=nextDest();if(nx){trip=nx;takeoff(nx)}else go('s-lounge')}
   },3300);
  });
 }
