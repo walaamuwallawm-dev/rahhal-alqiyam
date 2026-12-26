@@ -46,6 +46,7 @@ body.spin #tools,body.locked #tools{opacity:0}body.spin #tools .ic,body.locked #
 body.card #tools{top:936px;right:48px;flex-direction:row;direction:ltr;justify-content:space-between;align-items:center}body.card #left{direction:rtl}
 body.quiet{cursor:none}
 
+#hm{display:none}body.card #hm,body.quest #hm{display:grid}
 /* لوحة المطار */
 #board{position:absolute;left:260px;top:578px;width:1400px;height:310px;border-radius:52px;padding:16px;background:var(--foil);box-shadow:0 12px 0 #a96a06,0 34px 60px rgba(4,32,92,.5),inset 0 0 0 3px rgba(255,255,255,.6);transition:top .7s cubic-bezier(.5,0,.2,1),transform .7s cubic-bezier(.5,0,.2,1)}
 body.spin #board,body.locked #board{top:640px;transform:scale(1.1)}
@@ -176,6 +177,7 @@ textarea{height:86px;resize:none;line-height:1.6}
     <button class="ic" id="snd" aria-label="الصوت" title="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="#fff"/><path class="w" d="M15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5" style="display:none"/></svg></button>
     <button class="ic" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     <button class="ic" id="rst" aria-label="إعادة السحب من البداية" title="إعادة السحب من البداية"><svg viewBox="0 0 24 24"><path d="M5 12a7.500 7.500 0 107-7.500c-2.700 0-4.700 1.200-6 3M5.500 3.500V8H10"/></svg></button>
+    <button class="ic" id="hm" aria-label="شاشة البداية" title="شاشة البداية"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10M10 19.500v-5h4v5"/></svg></button>
   </div><div id="left">المسافرون المتبقون<b>30</b></div></div>
 
   <section class="scene" id="s1">
@@ -536,8 +538,10 @@ function reveal(){
  setTimeout(()=>{if(state!=="card")return;burst(1120,570,60,1500,true);burst(1120,570,40,1300,false)},1420);
  setTimeout(()=>{if(state!=="card")return;cannon(-20,1);cannon(1940,-1);rain=4},1900)}
 function card(name,still){const s=document.querySelector("#who span");s.textContent=name;s.style.fontSize=fit(name,1130,205)+"px";$("s3").classList.toggle("still",still);$("next").textContent=curQ()?"اعرض السؤال":"المسافر التالي";show("s3","card");setMode("card");trail.length=0;count()}
-function next(){if((state!=="card"&&state!=="quest")||performance.now()<busyTill||body.querySelector(".veil.on"))return;DB.current=0;rain=0;save();audio();if(AC)hiss(AC.currentTime,.7,.25,500,.7,"bandpass",1800);
- if(!pool().length){finale();return}P.x=-700;P.y=420;P.roll=-.4;home()}
+function next(toHome){if((state!=="card"&&state!=="quest")||performance.now()<busyTill||body.querySelector(".veil.on"))return;DB.current=0;rain=0;save();audio();if(AC)hiss(AC.currentTime,.7,.25,500,.7,"bandpass",1800);
+ if(!pool().length){finale();return}P.x=-700;P.y=420;P.roll=-.4;home();
+ // يبدأ السحب التالي مباشرة بالنوع نفسه، إلا إن انتهت الأسئلة أو طلبت المعلمة شاشة البداية
+ if(toHome!==true&&(!DB.withQ||nextQ()))begin(DB.withQ)}
 /* ═══════════ السؤال: يأخذ كل سحب «مع أسئلة» السؤال التالي بالترتيب ═══════════ */
 const qRow=i=>(DB.questions&&DB.questions[i])||QUESTIONS[i]; // تعديل المعلمة يسبق المكتوب في الملف
 const qAt=n=>{const q=n>0&&n<=QN?qRow(n-1):null;return q&&q.q&&q.q.trim()?q:null};
@@ -563,6 +567,7 @@ $("fs").onclick=full;
 let back;const open=v=>{back=document.activeElement;$(v).classList.add("on")},shut=v=>{$(v).classList.remove("on");if(back&&back.focus)back.focus()};
 const calm=()=>state==="idle"||state==="card"||state==="quest"||state==="end";
 $("rst").onclick=()=>{if(calm()){open("ask");$("no").focus()}};
+$("hm").onclick=()=>next(true);
 $("again").onclick=()=>$("rst").click();
 $("no").onclick=()=>shut("ask");
 $("yes").onclick=()=>{DB.students.forEach(s=>{s.order=0;s.q=0});DB.withQ=true;DB.current=0;DB.ended=false;save();shut("ask");bits.length=0;rain=0;home()};
@@ -607,7 +612,7 @@ addEventListener("keydown",e=>{const v=body.querySelector(".veil.on");if(e.code=
 let qt;const wake=()=>{body.classList.remove("quiet");clearTimeout(qt);qt=setTimeout(()=>{body.classList.add("quiet")},2600)};addEventListener("pointermove",wake);addEventListener("pointerdown",wake);
 
 /* ═══════════ الرابط الخاص: الأسماء مشفّرة (AES-GCM) ولا تُفتح إلا بالمفتاح الموجود في آخر الرابط ═══════════ */
-const LOCKED="4hm6kXh/VgWjCsDU5mWqgTtHeH1KSH50znMVVL/B+rTDqHMeC895udYp7AWKXwTMJizZ3+Nq6WF55yl+zzVBB8QVybU6LYClWJy5jhgsjY4IglMnczuw5tEzyWlUZZnKI1d0omLvPVf5kbKYp8gA9OTLbq0lV3O8Jb7yilLxUt5EkR0Taac2kGUiA/3ZNrrPDSSNv40mweMXXaEg6wThET6SjinercpcYBnoiF8ohhP+4Im8Ldys3lTHSQfEyGUw6ZSFXRrCsk3+wE7plZUD7m27MSjK0OOgV9QBPqr8o5Nrb+C06afDTFvvZPCWgWVrV0+5CyG0ytWeQJtvsNun5hoZGyAma/lBybt6FfE1bmGpe8X1Tc4IuXTEEzaZZJV99Ps87zJiJsxCJhxWQUrivNt/8SkqXR/Vqco9fcy6akS8Hm1ht6F0WBZMb5WYOxmoXZ2aUDuJ4CpR3/I8HW3Pxa8W0+XVx1/m48OhGv7EGAbZBoBSEtw8JhF5XLo0kcopPDmffKq5B+fWKld6QzCEXuFG5RMOmxOrtoD3/40hb81vOhkAOIJhdJr5fa1hqH1zDlxbyibdtSQLJ/t7dbO09rMgHN04sSW2KKWYJW2bjFx4Fds9E+/ficg1t15m1E8AO5koCw6uBOVSms+33cuq9A+Hwn2HyQ8/YlQHyTL07bLpmTQhJU9G7KsN3+XlZGla9biO94tvCUA13fKAViZn7w6/xNW6DE/ST9Ao78grKOb7EQbxWYJQlLj3AhxChvq5BhIoZU8QJOLT1RAgAkx3UDTy0CxVZDxH4AYe9WV+aaR97+ntGgKs2W2o/vaob9pIxPBW68RPbQbsbwN4fYgEZ9hzlQrXmE1hrnMe78VY2/R+5lfXANvNY/7Ekz1zwBumg9rk4P5mvMGKY7Emhf9samc+oAzhO9HtaxbgA+ZE47TbJlVB6da7imFUXFOZIxPG4Q7PkITbFEI0tXWMd2V6B2LM9NoD7CcDsr52y3g=";
+const LOCKED="WhiHNtaEI5+OMqVADk3078QtRVKxQ9wB3aid6Z7nFOhgOw6IKNme2RnsDkpI7kzdxP6kBBfBzqSfDD/iba4DNSM7XhqJOn4Bgn+B10GMrk4bQU0X0jyKKqUSbYJGzLHFGNbUpwdryj8TmP67RCk/XWSBENwmHtmuoCRPm321EO3QwJPYjWftyFH1kinaHpimZ7aX/A6fJt4ec8uJ2cMjB+4iFU/oucjcU5igcfo65XOgx6ISIZSCx3x0kRbd6O4Z+44gMKkLwPgO1W6inccwtyqFUBIShJmh5QN8wOII3RKS5fgRi732MV5dAf2QUnqXVMmQEZureMLmteM2asMeRzwh6I2yKswWyIpiV4H/C65DbXpXsYkg3dFBrhWjy4mc01+f5ZyiE1KuY1GNirElvOtmuCOUVXZyENpHsixiR/kqUqAT3ZiIDV+ux/jEWrN466h0kOYl4TuckgbPOYjQ/ebKSRPVLjryndRQlM/sPl6fJdH3VHDDKCsqKt+FoMeCpHGWhu1r6rjFMRyd+CF9cM7MisgaLHm7qNOyAhcdyJx2ANDo+cBBnR0VcVC1gZ3lninIQN5ZQt+eFjA1bMo6unUPtEpH12JRnLo5ELXnT1w+2xrUcghgKnzFobKOlmOjaQBdtiwaLoNVf4f9gR3Y4daFh59sYPzG7xMFhp+hQ5YGuLe/JQw0X3/gyxpsVnB+pREgk1N9TDHRV5G9eDnM4q65pMRWJrDUHCfhjDvLYfkQ0UeJeUhLL5ggaSXkVeAqGeLXttefvIA6XWq31xJB2tFqQz3zbCfJ7Yn70xkzCwj7iICFUkEu1m8jrgEvfX556cnfBLYcYx7BBhlC4OVa8ZE7kgKWSfDWYkEU1JXI+TDecyg9cgJtIdjTnh9LUiFOrjefeofrZIx5FFOxBEp9RvJsWO3sxXVR/rGVb/8Cj6EwlFaLvyvx8yii8BftMQiFTtobFIMg7aYKIYwYR6XEcmxTYBOLaqqXPkmxnKk=";
 async function unlock(){const k=location.hash.slice(1);if(!LOCKED||!k||DB.students.length)return;
  try{const u=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),d=u(LOCKED),key=await crypto.subtle.importKey("raw",u(k),"AES-GCM",false,["decrypt"]);
   const l=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},key,d.slice(12))));
