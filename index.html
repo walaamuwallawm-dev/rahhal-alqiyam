@@ -1856,10 +1856,14 @@ DESTS.forEach((d,i)=>{d.no=i+1;d.flight='RQ '+(101+i)});
 
 /* ---------- Store (localStorage, safe) ---------- */
 const KEY='rahhal-alqiyam-v1';
-const DEF={v:1,name:'',avatar:'',completed:[],stamps:{},results:{},code:{},prog:{},coded:{},finishedAt:'',sid:'',sound:true,teacher:false,created:''};
+/* bump when the level paths change: progress saved on older paths is cleared (settings kept) */
+const LV_VER='paths-2026-12-26';
+const DEF={v:1,name:'',avatar:'',completed:[],stamps:{},results:{},code:{},prog:{},coded:{},lv:LV_VER,finishedAt:'',sid:'',sound:true,teacher:false,created:''};
 const fresh=()=>JSON.parse(JSON.stringify(DEF));
 const Store={
- load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.v===1?{...fresh(),...s}:fresh()}catch(e){return fresh()}},
+ load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s||s.v!==1)return fresh();
+  if(s.lv!==LV_VER)return {...fresh(),sound:s.sound,shareBase:s.shareBase||'',sheetUrl:s.sheetUrl||'',zadUrl:s.zadUrl||''};
+  return {...fresh(),...s}}catch(e){return fresh()}},
  save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},
  reset(){S={...fresh(),sound:S.sound,shareBase:S.shareBase||'',sheetUrl:S.sheetUrl||'',zadUrl:S.zadUrl||''};this.save()}
 };
